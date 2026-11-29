@@ -8,9 +8,9 @@ This roadmap distinguishes live code, beta workflows, prototypes, and work that 
 - **Spectator chat — available in Community Hub:** chat is scoped to public games; end-to-end moderation and live-game testing remain.
 
 ## Tournaments and community
-- **World MaxChess Championship — event listing:** event records can be listed; official championship registration, pairings, and broadcast workflow still need end-to-end validation.
+- **World MaxChess Championship — beta operations:** the Community Hub supports registration, organizer-controlled start, Round 1 pairings, live standings, and round/result display. Completed game results advance the next Swiss-style round automatically; odd-field byes rotate to players who have not already received one. Full two-account event testing and owner-verification email setup remain.
 - **School chess leagues — beta:** teachers can register class teams, schedule fixtures, report results, and view standings. Multi-school live testing remains.
-- **Monthly championship — event listing:** monthly event records are supported; full tournament operations still need validation.
+- **Monthly championship — beta operations:** monthly event creation uses the same registration, pairing, standings, and automatic round-advancement workflow as other MaxChess tournaments. Full two-account event testing and owner-verification email setup remain.
 - **Hall of Fame — available in Community Hub:** published awards and player highlights are displayed.
 - **Tournament medals — partial:** award records exist; a complete player trophy cabinet still needs integration.
 - **Player-of-the-month awards — available in Community Hub:** owner-published monthly recognition is supported.

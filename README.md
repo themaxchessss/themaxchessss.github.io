@@ -15,7 +15,7 @@ Free online chess: play a friend or a beginner computer, solve puzzles, learn th
 ## Server-side configuration and safety
 
 - Never commit Supabase service-role keys, Resend keys, or other private credentials. Store them as Supabase Edge Function secrets.
-- The owner-verification function reads the owner email from the `MAXCHESS_OWNER_EMAIL` Edge Function secret; the public repository intentionally does not contain that address.
+- The owner-verification function reads `MAXCHESS_OWNER_EMAIL` and `MAXCHESS_OWNER_FROM` from Supabase Edge Function secrets; the public repository intentionally contains neither the owner address nor a private credential. `MAXCHESS_OWNER_FROM` must use a sender on a domain verified in Resend. The `onboarding@resend.dev` fallback is test-only and Resend restricts it to the Resend account email.
 - The optional `maxchess-ai-answer` function is separate from core MaxChess and requires an external OpenAI API key, which may incur charges. Core MaxChess must not depend on it or enable paid AI features without explicit owner approval.
 - Keep Row Level Security enabled and grant access only to the roles and users that need it.
 

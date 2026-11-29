@@ -63,6 +63,7 @@ jobs:
           for (const path of ['maxchess-play-together.html', 'school-leagues.html', 'achievements.html']) {
             if (!html.includes(path)) throw new Error('Homepage navigation is missing ' + path);
           }
+          if (!html.includes('disable-funding=venmo')) throw new Error('Homepage checkout should disable Venmo');
           if (!html.includes("LICHESS_OAUTH_REDIRECT='https://themaxchessss.github.io/'")) {
             throw new Error('Main Lichess OAuth redirect URI is incorrect');
           }

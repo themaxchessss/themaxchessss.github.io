@@ -61,11 +61,11 @@ jobs:
           ];
           for (const file of pages) {
             const html = fs.readFileSync(file, 'utf8');
-            const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map(m => m[1]);
-            const refs = [...html.matchAll(/(?:\\$|document\\.getElementById)\\(\\s*['"]([^'"]+)['"]\\s*\\)/g)].map(m => m[1]);
+            const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(m => m[1]);
+            const refs = [...html.matchAll(/(?:\$|document\.getElementById)\(\s*['"]([^'"]+)['"]\s*\)/g)].map(m => m[1]);
             const missing = [...new Set(refs.filter(id => !ids.includes(id)))];
             if (missing.length) throw new Error(file + ' has missing DOM IDs: ' + missing.join(', '));
-            const scripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)]
+            const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
               .map(m => m[1]).filter(s => s.trim());
             scripts.forEach(script => new vm.Script(script, { filename: file }));
           }

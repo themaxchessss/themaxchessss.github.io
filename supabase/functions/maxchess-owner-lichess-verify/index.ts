@@ -5,6 +5,7 @@ const SITE = "https://themaxchessss.github.io";
 const REDIRECT = SITE + "/maxchess-community-hub.html";
 const OWNER_ID = "f686e7f3-45ee-47bd-9279-c835b088744b";
 const OWNER_EMAIL = Deno.env.get("MAXCHESS_OWNER_EMAIL") || "";
+const OWNER_EMAIL_FROM = Deno.env.get("MAXCHESS_OWNER_FROM") || "MaxChess <onboarding@resend.dev>";
 const cors = {
   "Access-Control-Allow-Origin": SITE,
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -52,7 +53,7 @@ async function sendOwnerCode(apiKey: string, code: string) {
     method: "POST",
     headers: { "Authorization": "Bearer " + apiKey, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: "MaxChess <onboarding@resend.dev>",
+      from: OWNER_EMAIL_FROM,
       to: [OWNER_EMAIL],
       subject: "Your MaxChess owner verification code",
       text: "Your MaxChess owner verification code is " + code + ". It expires in 5 minutes. If you did not request this, ignore this email.",

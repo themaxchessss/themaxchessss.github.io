@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d16"><title>Play Together · MaxChess</title>
+<style>
+:root{color-scheme:dark;--bg:#080d16;--panel:#111d2c;--line:#344b63;--gold:#e8bd61;--blue:#75bfff;--muted:#a6b6c9;--green:#79dda9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#263e58,#0a111c 55%,#05080e);color:#f5f7fb;font:15px/1.5 system-ui,Arial,sans-serif}
+a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}main{width:min(1120px,94vw);margin:auto;padding:18px 0 54px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:10px 2px 16px}
+.brand{font-weight:1000;letter-spacing:3px;color:var(--gold);font-size:23px}.nav{display:flex;gap:9px;flex-wrap:wrap}.nav a,button{border:1px solid #8c713b;border-radius:7px;padding:9px 13px;background:#1a2432;color:#fff;font:inherit;font-weight:750;cursor:pointer}
+.nav a{font-size:13px}.hero{padding:25px 4px 14px}.eyebrow{color:var(--blue);font-size:10px;letter-spacing:2px;font-weight:900}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.04;margin:5px 0;color:#fff}h2{font-size:19px;margin:0 0 6px;color:var(--gold)}h3{font-size:15px;margin:14px 0 6px;color:#fff}
+.muted,.desc{color:var(--muted)}.desc{font-size:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card{background:linear-gradient(145deg,#17283b,#0c1521);border:1px solid var(--line);border-radius:9px;padding:17px;min-width:0;box-shadow:0 12px 28px #0004}
+.wide{grid-column:1/-1}label{display:block;font-size:12px;font-weight:800;margin:9px 0 4px}
+input,select{width:100%;min-width:0;padding:10px;border-radius:6px;border:1px solid #4b627a;background:#080f19;color:#fff;font:inherit}
+button.primary{background:linear-gradient(135deg,#ffe69a,#d4a43e);color:#17130a;border:0}button.secondary{background:#17283b;border-color:#4b627a}
+button:disabled{opacity:.5;cursor:not-allowed}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+.list{display:grid;gap:8px;margin-top:10px}.item{padding:10px 11px;border:1px solid var(--line);border-radius:7px;background:#0a1420;overflow-wrap:anywhere}
+.item b{color:#fff}.item small{display:block;color:var(--muted);font-size:12px}.status{font-size:12px;color:var(--muted);min-height:18px;margin-top:8px}
+.good{color:var(--green)}.warn{color:#f2c46b}.empty{color:var(--muted);font-size:13px;padding:10px}
+.pill{display:inline-block;padding:3px 7px;border:1px solid #8c713b;border-radius:99px;color:var(--gold);font-size:10px;font-weight:800}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.actions button{font-size:12px;padding:7px 10px}
+.note{border-left:3px solid var(--blue);background:#0b1522;padding:10px 12px;color:var(--muted);font-size:12px;margin:12px 0}
+footer{border-top:1px solid var(--line);margin-top:24px;padding-top:15px;color:var(--muted);font-size:12px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.card{padding:14px}.hero{padding-top:18px}}
+</style>
+</head>
+<body><main>
+<header><div class="brand">MAXCHESS</div><nav class="nav" aria-label="MaxChess links"><a href="./index.html">Home &amp; Play</a><a href="./maxchess-universe.html">Universe</a><a href="./maxchess-community-hub.html">Community Hub</a><a href="./maxchess-world.html">World Hub</a></nav></header>
+<section class="hero"><div class="eyebrow">PLAY · FRIENDS · SCHOOLS</div><h1>Play Together</h1><p class="muted">Invite friends to games, request rematches and manage school chess groups. MaxChess remains free.</p><div id="accountState" class="status" aria-live="polite">Connecting to MaxChess…</div></section>
+<div class="note">Sign in with your normal MaxChess account. Friend invitations and rematches use MaxChess's existing secure database functions. School rosters show each student's MaxChess game count; they do not expose private contact details.</div>
+<div class="grid">
+<section class="card"><h2>👥 Find players &amp; add friends</h2><p class="desc">Search by MaxChess username. Only send requests to people you know.</p><label for="playerSearch">Player username</label><div class="row"><input id="playerSearch" maxlength="30" autocomplete="off" placeholder="Search username"><button id="searchPlayers" class="primary" type="button">Search</button></div><div id="searchResults" class="list"><div class="empty">Search for a player to begin.</div></div><div id="friendStatus" class="status" aria-live="polite"></div></section>
+<section class="card"><h2>✉️ Friend requests</h2><p class="desc">Review requests sent to you and see requests you have sent.</p><div id="friendRequests" class="list"><div class="empty">Loading friend requests…</div></div><h3>Your friends</h3><div id="friendList" class="list"><div class="empty">Loading friends…</div></div></section>
+<section class="card"><h2>♟ Challenge a friend</h2><p class="desc">Only accepted friends can receive a game invitation.</p><label for="challengeFriend">Friend</label><select id="challengeFriend"><option value="">Loading friends…</option></select><label for="challengeClock">Time control</label><select id="challengeClock"><option>3+0</option><option>5+0</option><option selected>10+0</option><option>15+0</option><option>15+10</option><option>30+0</option><option>0+0</option></select><button id="sendFriendInvite" class="primary" type="button">Send game invitation</button><div id="challengeStatus" class="status" aria-live="polite"></div><h3>Game invitations</h3><div id="gameInvites" class="list"><div class="empty">Loading invitations…</div></div></section>
+<section class="card"><h2>🔁 Rematches</h2><p class="desc">Send a rematch request from one of your completed games, or answer an invitation.</p><div id="completedGames" class="list"><div class="empty">Loading completed games…</div></div><h3>Incoming rematch requests</h3><div id="rematchInvites" class="list"><div class="empty">Loading rematches…</div></div><div id="rematchStatus" class="status" aria-live="polite"></div></section>
+<section class="card wide"><h2>🏫 School chess groups</h2><p class="desc">Teachers can create a class and share its join code. Students can join with that code. Teachers can view the roster and the MaxChess games-played totals that students' accounts share with the class.</p><div class="grid">
+<div><h3>Create a class</h3><label for="className">Class or school group name</label><input id="className" maxlength="60" placeholder="Example: Room 12 Chess Club"><button id="createClass" class="primary" type="button">Create class</button><div id="createClassStatus" class="status" aria-live="polite"></div></div>
+<div><h3>Join a class</h3><label for="joinCode">Teacher's join code</label><input id="joinCode" maxlength="8" autocapitalize="characters" placeholder="8-character code"><button id="joinClass" type="button">Join class</button><div id="joinClassStatus" class="status" aria-live="polite"></div></div>
+</div><h3>Your classes</h3><div id="classList" class="list"><div class="empty">Loading your classes…</div></div><div id="classRoster" class="list"></div>
+<div class="note">School groups are shared class rosters, not a full inter-school tournament league yet. Class-specific fixtures, points tables and school championships still need to be connected to the tournament pairing system. Students' external chess accounts appear to teachers only when the student has explicitly enabled sharing.</div></section>
+</div>
+<footer>MaxChess · Free chess for everyone · Keep public usernames and chats appropriate · Never share passwords, home addresses or private contact details.</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+'use strict';
+const SUPABASE_URL='https://bvukakfhkebpsviehirr.supabase.co';
+const KEY='sb_publishable_YTyppUkZGBFHmaNOg2ZSMg_xiFJw2rG';
+const db=window.supabase.createClient(SUPABASE_URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+let user=null,friendRows=[],classRows=[];
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function say(id,msg,kind){const e=$(id);if(e){e.textContent=msg;e.className='status'+(kind?' '+kind:'')}}
+function fail(e){return e?.message||'Something went wrong. Please try again.'}
+async function namesFor(ids){const clean=[...new Set(ids.filter(Boolean))];if(!clean.length)return{};const q=await db.from('profiles').select('id,username').in('id',clean);return Object.fromEntries((q.data||[]).map(p=>[p.id,p.username||'MaxChess player']))}
+function signedIn(){if(!user){say('friendStatus','Sign in on the main MaxChess website first.','warn');return false}return true}
+async function searchPlayers(){
+ if(!signedIn())return;
+ const term=$('playerSearch').value.trim().replace(/[%_]/g,'');
+ if(term.length<2){$('searchResults').innerHTML='<div class="empty">Enter at least two username characters.</div>';return}
+ const q=await db.from('profiles').select('id,username,rating').ilike('username','%'+term+'%').neq('id',user.id).order('username').limit(12);
+ if(q.error){$('searchResults').innerHTML='<div class="empty">Player search is temporarily unavailable.</div>';return}
+ if(!q.data?.length){$('searchResults').innerHTML='<div class="empty">No matching players found.</div>';return}
+ const existing=await db.from('friendships').select('id,requester_id,addressee_id,status').or('requester_id.eq.'+user.id+',addressee_id.eq.'+user.id);
+ const relation=new Map((existing.data||[]).map(f=>[f.requester_id===user.id?f.addressee_id:f.requester_id,f]));
+ $('searchResults').innerHTML=q.data.map(p=>{const f=relation.get(p.id);const label=f?.status==='accepted'?'Already friends':f?.status==='pending'?(f.requester_id===user.id?'Request sent':'They requested you'):'Send friend request';return '<div class="item"><b>'+esc(p.username)+'</b><small>MaxChess rating: '+Number(p.rating||1200).toLocaleString()+'</small><div class="actions">'+(f?'<span class="pill">'+esc(label)+'</span>':'<button class="primary" data-add-friend="'+p.id+'" type="button">Send friend request</button>')+'</div></div>'}).join('');
+}
+async function addFriend(id){
+ if(!signedIn())return;
+ const check=await db.from('friendships').select('id,status').or('and(requester_id.eq.'+user.id+',addressee_id.eq.'+id+'),and(requester_id.eq.'+id+',addressee_id.eq.'+user.id+')').limit(1);
+ if(check.data?.length){say('friendStatus','A request or friendship already exists.','warn');return}
+ const q=await db.from('friendships').insert({requester_id:user.id,addressee_id:id,status:'pending'});
+ if(q.error){say('friendStatus','Could not send request: '+fail(q.error),'warn');return}
+ say('friendStatus','Friend request sent.','good');await loadFriends();
+}
+async function loadFriends(){
+ if(!user){$('friendRequests').innerHTML='<div class="empty">Sign in to view friend requests.</div>';$('friendList').innerHTML='<div class="empty">Sign in to view friends.</div>';$('challengeFriend').innerHTML='<option value="">Sign in first</option>';return}
+ const q=await db.from('friendships').select('id,requester_id,addressee_id,status,created_at').or('requester_id.eq.'+user.id+',addressee_id.eq.'+user.id).order('created_at',{ascending:false}).limit(100);
+ if(q.error){$('friendRequests').innerHTML='<div class="empty">Friend requests are unavailable.</div>';return}
+ friendRows=q.data||[];
+ const ids=friendRows.flatMap(f=>[f.requester_id,f.addressee_id]),names=await namesFor(ids);
+ const incoming=friendRows.filter(f=>f.status==='pending'&&f.addressee_id===user.id);
+ const outgoing=friendRows.filter(f=>f.status==='pending'&&f.requester_id===user.id);
+ $('friendRequests').innerHTML=[...incoming.map(f=>'<div class="item"><b>'+esc(names[f.requester_id]||'Player')+'</b><small>Wants to be your friend</small><div class="actions"><button class="primary" data-friend-response="'+f.id+'" data-accept="true">Accept</button><button class="secondary" data-friend-response="'+f.id+'" data-accept="false">Decline</button></div></div>'),...outgoing.map(f=>'<div class="item"><b>'+esc(names[f.addressee_id]||'Player')+'</b><small>Friend request sent · pending</small></div>')].join('')||'<div class="empty">No pending friend requests.</div>';
+ const accepted=friendRows.filter(f=>f.status==='accepted').map(f=>({id:f.requester_id===user.id?f.addressee_id:f.requester_id,name:names[f.requester_id===user.id?f.addressee_id:f.requester_id]||'Player'}));
+ $('friendList').innerHTML=accepted.length?accepted.map(f=>'<div class="item"><b>'+esc(f.name)+'</b><small>Accepted friend</small></div>').join(''):'<div class="empty">No friends yet. Search for a player to send a request.</div>';
+ $('challengeFriend').innerHTML='<option value="">Choose a friend…</option>'+accepted.map(f=>'<option value="'+f.id+'">'+esc(f.name)+'</option>').join('');
+}
+async function respondFriend(id,accept){
+ const q=await db.from('friendships').update({status:accept?'accepted':'declined',updated_at:new Date().toISOString()}).eq('id',id).eq('addressee_id',user.id).eq('status','pending');
+ if(q.error){say('friendStatus','Could not update request: '+fail(q.error),'warn');return}
+ say('friendStatus',accept?'Friend request accepted.':'Friend request declined.','good');await loadFriends();
+}
+async function sendFriendInvite(){
+ if(!signedIn())return;
+ const friend=$('challengeFriend').value,clock=$('challengeClock').value;
+ if(!friend){say('challengeStatus','Choose an accepted friend first.','warn');return}
+ const b=$('sendFriendInvite');b.disabled=true;
+ const q=await db.rpc('send_friend_game_invite',{p_friend_id:friend,p_time_control:clock});b.disabled=false;
+ if(q.error){say('challengeStatus','Invitation not sent: '+fail(q.error),'warn');return}
+ say('challengeStatus','Game invitation sent.','good');await loadGameInvites();
+}
+async function loadGameInvites(){
+ if(!user){$('gameInvites').innerHTML='<div class="empty">Sign in to view game invitations.</div>';return}
+ const q=await db.from('friend_game_invites').select('id,requester_id,addressee_id,time_control,status,created_at,game_id').or('requester_id.eq.'+user.id+',addressee_id.eq.'+user.id).order('created_at',{ascending:false}).limit(30);
+ if(q.error){$('gameInvites').innerHTML='<div class="empty">Game invitations are unavailable.</div>';return}
+ const rows=q.data||[],names=await namesFor(rows.flatMap(x=>[x.requester_id,x.addressee_id]));
+ $('gameInvites').innerHTML=rows.length?rows.map(x=>{const incoming=x.addressee_id===user.id&&x.status==='pending';const other=x.requester_id===user.id?x.addressee_id:x.requester_id;return '<div class="item"><b>'+esc(names[other]||'Player')+'</b><small>'+esc(x.time_control)+' · '+esc(x.status)+'</small>'+(incoming?'<div class="actions"><button class="primary" data-game-response="'+x.id+'" data-accept="true">Accept &amp; start game</button><button class="secondary" data-game-response="'+x.id+'" data-accept="false">Decline</button></div>':x.game_id?'<small>Game created. Find it in Play → unfinished games.</small>':'')+'</div>'}).join(''):'<div class="empty">No game invitations yet.</div>';
+}
+async function respondGameInvite(id,accept){
+ const q=await db.rpc('respond_friend_game_invite',{p_invite_id:id,p_accept:accept});
+ if(q.error){say('challengeStatus','Could not respond: '+fail(q.error),'warn');return}
+ say('challengeStatus',accept?'Game accepted. Open Play → unfinished games to continue.':'Game invitation declined.','good');
+ await Promise.all([loadGameInvites(),loadCompletedGames()]);
+}
+async function loadCompletedGames(){
+ if(!user){$('completedGames').innerHTML='<div class="empty">Sign in to see completed games.</div>';return}
+ const q=await db.from('games').select('id,white_player,black_player,status,time_control,updated_at').neq('status','active').or('white_player.eq.'+user.id+',black_player.eq.'+user.id).order('updated_at',{ascending:false}).limit(12);
+ if(q.error){$('completedGames').innerHTML='<div class="empty">Completed games are unavailable.</div>';return}
+ const rows=q.data||[],names=await namesFor(rows.flatMap(g=>[g.white_player,g.black_player]));
+ $('completedGames').innerHTML=rows.length?rows.map(g=>{const opponent=g.white_player===user.id?g.black_player:g.white_player;return '<div class="item"><b>vs '+esc(names[opponent]||'Player')+'</b><small>'+esc(g.status.replace('_',' '))+' · '+esc(g.time_control||'Casual')+' · '+new Date(g.updated_at).toLocaleDateString()+'</small><div class="actions"><button class="primary" data-send-rematch="'+g.id+'" type="button">Request rematch</button></div></div>'}).join(''):'<div class="empty">No completed games to rematch yet.</div>';
+}
+async function sendRematch(id){
+ const q=await db.rpc('send_game_rematch_invite',{p_game_id:id});
+ if(q.error){say('rematchStatus','Could not request rematch: '+fail(q.error),'warn');return}
+ say('rematchStatus','Rematch request sent.','good');await loadRematches();
+}
+async function loadRematches(){
+ if(!user){$('rematchInvites').innerHTML='<div class="empty">Sign in to see rematches.</div>';return}
+ const q=await db.from('game_rematch_invites').select('id,original_game_id,requester_id,addressee_id,time_control,status,created_at,new_game_id').or('requester_id.eq.'+user.id+',addressee_id.eq.'+user.id).order('created_at',{ascending:false}).limit(30);
+ if(q.error){$('rematchInvites').innerHTML='<div class="empty">Rematches are unavailable.</div>';return}
+ const rows=q.data||[],names=await namesFor(rows.flatMap(x=>[x.requester_id,x.addressee_id]));
+ $('rematchInvites').innerHTML=rows.length?rows.map(x=>{const incoming=x.addressee_id===user.id&&x.status==='pending',other=x.requester_id===user.id?x.addressee_id:x.requester_id;return '<div class="item"><b>'+esc(names[other]||'Player')+'</b><small>'+esc(x.status)+' · '+esc(x.time_control)+'</small>'+(incoming?'<div class="actions"><button class="primary" data-rematch-response="'+x.id+'" data-accept="true">Accept rematch</button><button class="secondary" data-rematch-response="'+x.id+'" data-accept="false">Decline</button></div>':x.new_game_id?'<small>New game created. Find it in Play → unfinished games.</small>':'')+'</div>'}).join(''):'<div class="empty">No rematch invitations yet.</div>';
+}
+async function respondRematch(id,accept){
+ const q=await db.rpc('respond_game_rematch_invite',{p_invite_id:id,p_accept:accept});
+ if(q.error){say('rematchStatus','Could not respond: '+fail(q.error),'warn');return}
+ say('rematchStatus',accept?'Rematch accepted. Open Play → unfinished games to continue.':'Rematch declined.','good');await Promise.all([loadRematches(),loadCompletedGames()]);
+}
+async function loadClasses(){
+ if(!user){$('classList').innerHTML='<div class="empty">Sign in to manage school groups.</div>';return}
+ const q=await db.rpc('maxchess_school_my_classes');
+ if(q.error){$('classList').innerHTML='<div class="empty">School groups are unavailable: '+esc(fail(q.error))+'</div>';return}
+ classRows=q.data||[];
+ $('classList').innerHTML=classRows.length?classRows.map(c=>'<div class="item"><div><b>'+esc(c.class_name)+'</b><small>'+(c.teacher?'Teacher / organizer':'Student member')+' · Joined '+new Date(c.joined_at).toLocaleDateString()+'</small>'+(c.teacher?'<small>Class join code: <b>'+esc(c.join_code)+'</b></small>':'')+'</div>'+(c.teacher?'<button class="secondary" data-roster="'+c.class_id+'" type="button">View roster</button>':'')+'</div>').join(''):'<div class="empty">No school groups yet. Create one or join with a teacher code.</div>';
+}
+async function createClass(){
+ if(!signedIn())return;
+ const name=$('className').value.trim();if(name.length<2){say('createClassStatus','Enter a class name with at least two characters.','warn');return}
+ const q=await db.rpc('maxchess_school_create_class',{p_name:name});
+ if(q.error){say('createClassStatus','Could not create class: '+fail(q.error),'warn');return}
+ $('className').value='';say('createClassStatus','Class created. Share this join code with students: '+q.data.join_code,'good');await loadClasses();
+}
+async function joinClass(){
+ if(!signedIn())return;
+ const code=$('joinCode').value.trim().toUpperCase();if(code.length!==8){say('joinClassStatus','Enter the full eight-character join code.','warn');return}
+ const q=await db.rpc('maxchess_school_join',{p_code:code});
+ if(q.error){say('joinClassStatus','Could not join class: '+fail(q.error),'warn');return}
+ $('joinCode').value='';say('joinClassStatus','You joined '+q.data.class_name+'.','good');await loadClasses();
+}
+async function showRoster(id){
+ const box=$('classRoster');box.innerHTML='<div class="empty">Loading class roster…</div>';
+ const q=await db.rpc('maxchess_school_roster',{p_class:id});
+ if(q.error){box.innerHTML='<div class="empty">Roster unavailable: '+esc(fail(q.error))+'</div>';return}
+ const rows=q.data||[];
+ box.innerHTML='<h3>Class roster · '+rows.length+' students</h3>'+(rows.length?rows.map(p=>'<div class="item"><b>'+esc(p.username)+'</b><small>Rating '+Number(p.rating||1200).toLocaleString()+' · '+Number(p.maxchess_games_played||0).toLocaleString()+' MaxChess games · Joined '+new Date(p.joined_at).toLocaleDateString()+'</small><small>Shared Lichess: '+esc(p.lichess_username||'Not shared')+' · Shared Chess.com: '+esc(p.chesscom_username||'Not shared')+'</small></div>').join(''):'<div class="empty">No students have joined yet.</div>');
+}
+async function refresh(){
+ const s=await db.auth.getSession();user=s.data?.session?.user||null;
+ $('accountState').innerHTML=user?'Signed in · <a href="./index.html">Manage your MaxChess account</a>':'Not signed in · <a href="./index.html">Sign in on the main MaxChess site</a>';
+ if(!user){await Promise.all([loadFriends(),loadGameInvites(),loadCompletedGames(),loadRematches(),loadClasses()]);return}
+ await Promise.all([loadFriends(),loadGameInvites(),loadCompletedGames(),loadRematches(),loadClasses()]);
+}
+$('searchPlayers').addEventListener('click',searchPlayers);
+$('playerSearch').addEventListener('keydown',e=>{if(e.key==='Enter')searchPlayers()});
+$('sendFriendInvite').addEventListener('click',sendFriendInvite);
+$('createClass').addEventListener('click',createClass);
+$('joinClass').addEventListener('click',joinClass);
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b||!user)return;
+ if(b.dataset.addFriend){b.disabled=true;await addFriend(b.dataset.addFriend);await searchPlayers()}
+ if(b.dataset.friendResponse)await respondFriend(b.dataset.friendResponse,b.dataset.accept==='true');
+ if(b.dataset.gameResponse)await respondGameInvite(b.dataset.gameResponse,b.dataset.accept==='true');
+ if(b.dataset.sendRematch)await sendRematch(b.dataset.sendRematch);
+ if(b.dataset.rematchResponse)await respondRematch(b.dataset.rematchResponse,b.dataset.accept==='true');
+ if(b.dataset.roster)await showRoster(b.dataset.roster);
+});
+db.auth.onAuthStateChange(()=>setTimeout(refresh,0));
+refresh().catch(e=>{console.error(e);$('accountState').textContent='Could not connect. Refresh the page and try again.'});
+setInterval(()=>{if(document.visibilityState==='visible')refresh()},20000);
+})();
+</script></body></html>

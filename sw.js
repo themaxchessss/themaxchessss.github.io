@@ -3,6 +3,8 @@ const SHELL = [
   "./",
   "./index.html",
   "./maxchess-universe.html",
+  "./maxchess-community-hub.html",
+  "./maxchess-world.html",
   "./manifest.webmanifest",
   "./icon.svg",
   "./404.html",

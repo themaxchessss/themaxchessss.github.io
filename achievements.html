@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d16"><title>MaxChess Achievements</title>
+<style>
+:root{color-scheme:dark;--gold:#e8bd61;--line:#344b63;--muted:#a6b6c9;--green:#79dda9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#263e58,#0a111c 55%,#05080e);color:#f5f7fb;font:15px/1.5 system-ui,Arial,sans-serif}
+a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}main{width:min(1120px,94vw);margin:auto;padding:18px 0 54px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:10px 2px 16px}
+.brand{font-weight:1000;letter-spacing:3px;color:var(--gold);font-size:23px}.nav{display:flex;gap:9px;flex-wrap:wrap}.nav a,button{border:1px solid #8c713b;border-radius:7px;padding:9px 13px;background:#1a2432;color:#fff;font:inherit;font-weight:750;cursor:pointer}
+.nav a{font-size:13px}.hero{padding:25px 4px 14px}.eyebrow{color:#75bfff;font-size:10px;letter-spacing:2px;font-weight:900}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.04;margin:5px 0;color:#fff}h2{font-size:19px;margin:0 0 6px;color:var(--gold)}
+.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.card{background:linear-gradient(145deg,#17283b,#0c1521);border:1px solid var(--line);border-radius:9px;padding:16px;min-width:0;box-shadow:0 12px 28px #0004}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.stat{border:1px solid var(--line);background:#0a1420;border-radius:8px;padding:12px;text-align:center}
+.stat strong{display:block;font-size:25px;color:var(--gold);font-variant-numeric:tabular-nums}.stat span{font-size:11px;color:var(--muted)}
+.achievement{display:flex;gap:12px;align-items:flex-start}.medal{width:48px;height:48px;flex:0 0 48px;border-radius:50%;display:grid;place-items:center;background:#253449;border:1px solid #53657b;font-size:23px;filter:grayscale(1);opacity:.65}
+.unlocked .medal{background:linear-gradient(145deg,#fff0b2,#b8862e);border-color:#f3d58a;filter:none;opacity:1}
+.achievement h3{font-size:14px;margin:0 0 3px}.achievement p{font-size:12px;color:var(--muted);margin:0 0 8px}
+.progress{height:7px;border-radius:99px;background:#26384a;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,#b88a37,#f4d47c);border-radius:99px}
+.meta{font-size:11px;color:var(--muted);margin-top:5px}.status{font-size:12px;color:var(--muted);min-height:18px;margin-top:8px}
+.note{border-left:3px solid #75bfff;background:#0b1522;padding:10px 12px;color:var(--muted);font-size:12px;margin:12px 0}
+button.secondary{background:#17283b;border-color:#4b627a}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:14px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body><main>
+<header><div class="brand">MAXCHESS</div><nav class="nav"><a href="./index.html">Home &amp; Play</a><a href="./maxchess-universe.html">Player Universe</a><a href="./maxchess-play-together.html">Play Together</a><a href="./maxchess-community-hub.html">Community</a></nav></header>
+<section class="hero"><div class="eyebrow">YOUR CHESS JOURNEY</div><h1>Achievements</h1><p class="muted">A collection of milestones earned by playing, making friends, joining tournaments and contributing to MaxChess. No purchases are needed.</p><div id="accountState" class="status" aria-live="polite">Connecting to MaxChess…</div></section>
+<div class="note">Achievements are calculated from your MaxChess account activity. They do not change your rating, give competitive advantages or unlock paid features.</div>
+<div class="stats" id="stats"><div class="stat"><strong>—</strong><span>Completed games</span></div><div class="stat"><strong>—</strong><span>Victories</span></div><div class="stat"><strong>—</strong><span>Friends</span></div><div class="stat"><strong>—</strong><span>Tournaments</span></div></div>
+<div class="row" style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin:15px 0"><h2>Your collection</h2><button id="refresh" class="secondary" type="button">Refresh progress</button></div>
+<div id="collection" class="grid"><div class="card muted">Sign in to load your achievements.</div></div>
+<div id="dataStatus" class="status" aria-live="polite"></div>
+<footer class="muted" style="border-top:1px solid var(--line);margin-top:24px;padding-top:15px;font-size:12px">MaxChess · Every milestone is earned by playing and participating. MaxChess remains free.</footer>
+</main>
+<script>
+(function(){
+'use strict';
+const SUPABASE_URL='https://bvukakfhkebpsviehirr.supabase.co';
+const KEY='sb_publishable_YTyppUkZGBFHmaNOg2ZSMg_xiFJw2rG';
+const db=window.supabase.createClient(SUPABASE_URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let user=null;
+const definitions=[
+ {id:'first-game',name:'First Game',icon:'♟',description:'Finish your first MaxChess game.',metric:'games',target:1},
+ {id:'ten-games',name:'Getting Started',icon:'♟',description:'Finish 10 MaxChess games.',metric:'games',target:10},
+ {id:'fifty-games',name:'Regular Player',icon:'🏅',description:'Finish 50 MaxChess games.',metric:'games',target:50},
+ {id:'hundred-games',name:'Century Club',icon:'👑',description:'Finish 100 MaxChess games.',metric:'games',target:100},
+ {id:'first-win',name:'First Victory',icon:'🏆',description:'Win your first MaxChess game.',metric:'wins',target:1},
+ {id:'ten-wins',name:'Winning Form',icon:'🥇',description:'Win 10 MaxChess games.',metric:'wins',target:10},
+ {id:'twenty-five-wins',name:'Victory Collector',icon:'🏆',description:'Win 25 MaxChess games.',metric:'wins',target:25},
+ {id:'first-draw',name:'Peaceful Finish',icon:'🤝',description:'Finish your first drawn game.',metric:'draws',target:1},
+ {id:'five-draws',name:'Draw Specialist',icon:'🤝',description:'Finish five drawn games.',metric:'draws',target:5},
+ {id:'first-friend',name:'First Friend',icon:'👥',description:'Build your first accepted MaxChess friendship.',metric:'friends',target:1},
+ {id:'five-friends',name:'Friendly Five',icon:'🌟',description:'Have five accepted MaxChess friendships.',metric:'friends',target:5},
+ {id:'tournament-debut',name:'Tournament Debut',icon:'🏟️',description:'Enter your first MaxChess tournament.',metric:'tournaments',target:1},
+ {id:'tournament-five',name:'Tournament Regular',icon:'🎖️',description:'Enter five MaxChess tournaments.',metric:'tournaments',target:5},
+ {id:'school-team',name:'School Team',icon:'🏫',description:'Join or organize a MaxChess school class.',metric:'classes',target:1},
+ {id:'puzzle-creator',name:'Puzzle Creator',icon:'🧩',description:'Publish your first approved community puzzle.',metric:'puzzles',target:1},
+ {id:'puzzle-five',name:'Puzzle Builder',icon:'🧠',description:'Publish five approved community puzzles.',metric:'puzzles',target:5},
+ {id:'first-award',name:'MaxChess Recognition',icon:'👑',description:'Receive your first MaxChess award.',metric:'awards',target:1}
+];
+async function load(){
+ const session=await db.auth.getSession();user=session.data?.session?.user||null;
+ $('accountState').innerHTML=user?'Signed in · <a href="./index.html">Manage your MaxChess account</a>':'Not signed in · <a href="./index.html">Sign in on the main MaxChess site</a>';
+ if(!user){$('collection').innerHTML='<div class="card muted">Sign in on the main MaxChess website to see your achievements.</div>';return}
+ $('collection').innerHTML='<div class="card muted">Loading your milestones…</div>';
+ const id=user.id,orFilter='white_player.eq.'+id+',black_player.eq.'+id;
+ const queries=await Promise.all([
+  db.from('games').select('id,status,white_player,black_player').in('status',['white_won','black_won','draw']).or(orFilter).limit(1000),
+  db.from('friendships').select('id').eq('status','accepted').or('requester_id.eq.'+id+',addressee_id.eq.'+id).limit(1000),
+  db.from('tournament_players').select('tournament_id').eq('user_id',id).limit(1000),
+  db.from('community_puzzles').select('id,status').eq('author_id',id).eq('status','approved').limit(1000),
+  db.rpc('maxchess_school_my_classes'),
+  db.from('tournament_awards').select('user_id').eq('user_id',id).limit(1000)
+ ]);
+ const [g,f,t,p,c,a]=queries,problems=[];
+ for(const [name,q] of [['games',g],['friends',f],['tournaments',t],['puzzles',p],['school classes',c],['awards',a]])if(q.error)problems.push(name);
+ const games=g.data||[],friends=f.data||[],tournaments=t.data||[],puzzles=p.data||[],classes=c.data||[],awards=a.data||[];
+ const wins=games.filter(x=>(x.white_player===id&&x.status==='white_won')||(x.black_player===id&&x.status==='black_won')).length;
+ const draws=games.filter(x=>x.status==='draw').length;
+ const metrics={games:games.length,wins,draws,friends:friends.length,tournaments:tournaments.length,classes:classes.length,puzzles:puzzles.length,awards:awards.length};
+ $('stats').innerHTML=[
+  ['Completed games',metrics.games],['Victories',metrics.wins],['Friends',metrics.friends],['Tournaments',metrics.tournaments]
+ ].map(([label,value])=>'<div class="stat"><strong>'+Number(value).toLocaleString()+'</strong><span>'+label+'</span></div>').join('');
+ $('collection').innerHTML=definitions.map(d=>{
+  const value=Number(metrics[d.metric]||0),unlocked=value>=d.target,pct=Math.min(100,Math.round(value/d.target*100));
+  return '<article class="card '+(unlocked?'unlocked':'')+'"><div class="achievement"><div class="medal" aria-hidden="true">'+d.icon+'</div><div style="min-width:0;flex:1"><h3>'+esc(d.name)+(unlocked?' <span class="meta">· UNLOCKED</span>':'')+'</h3><p>'+esc(d.description)+'</p><div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="'+d.target+'" aria-valuenow="'+Math.min(value,d.target)+'"><span style="width:'+pct+'%"></span></div><div class="meta">'+Math.min(value,d.target)+' / '+d.target+'</div></div></div></article>';
+ }).join('');
+ $('dataStatus').textContent=problems.length?'Some progress sources could not be loaded: '+problems.join(', ')+'. Those achievements may show incomplete progress.':'Your achievement progress is up to date.';
+}
+$('refresh').addEventListener('click',()=>load().catch(e=>{$('dataStatus').textContent=e?.message||'Could not refresh achievements.'}));
+db.auth.onAuthStateChange(()=>setTimeout(()=>load().catch(()=>{}),0));
+load().catch(e=>{$('accountState').textContent=e?.message||'Could not connect to MaxChess.'});
+})();
+</script>
+</body></html>

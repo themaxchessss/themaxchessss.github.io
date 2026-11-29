@@ -656,14 +656,65 @@ main { width:min(980px, calc(100% - 32px)); min-width:0; }
 </div>
 <p class="lesson-feedback" data-quiz-feedback role="status" aria-live="polite"></p>
 </div>
+
 </article>
 
 </div>
 </section>
 
+<section class="panel" id="castlingPracticeLesson">
+<h2>♜ Interactive castling practice · Lesson 16</h2>
+<p class="muted">Castling moves your king two squares toward a rook, then places that rook beside the king. Choose a position, select the white king, and try the highlighted destination. The board uses the chess rules library to check whether the move is legal.</p>
+<div class="lesson-example"><b>Remember all the rules:</b>
+<ul>
+<li>The king has never moved, and the rook you castle with has never moved.</li>
+<li>Every square between the king and that rook is empty.</li>
+<li>Your king is not currently in check.</li>
+<li>The king does not cross an attacked square and does not finish on an attacked square.</li>
+<li>The rook may be attacked, and the rook may pass through an attacked square. Those facts alone do not stop castling.</li>
+</ul>
+<p>For kingside castling (O-O), White's king moves e1–g1 and the h1 rook moves to f1. For queenside castling (O-O-O), the king moves e1–c1 and the a1 rook moves to d1. On queenside, b1 must be empty too, even though the king does not cross b1.</p>
+</div>
+<div class="decoy-trainer" id="castlingTrainer">
+ <div class="decoy-trainer-head"><span>Choose a castling position</span><span id="castlingTurn">White to move</span></div>
+ <div class="decoy-controls" id="castlingCases">
+  <button type="button" class="secondary" data-castle-case="short">Legal: O-O</button>
+  <button type="button" class="secondary" data-castle-case="long">Legal: O-O-O</button>
+  <button type="button" class="secondary" data-castle-case="attacked">Attacked crossing square</button>
+  <button type="button" class="secondary" data-castle-case="blocked">Blocked path</button>
+  <button type="button" class="secondary" data-castle-case="moved">King moved earlier</button>
+ </div>
+ <p class="muted" id="castlingScenario">Position: the path is clear, neither king nor rook has moved, and the king's route is safe.</p>
+ <div class="decoy-board" id="castlingBoard" role="group" aria-label="Interactive chessboard for castling practice"></div>
+ <div class="decoy-controls">
+  <button type="button" id="castlingTry">Try castling</button>
+  <button type="button" class="secondary" id="castlingReset">Reset position</button>
+ </div>
+ <p class="decoy-explanation" id="castlingExplanation" role="status" aria-live="polite">Choose a position, then select the white king and a highlighted legal destination.</p>
+</div>
+<div class="lesson-quiz" data-lesson-quiz data-success="Correct! The king may not start in check, cross an attacked square, or finish on an attacked square. The rook being attacked is not the issue." data-hint="Castling safety is about the king's starting square, crossing square, and destination—not whether the rook is attacked.">
+<p><b>Try it 1:</b> Which squares must be safe from attack when White castles kingside?</p>
+<div class="lesson-choices">
+<button class="secondary" type="button" data-quiz-option data-correct="true" aria-pressed="false">e1, f1, and g1</button>
+<button class="secondary" type="button" data-quiz-option data-correct="false" aria-pressed="false">f1, g1, and h1</button>
+<button class="secondary" type="button" data-quiz-option data-correct="false" aria-pressed="false">e1, f1, g1, and h1</button>
+</div>
+<p class="lesson-feedback" data-quiz-feedback role="status" aria-live="polite"></p>
+</div>
+<div class="lesson-quiz" data-lesson-quiz data-success="Exactly. On queenside, b1 must be empty so the rook can travel from a1 to d1, but the king does not pass through b1. Its route is e1–d1–c1." data-hint="The king moves only two squares toward the rook. The rook still needs a clear path through b1." >
+<p><b>Try it 2:</b> When White castles queenside, must b1 be empty?</p>
+<div class="lesson-choices">
+<button class="secondary" type="button" data-quiz-option data-correct="true" aria-pressed="false">Yes. The rook needs that square to reach d1.</button>
+<button class="secondary" type="button" data-quiz-option data-correct="false" aria-pressed="false">No. Only d1 and c1 must be empty.</button>
+<button class="secondary" type="button" data-quiz-option data-correct="false" aria-pressed="false">No. The rook jumps over every piece.</button>
+</div>
+<p class="lesson-feedback" data-quiz-feedback role="status" aria-live="polite"></p>
+</div>
+</section>
+
 <section class="panel"><h2>Useful MaxChess places</h2><div class="grid">
 <div><b>♟ Puzzles</b><p class="muted">Practise tactics and calculation.</p><a href="./">Open MaxChess</a></div>
-<div><b>📚 Learn</b><p class="muted">Study chess lessons and opening principles.</p><a href="#quickLessons">Jump to quick lessons</a> · <a href="#doubleCheckLesson">Double-check lesson</a> · <a href="#enPassantLesson">En passant lesson</a></div>
+<div><b>📚 Learn</b><p class="muted">Study chess lessons and opening principles.</p><a href="#quickLessons">Jump to quick lessons</a> · <a href="#doubleCheckLesson">Double-check lesson</a> · <a href="#enPassantLesson">En passant lesson</a> · <a href="#castlingPracticeLesson">Castling practice</a></div>
 <div><b>🏆 Play</b><p class="muted">Put your practice into a real game.</p><a href="./">Play chess</a></div>
  <div><b>🏆 Tournament Desk</b><p class="muted">Organize players, practice Swiss-style rounds, record results and print standings.</p><a href="./tournament-desk.html">Open Tournament Desk</a></div>
  <div><b>💡 1,000 MaxChess Ideas</b><p class="muted">Explore the big idea library for future free features.</p><a href="./maxchess-1000-ideas.md">Open the idea library</a> <span class="muted">·</span> <a href="./maxchess-top-100.html">Best 100 shortlist</a></div>
@@ -824,5 +875,89 @@ paint();showTime();
   explanation.textContent='Board reset. White to move: select the pawn on e5, then tap d6.';
  });
  render();
+
 })();
-</script></body></html>
+
+/* Interactive Lesson 16 board: chess.js enforces every castling rule. */
+(function(){
+ const root=document.getElementById('castlingTrainer');if(!root)return;
+ const board=document.getElementById('castlingBoard');
+ const turn=document.getElementById('castlingTurn');
+ const scenario=document.getElementById('castlingScenario');
+ const explanation=document.getElementById('castlingExplanation');
+ const glyph={wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟'};
+ const cases={
+  short:{fen:'k7/8/8/8/8/8/8/4K2R w K - 0 1',from:'e1',to:'g1',label:'Legal kingside castling',intro:'The path is clear, neither king nor rook has moved, and the king’s route is safe.'},
+  long:{fen:'k7/8/8/8/8/8/8/R3K3 w Q - 0 1',from:'e1',to:'c1',label:'Legal queenside castling',intro:'The path b1, c1, and d1 is empty, the king and rook have not moved, and the king’s route is safe.'},
+  attacked:{fen:'k4r2/8/8/8/8/8/8/4K2R w K - 0 1',from:'e1',to:'g1',label:'Illegal: f1 is attacked',intro:'The black rook on f8 attacks f1. The king would cross that attacked square, so castling is illegal.'},
+  blocked:{fen:'k7/8/8/8/8/8/8/4KB1R w K - 0 1',from:'e1',to:'g1',label:'Illegal: bishop blocks the path',intro:'White’s bishop on f1 sits between the king and rook. Every square between them must be empty.'},
+  moved:{fen:'k7/8/8/8/8/8/8/4K2R w - - 0 1',from:'e1',to:'g1',label:'Illegal: king moved earlier',intro:'The king has already moved in this example. Castling rights are lost permanently, even though the king is back on e1.'}
+ };
+ let active='short',game=null,selected=null,targets=[];
+ function render(){
+  board.textContent='';
+  const rows=game.board();
+  for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+   const sq='abcdefgh'[c]+(8-r),piece=rows[r][c],button=document.createElement('button');
+   button.type='button';button.className='decoy-square '+((r+c)%2===0?'light':'dark');button.dataset.square=sq;
+   const target=targets.some(m=>m.to===sq);
+   if(selected===sq)button.classList.add('is-selected');
+   if(target)button.classList.add(piece?'is-capture':'is-target');
+   const name=piece?({k:'king',q:'queen',r:'rook',b:'bishop',n:'knight',p:'pawn'}[piece.type]):'empty';
+   button.setAttribute('aria-label',sq+', '+(piece?(piece.color==='w'?'White ':'Black ')+name:'empty square')+(target?', legal move destination':''));
+   if(piece){const span=document.createElement('span');span.className=piece.color==='w'?'piece-white':'piece-black';span.textContent=glyph[piece.color+piece.type];button.appendChild(span);}
+   if(c===0||r===7){const coord=document.createElement('span');coord.className='decoy-coord';coord.textContent=(c===0?String(8-r):'')+(r===7?'abcdefgh'[c]:'');button.appendChild(coord);}
+   board.appendChild(button);
+  }
+  turn.textContent=game.game_over()?'Position complete':(game.turn()==='w'?'White':'Black')+' to move'+(game.in_check()?' · CHECK':'');
+ }
+ function load(key){
+  active=key;const item=cases[key];game=new Chess(item.fen);selected=null;targets=[];
+  scenario.textContent=item.label+': '+item.intro;
+  explanation.textContent='Select the white king on e1. Highlighted squares are legal destinations; castling moves the rook automatically.';
+  document.querySelectorAll('[data-castle-case]').forEach(button=>button.setAttribute('aria-pressed',button.dataset.castleCase===key?'true':'false'));
+  render();
+ }
+ function attempt(){
+  if(!game)return;
+  const item=cases[active],move=game.move({from:item.from,to:item.to});
+  selected=null;targets=[];
+  if(move){
+   explanation.textContent='Legal! '+move.san+'. The king moved to '+item.to+' and the rook moved beside it automatically. Notice the rook’s new square.';
+  }else{
+   explanation.textContent='Castling is illegal here. '+item.intro+' Chess rules reject the move, so neither piece moves.';
+  }
+  render();
+ }
+ board.addEventListener('click',event=>{
+  const button=event.target.closest('[data-square]');if(!button||!game)return;
+  const square=button.dataset.square;
+  if(selected&&targets.some(move=>move.to===square)){
+   const move=game.move({from:selected,to:square});
+   if(move){selected=null;targets=[];explanation.textContent='Legal move: '+move.san+'. The rook has also moved automatically.';render();return;}
+  }
+  const piece=game.get(square);
+  if(piece&&piece.color===game.turn()){
+   selected=square;targets=game.moves({square,verbose:true});render();
+   explanation.textContent=square==='e1'?'The king is selected. Try g1 for O-O or c1 for O-O-O when that destination is legal.':'Select the king on e1 to practise castling.';
+  }else{
+   selected=null;targets=[];render();
+  }
+ });
+ document.querySelectorAll('[data-castle-case]').forEach(button=>button.addEventListener('click',()=>load(button.dataset.castleCase)));
+ document.getElementById('castlingTry').addEventListener('click',attempt);
+ document.getElementById('castlingReset').addEventListener('click',()=>load(active));
+ try{
+  if(typeof Chess!=='function')throw new Error('The chess rules library did not load. Reload this lesson when the connection is available.');
+  for(const [key,item] of Object.entries(cases)){
+   const verifier=new Chess(item.fen),move=verifier.move({from:item.from,to:item.to});
+   const shouldBeLegal=key==='short'||key==='long';
+   if(Boolean(move)!==shouldBeLegal)throw new Error('Castling rule check failed for: '+key);
+   if(move&&move.san!==(key==='long'?'O-O-O':'O-O'))throw new Error('Unexpected castling notation for: '+key);
+  }
+  load('short');
+ }catch(error){
+  board.textContent='Interactive board unavailable.';
+  explanation.textContent=error.message;
+ }
+})();

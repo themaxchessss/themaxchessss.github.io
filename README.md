@@ -7,8 +7,8 @@ Free online chess: play a friend or a beginner computer, solve puzzles, learn th
 ## How it works
 
 - `index.html` is the main website (plain HTML, CSS and JavaScript, using chess.js for the rules).
-- Supporting pages include the MaxChess Community Hub, World Hub, Player Universe, Play Together, Tournament Broadcast, Tournament Desk, lessons, team workspace, and owner tools.
-- Accounts, online games, friends, tournaments, community puzzles, awards, school classes, and newsletters use Supabase.
+- Supporting pages include the MaxChess Community Hub, World Hub, Player Universe, Play Together, School Leagues, Tournament Broadcast, Tournament Desk, lessons, team workspace, and owner tools.
+- Accounts, online games, friends, tournaments, community puzzles, awards, school classes and leagues, and newsletters use Supabase.
 - Server-side logic is tracked in `supabase/functions/`; database changes are tracked in `supabase/migrations/`.
 - Pushing to `main` deploys the website with GitHub Pages (`.github/workflows/pages.yml`).
 

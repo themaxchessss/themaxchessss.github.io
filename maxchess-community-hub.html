@@ -33,10 +33,10 @@
 <script>
 (function(){
 'use strict';
-const URL='https://bvukakfhkebpsviehirr.supabase.co';
+const SUPABASE_URL='https://bvukakfhkebpsviehirr.supabase.co';
 const KEY='sb_publishable_YTyppUkZGBFHmaNOg2ZSMg_xiFJw2rG';
 const OWNER='f686e7f3-45ee-47bd-9279-c835b088744b';
-const db=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const db=window.supabase.createClient(SUPABASE_URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 let user=null,selectedGame=null,gameRows=[],poller=null,ownerVerified=false,ownerEmailChallengeId=null;
 const $=id=>document.getElementById(id);
 const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));

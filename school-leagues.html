@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d16"><title>MaxChess School Leagues</title>
+<style>
+:root{color-scheme:dark;--gold:#e8bd61;--blue:#75bfff;--line:#344b63;--muted:#a6b6c9;--green:#79dda9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#263e58,#0a111c 55%,#05080e);color:#f5f7fb;font:15px/1.5 system-ui,Arial,sans-serif}
+a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}main{width:min(1120px,94vw);margin:auto;padding:18px 0 54px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:10px 2px 16px}
+.brand{font-weight:1000;letter-spacing:3px;color:var(--gold);font-size:23px}.nav{display:flex;gap:9px;flex-wrap:wrap}.nav a,button{border:1px solid #8c713b;border-radius:7px;padding:9px 13px;background:#1a2432;color:#fff;font:inherit;font-weight:750;cursor:pointer}
+.nav a{font-size:13px}.hero{padding:25px 4px 14px}.eyebrow{color:var(--blue);font-size:10px;letter-spacing:2px;font-weight:900}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.04;margin:5px 0;color:#fff}h2{font-size:19px;margin:0 0 6px;color:var(--gold)}h3{font-size:15px;margin:14px 0 6px;color:#fff}
+.muted,.desc{color:var(--muted)}.desc{font-size:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card{background:linear-gradient(145deg,#17283b,#0c1521);border:1px solid var(--line);border-radius:9px;padding:17px;min-width:0;box-shadow:0 12px 28px #0004}
+.wide{grid-column:1/-1}label{display:block;font-size:12px;font-weight:800;margin:9px 0 4px}
+input,select{width:100%;min-width:0;padding:10px;border-radius:6px;border:1px solid #4b627a;background:#080f19;color:#fff;font:inherit}
+button.primary{background:linear-gradient(135deg,#ffe69a,#d4a43e);color:#17130a;border:0}button.secondary{background:#17283b;border-color:#4b627a}
+button.danger{background:#612e35;border-color:#99505a}button:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}.row>*{flex:1;min-width:120px}
+.list{display:grid;gap:8px;margin-top:10px}.item{padding:10px 11px;border:1px solid var(--line);border-radius:7px;background:#0a1420;overflow-wrap:anywhere}
+.item b{color:#fff}.item small{display:block;color:var(--muted);font-size:12px}
+.status{font-size:12px;color:var(--muted);min-height:18px;margin-top:8px}.good{color:var(--green)}.warn{color:#f2c46b}
+.empty{color:var(--muted);font-size:13px;padding:10px}.pill{display:inline-block;padding:3px 7px;border:1px solid #8c713b;border-radius:99px;color:var(--gold);font-size:10px;font-weight:800}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.actions button{font-size:12px;padding:7px 10px}
+.note{border-left:3px solid var(--blue);background:#0b1522;padding:10px 12px;color:var(--muted);font-size:12px;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line)}th{color:var(--gold)}.table-wrap{overflow-x:auto}
+.result-inputs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}.result-inputs label{margin:0}
+[hidden]{display:none!important}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.card{padding:14px}.hero{padding-top:18px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body><main>
+<header><div class="brand">MAXCHESS</div><nav class="nav" aria-label="MaxChess links"><a href="./index.html">Home &amp; Play</a><a href="./maxchess-play-together.html">Play Together</a><a href="./maxchess-community-hub.html">Community Hub</a><a href="./maxchess-world.html">World Hub</a></nav></header>
+<section class="hero"><div class="eyebrow">SCHOOLS · TEAMS · FIXTURES</div><h1>School Leagues</h1><p class="muted">Organize class teams, schedule fixtures and keep standings for a friendly MaxChess school league.</p><div id="accountState" class="status" aria-live="polite">Connecting to MaxChess…</div></section>
+<div class="note">Teachers create leagues and register classes they own. Students who belong to a registered class can view that league's teams, schedule and standings. Only the organizer schedules fixtures; the organizer or a participating class teacher can report results. The league stores class names and match scores—not student contact details or private game histories.</div>
+<div class="grid">
+<section class="card"><h2>🏆 Create a school league</h2><p class="desc">Start a league and share its join code with other class teachers.</p><label for="leagueName">League name</label><input id="leagueName" maxlength="80" placeholder="Example: Spring School Chess League"><label for="leagueSeason">Season</label><input id="leagueSeason" maxlength="40" placeholder="Example: Spring 2027"><button id="createLeague" class="primary" type="button">Create league</button><div id="createStatus" class="status" aria-live="polite"></div></section>
+<section class="card"><h2>🔗 Join a league with your class</h2><p class="desc">A teacher can register a class they own. Students see the league automatically when they belong to that class.</p><label for="joinCode">League join code</label><input id="joinCode" maxlength="8" autocapitalize="characters" placeholder="8-character code"><label for="joinClass">Class you teach</label><select id="joinClass"><option value="">Loading your classes…</option></select><button id="joinLeague" type="button">Register class</button><div id="joinStatus" class="status" aria-live="polite"></div></section>
+<section class="card wide"><div class="row"><div><h2>📋 Your school leagues</h2><p class="desc">Leagues created by you or joined by one of your classes.</p></div><button id="refresh" class="secondary" type="button">Refresh</button></div><div id="leagueList" class="list"><div class="empty">Loading leagues…</div></div></section>
+<section class="card wide" id="leagueDetails" hidden>
+<div class="row"><div><div class="eyebrow">LEAGUE DETAILS</div><h2 id="detailTitle">League</h2><p id="detailMeta" class="desc"></p></div><button id="closeDetails" class="secondary" type="button">Close</button></div>
+<div id="organizerControls" class="note" hidden><b>Organizer controls</b><div class="actions"><button id="startLeague" class="primary" type="button">Start league</button><button id="completeLeague" class="secondary" type="button">Complete league</button></div><div id="organizerStatus" class="status" aria-live="polite"></div></div>
+<div class="grid">
+<div><h3>Registered class teams</h3><div id="teamList" class="list"><div class="empty">Loading teams…</div></div></div>
+<div><h3>League standings</h3><div id="standings" class="table-wrap"><div class="empty">Loading standings…</div></div><p class="desc">Match points: win = 3, draw = 1, loss = 0. Board points break ties.</p></div>
+</div>
+<section id="fixtureAdmin" hidden><h3>Schedule a fixture</h3><div class="row">
+<div><label for="roundNumber">Round</label><input id="roundNumber" type="number" min="1" max="99" value="1"></div>
+<div><label for="homeClass">Home class</label><select id="homeClass"></select></div>
+<div><label for="awayClass">Away class</label><select id="awayClass"></select></div>
+<div><label for="fixtureTime">Date and time</label><input id="fixtureTime" type="datetime-local"></div>
+</div><button id="createFixture" class="primary" type="button">Add fixture</button><div id="fixtureCreateStatus" class="status" aria-live="polite"></div></section>
+<h3>Fixtures and results</h3><div id="fixtureList" class="list"><div class="empty">Loading fixtures…</div></div>
+<div id="fixtureResultStatus" class="status" aria-live="polite"></div>
+</section>
+</div>
+<footer class="desc" style="border-top:1px solid var(--line);margin-top:24px;padding-top:15px">MaxChess School Leagues · Free to play · Class membership and teacher permissions are checked by the MaxChess database.</footer>
+</main>
+<script>
+(function(){
+'use strict';
+const SUPABASE_URL='https://bvukakfhkebpsviehirr.supabase.co';
+const KEY='sb_publishable_YTyppUkZGBFHmaNOg2ZSMg_xiFJw2rG';
+const db=window.supabase.createClient(SUPABASE_URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function say(id,msg,kind){const e=$(id);if(e){e.textContent=msg;e.className='status'+(kind?' '+kind:'')}}
+function errorText(e){return e?.message||'Something went wrong. Please try again.'}
+let user=null,classes=[],leagues=[],selected=null,teams=[],fixtures=[],standings=[];
+function signedIn(){if(!user){say('createStatus','Sign in on the main MaxChess website first.','warn');return false}return true}
+async function loadClasses(){
+ if(!user){$('joinClass').innerHTML='<option value="">Sign in first</option>';return}
+ const q=await db.rpc('maxchess_school_my_classes');
+ if(q.error){$('joinClass').innerHTML='<option value="">Could not load classes</option>';return}
+ classes=(q.data||[]).filter(c=>c.teacher===true);
+ $('joinClass').innerHTML='<option value="">Choose a class you teach…</option>'+classes.map(c=>'<option value="'+esc(c.class_id)+'">'+esc(c.class_name)+'</option>').join('');
+}
+async function loadLeagues(){
+ if(!user){$('leagueList').innerHTML='<div class="empty">Sign in to view your school leagues.</div>';return}
+ const q=await db.rpc('maxchess_school_league_my');
+ if(q.error){$('leagueList').innerHTML='<div class="empty">Could not load leagues: '+esc(errorText(q.error))+'</div>';return}
+ leagues=q.data||[];
+ $('leagueList').innerHTML=leagues.length?leagues.map(l=>'<div class="item"><div class="row"><div><b>'+esc(l.league_name)+'</b><small>'+esc(l.season)+' · '+esc(l.league_status)+' · '+(l.organizer?'Organizer':'Class member')+'</small>'+(l.organizer?'<small>Teacher join code: <b>'+esc(l.join_code)+'</b></small>':'')+'</div><button class="primary" data-open-league="'+esc(l.league_id)+'" type="button">Open league</button></div></div>').join(''):'<div class="empty">No leagues yet. Create one or ask a class teacher for a join code.</div>';
+}
+function selectedLeague(){return leagues.find(l=>l.league_id===selected)||null}
+function renderTeams(){
+ $('teamList').innerHTML=teams.length?teams.map(t=>'<div class="item"><b>'+esc(t.class_name)+'</b><small>'+(t.my_class?'Your class':'Registered class')+' · Joined '+new Date(t.joined_at).toLocaleDateString()+'</small></div>').join(''):'<div class="empty">No class teams have joined yet.</div>';
+ const options='<option value="">Choose class…</option>'+teams.map(t=>'<option value="'+esc(t.class_id)+'">'+esc(t.class_name)+'</option>').join('');
+ $('homeClass').innerHTML=options;$('awayClass').innerHTML=options;
+}
+function renderStandings(){
+ $('standings').innerHTML=standings.length?'<table><thead><tr><th>#</th><th>Class</th><th>Played</th><th>W-D-L</th><th>Pts</th><th>Boards</th></tr></thead><tbody>'+standings.map((s,i)=>'<tr><td>'+(i+1)+'</td><td><b>'+esc(s.class_name)+'</b></td><td>'+Number(s.matches_played||0)+'</td><td>'+Number(s.wins||0)+'-'+Number(s.draws||0)+'-'+Number(s.losses||0)+'</td><td><b>'+Number(s.league_points||0)+'</b></td><td>'+Number(s.board_points||0).toFixed(1)+'</td></tr>').join('')+'</tbody></table>':'<div class="empty">Standings appear when class teams join.</div>';
+}
+function renderFixtures(){
+ const l=selectedLeague(),organizer=!!l?.organizer,canCreate=organizer&&l.league_status!=='completed';
+ $('fixtureAdmin').hidden=!canCreate;
+ if(!fixtures.length){$('fixtureList').innerHTML='<div class="empty">No fixtures scheduled yet.</div>';return}
+ const myTeamIds=new Set(teams.filter(t=>t.my_class).map(t=>t.class_id));
+ $('fixtureList').innerHTML=fixtures.map(f=>{
+  const canReport=organizer||myTeamIds.has(f.home_class_id)||myTeamIds.has(f.away_class_id);
+  const result=f.fixture_status==='completed';
+  const resultForm=!result&&canReport&&l?.league_status==='active'
+   ?'<div class="result-inputs"><label>Home points<input type="number" min="0" max="100" step="0.5" id="home-score-'+esc(f.fixture_id)+'" value="0"></label><label>Away points<input type="number" min="0" max="100" step="0.5" id="away-score-'+esc(f.fixture_id)+'" value="0"></label></div><div class="actions"><button class="primary" data-report-result="'+esc(f.fixture_id)+'" type="button">Record result</button></div>'
+   :'';
+  const score=result?'<b>'+Number(f.home_points).toFixed(1)+' – '+Number(f.away_points).toFixed(1)+'</b>':'<span class="pill">Scheduled</span>';
+  return '<div class="item"><small>Round '+Number(f.round_number)+' · '+new Date(f.scheduled_at).toLocaleString()+'</small><div class="row"><b>'+esc(f.home_class_name)+'</b><span class="muted" style="text-align:center">vs</span><b>'+esc(f.away_class_name)+'</b><span>'+score+'</span></div>'+resultForm+'</div>';
+ }).join('');
+}
+async function openLeague(id){
+ selected=id;const l=selectedLeague();if(!l)return;
+ $('leagueDetails').hidden=false;$('detailTitle').textContent=l.league_name;$('detailMeta').textContent=l.season+' · '+l.league_status+(l.organizer?' · You organize this league':'');
+ $('organizerControls').hidden=!l.organizer;
+ $('startLeague').hidden=!(l.organizer&&l.league_status==='registration');
+ $('completeLeague').hidden=!(l.organizer&&l.league_status==='active');
+ $('organizerStatus').textContent='';
+ $('teamList').innerHTML='<div class="empty">Loading…</div>';$('fixtureList').innerHTML='<div class="empty">Loading…</div>';$('standings').innerHTML='<div class="empty">Loading…</div>';
+ const [t,f,s]=await Promise.all([
+  db.rpc('maxchess_school_league_teams',{p_league_id:id}),
+  db.rpc('maxchess_school_league_fixtures',{p_league_id:id}),
+  db.rpc('maxchess_school_league_standings',{p_league_id:id})
+ ]);
+ if(t.error){$('teamList').innerHTML='<div class="empty">Teams unavailable: '+esc(errorText(t.error))+'</div>';teams=[]}
+ else teams=t.data||[];
+ if(f.error){$('fixtureList').innerHTML='<div class="empty">Fixtures unavailable: '+esc(errorText(f.error))+'</div>';fixtures=[]}
+ else fixtures=f.data||[];
+ if(s.error){$('standings').innerHTML='<div class="empty">Standings unavailable: '+esc(errorText(s.error))+'</div>';standings=[]}
+ else standings=s.data||[];
+ renderTeams();renderStandings();renderFixtures();
+}
+async function createLeague(){
+ if(!signedIn())return;
+ const name=$('leagueName').value.trim(),season=$('leagueSeason').value.trim();
+ const b=$('createLeague');b.disabled=true;
+ const q=await db.rpc('maxchess_school_league_create',{p_name:name,p_season:season});b.disabled=false;
+ if(q.error){say('createStatus','Could not create league: '+errorText(q.error),'warn');return}
+ $('leagueName').value='';$('leagueSeason').value='';
+ say('createStatus','League created. Share this teacher join code: '+q.data.join_code,'good');
+ await loadLeagues();
+}
+async function joinLeague(){
+ if(!signedIn())return;
+ const code=$('joinCode').value.trim().toUpperCase(),classId=$('joinClass').value;
+ if(code.length!==8||!classId){say('joinStatus','Enter the full join code and choose a class you teach.','warn');return}
+ const b=$('joinLeague');b.disabled=true;
+ const q=await db.rpc('maxchess_school_league_join',{p_code:code,p_class_id:classId});b.disabled=false;
+ if(q.error){say('joinStatus','Could not register class: '+errorText(q.error),'warn');return}
+ $('joinCode').value='';say('joinStatus',q.data.league_name+' · '+q.data.class_name+' registered.','good');await loadLeagues();
+}
+async function createFixture(){
+ const l=selectedLeague();if(!l?.organizer)return;
+ const round=Number($('roundNumber').value),home=$('homeClass').value,away=$('awayClass').value,local=$('fixtureTime').value;
+ if(!Number.isInteger(round)||round<1||!home||!away||home===away||!local){say('fixtureCreateStatus','Choose a round, two different classes and a date/time.','warn');return}
+ const q=await db.rpc('maxchess_school_league_create_fixture',{p_league_id:selected,p_round_number:round,p_home_class_id:home,p_away_class_id:away,p_scheduled_at:new Date(local).toISOString()});
+ if(q.error){say('fixtureCreateStatus','Could not schedule fixture: '+errorText(q.error),'warn');return}
+ say('fixtureCreateStatus','Fixture scheduled.','good');await openLeague(selected);
+}
+async function reportResult(id){
+ const l=selectedLeague();if(!l)return;
+ const home=Number($('home-score-'+id).value),away=Number($('away-score-'+id).value);
+ if(!Number.isFinite(home)||!Number.isFinite(away)||home<0||away<0||home>100||away>100||home*2%1!==0||away*2%1!==0){say('fixtureResultStatus','Scores must be from 0 to 100 in half-point increments.','warn');return}
+ const b=document.querySelector('[data-report-result="'+id+'"]');if(b)b.disabled=true;
+ const q=await db.rpc('maxchess_school_league_report_result',{p_fixture_id:id,p_home_points:home,p_away_points:away});
+ if(b)b.disabled=false;
+ if(q.error){say('fixtureResultStatus','Could not record result: '+errorText(q.error),'warn');return}
+ say('fixtureResultStatus','Result recorded. Standings updated.','good');await openLeague(selected);
+}
+async function changeLeagueStatus(action){
+ if(!selectedLeague()?.organizer)return;
+ const fn=action==='start'?'maxchess_school_league_start':'maxchess_school_league_complete';
+ const q=await db.rpc(fn,{p_league_id:selected});
+ if(q.error){say('organizerStatus','Could not update league: '+errorText(q.error),'warn');return}
+ say('organizerStatus',action==='start'?'League started. Fixtures can now receive results.':'League completed.','good');
+ await loadLeagues();await openLeague(selected);
+}
+async function refresh(){
+ const s=await db.auth.getSession();user=s.data?.session?.user||null;
+ $('accountState').innerHTML=user?'Signed in · <a href="./index.html">Manage your MaxChess account</a>':'Not signed in · <a href="./index.html">Sign in on the main MaxChess site</a>';
+ if(!user){classes=[];leagues=[];$('leagueList').innerHTML='<div class="empty">Sign in to use school leagues.</div>';$('joinClass').innerHTML='<option value="">Sign in first</option>';return}
+ await Promise.all([loadClasses(),loadLeagues()]);
+}
+$('createLeague').addEventListener('click',createLeague);
+$('joinLeague').addEventListener('click',joinLeague);
+$('refresh').addEventListener('click',refresh);
+$('closeDetails').addEventListener('click',()=>{$('leagueDetails').hidden=true;selected=null});
+$('createFixture').addEventListener('click',createFixture);
+$('startLeague').addEventListener('click',()=>changeLeagueStatus('start'));
+$('completeLeague').addEventListener('click',()=>changeLeagueStatus('complete'));
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b||!user)return;
+ if(b.dataset.openLeague)await openLeague(b.dataset.openLeague);
+ if(b.dataset.reportResult)await reportResult(b.dataset.reportResult);
+});
+db.auth.onAuthStateChange(()=>setTimeout(refresh,0));
+refresh().catch(e=>{console.error(e);$('accountState').textContent='Could not connect. Refresh and try again.'});
+})();
+</script></body></html>

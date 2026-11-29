@@ -1,0 +1,1 @@
+"""MaxChess Python backend package."""

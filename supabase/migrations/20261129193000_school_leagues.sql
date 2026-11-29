@@ -415,6 +415,37 @@ end;
 $function$
 
 
+CREATE OR REPLACE FUNCTION public.maxchess_school_league_cancel_fixture(p_fixture_id uuid)
+ RETURNS void
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+declare
+  v_fixture public.school_league_fixtures%rowtype;
+  v_owner uuid;
+begin
+  if auth.uid() is null then raise exception 'Sign in first.'; end if;
+  select * into v_fixture
+  from public.school_league_fixtures
+  where id = p_fixture_id
+  for update;
+  if not found or v_fixture.status <> 'scheduled' then
+    raise exception 'Only a scheduled fixture can be cancelled.';
+  end if;
+  select created_by into v_owner
+  from public.school_leagues
+  where id = v_fixture.league_id;
+  if v_owner is null or v_owner <> auth.uid() then
+    raise exception 'Only the league organizer can cancel a fixture.';
+  end if;
+  delete from public.school_league_fixtures
+  where id = p_fixture_id and status = 'scheduled';
+end;
+$function$
+
+
+revoke all on function public.maxchess_school_league_cancel_fixture(uuid) from public, anon;
 revoke all on function public.maxchess_school_league_create(text, text) from public, anon;
 revoke all on function public.maxchess_school_league_join(text, uuid) from public, anon;
 revoke all on function public.maxchess_school_league_my() from public, anon;
@@ -426,6 +457,7 @@ revoke all on function public.maxchess_school_league_standings(uuid) from public
 revoke all on function public.maxchess_school_league_start(uuid) from public, anon;
 revoke all on function public.maxchess_school_league_complete(uuid) from public, anon;
 
+grant execute on function public.maxchess_school_league_cancel_fixture(uuid) to authenticated;
 grant execute on function public.maxchess_school_league_create(text, text) to authenticated;
 grant execute on function public.maxchess_school_league_join(text, uuid) to authenticated;
 grant execute on function public.maxchess_school_league_my() to authenticated;

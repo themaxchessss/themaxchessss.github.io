@@ -47,6 +47,47 @@ jobs:
           if (!html.includes("u.protocol!=='https:'")) throw new Error('DGT URL validation must require HTTPS');
           console.log('MaxChess Live smoke check passed: script syntax, DOM IDs, DGT feed, OBS mode and board rotation.');
           NODE
+
+      - name: Smoke-check MaxChess social, school and support pages
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const vm = require('node:vm');
+          const pages = [
+            'maxchess-play-together.html',
+            'school-leagues.html',
+            'support.html',
+            'sso-connect.html'
+          ];
+          for (const file of pages) {
+            const html = fs.readFileSync(file, 'utf8');
+            const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map(m => m[1]);
+            const refs = [...html.matchAll(/(?:\\$|document\\.getElementById)\\(\\s*['"]([^'"]+)['"]\\s*\\)/g)].map(m => m[1]);
+            const missing = [...new Set(refs.filter(id => !ids.includes(id)))];
+            if (missing.length) throw new Error(file + ' has missing DOM IDs: ' + missing.join(', '));
+            const scripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)]
+              .map(m => m[1]).filter(s => s.trim());
+            scripts.forEach(script => new vm.Script(script, { filename: file }));
+          }
+          const league = fs.readFileSync('school-leagues.html', 'utf8');
+          for (const name of [
+            'maxchess_school_league_create',
+            'maxchess_school_league_join',
+            'maxchess_school_league_create_fixture',
+            'maxchess_school_league_report_result',
+            'maxchess_school_league_standings'
+          ]) if (!league.includes(name)) throw new Error('School league RPC missing: ' + name);
+          const support = fs.readFileSync('support.html', 'utf8');
+          if (!support.includes('5RFCQCTP2M9BL') || support.includes('enable-funding=venmo')) {
+            throw new Error('Support checkout configuration is incorrect');
+          }
+          const sso = fs.readFileSync('sso-connect.html', 'utf8');
+          if (!sso.includes('SUPABASE_URL=') || !sso.includes('new window.URL(')) {
+            throw new Error('Lichess SSO URL configuration is incomplete');
+          }
+          console.log('MaxChess social, school, support and SSO smoke checks passed.');
+          NODE
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload website files

@@ -1,38 +1,38 @@
 # MaxChess Feature Roadmap
 
-This roadmap records the features selected for future development on the MaxChess website.
+This roadmap distinguishes live code, beta workflows, prototypes, and work that still needs to be built.
 
 ## Playing and social
-- Play against friends by invitation
-- Rematch button
-- Spectator chat
+- **Play against friends by invitation — beta:** friend requests and game invitations are connected to Supabase; two-account live testing remains.
+- **Rematch button — beta:** rematch requests and responses are connected to Supabase; two-account live testing remains.
+- **Spectator chat — available in Community Hub:** chat is scoped to public games; end-to-end moderation and live-game testing remain.
 
 ## Tournaments and community
-- World MaxChess Championship
-- School chess leagues
-- Monthly championship
-- Hall of Fame
-- Tournament medals
-- Player-of-the-month awards
+- **World MaxChess Championship — event listing:** event records can be listed; official championship registration, pairings, and broadcast workflow still need end-to-end validation.
+- **School chess leagues — beta:** teachers can register class teams, schedule fixtures, report results, and view standings. Multi-school live testing remains.
+- **Monthly championship — event listing:** monthly event records are supported; full tournament operations still need validation.
+- **Hall of Fame — available in Community Hub:** published awards and player highlights are displayed.
+- **Tournament medals — partial:** award records exist; a complete player trophy cabinet still needs integration.
+- **Player-of-the-month awards — available in Community Hub:** owner-published monthly recognition is supported.
 
 ## MaxChess experiences
-- MaxChess TV
-- Chess news desk
-- Opening encyclopedia
-- Interactive chess museum
-- Achievements collection
-- Community-created puzzles
+- **MaxChess TV — prototype:** a community/broadcast section exists; scheduled programming and a maintained video library remain.
+- **Chess news desk — available in Community Hub:** MaxChess news and newsletter publishing are supported.
+- **Opening encyclopedia — prototype:** opening reference content is present in the World Hub; broader coverage and interactive move trees remain.
+- **Interactive chess museum — prototype:** a history/museum experience is present in the World Hub; richer interactive exhibits remain.
+- **Achievements collection — planned:** a unified per-player achievement cabinet and unlock tracking are not yet complete.
+- **Community-created puzzles — available in Community Hub:** players can submit puzzles for review and publication.
 
 ## Larger MaxChess projects
-- MaxChess Broadcast Network
-- MaxChess Player Universe
-- MaxChess Awards
+- **MaxChess Broadcast Network — partial:** tournament broadcast tools exist; a coordinated multi-event network remains.
+- **MaxChess Player Universe — prototype:** the Universe hub links player and community tools; full cross-site profile integration remains.
+- **MaxChess Awards — available in Community Hub:** award publishing and display are supported.
 
 ## Scope notes
-- These are planned features, not claims that the features are already implemented.
+- Do not describe a beta or prototype as fully tested.
 - Keep MaxChess free to play; do not add subscriptions, paywalls, or paid competitive advantages.
-- Integrate future features into the existing MaxChess website rather than creating disconnected replacement sites.
+- Integrate features into the existing MaxChess website rather than creating disconnected replacement sites.
 - Preserve the existing MaxChess visual identity and avoid copying another chess site's branding or layout.
 
 ## Not selected
-The following ideas were explicitly rejected in this planning discussion and are not included in this roadmap: Chess960, Three-check, King of the Hill, Bughouse, automatic game analysis, custom chess variants, and the proposed AI coach/trainer/opponent features.
+The following ideas were explicitly rejected in the planning discussion and are not included: Chess960, Three-check, King of the Hill, Bughouse, automatic game analysis, custom chess variants, and the proposed AI coach/trainer/opponent features.

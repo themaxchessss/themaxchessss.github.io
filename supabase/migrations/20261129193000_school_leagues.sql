@@ -30,7 +30,7 @@ create table if not exists public.school_league_fixtures (
   status text not null default 'scheduled' check (status in ('scheduled', 'completed')),
   home_points numeric(5,2),
   away_points numeric(5,2),
-  reported_by uuid references auth.users(id),
+  reported_by uuid references auth.users(id) on delete set null,
   reported_at timestamptz,
   created_at timestamptz not null default now(),
   constraint school_league_fixture_distinct_teams check (home_class_id <> away_class_id),
@@ -41,7 +41,6 @@ create table if not exists public.school_league_fixtures (
       and home_points is not null and away_points is not null
       and home_points between 0 and 100
       and away_points between 0 and 100
-      and reported_by is not null
       and reported_at is not null)
   ),
   unique (league_id, round_number, home_class_id, away_class_id)
@@ -60,6 +59,7 @@ create index if not exists school_league_teams_joined_by_idx on public.school_le
 create index if not exists school_league_fixtures_league_round_idx on public.school_league_fixtures(league_id, round_number, scheduled_at);
 create index if not exists school_league_fixtures_home_class_idx on public.school_league_fixtures(home_class_id);
 create index if not exists school_league_fixtures_away_class_idx on public.school_league_fixtures(away_class_id);
+create index if not exists school_league_fixtures_reported_by_idx on public.school_league_fixtures(reported_by);
 create unique index if not exists school_league_fixture_pair_round_unique
   on public.school_league_fixtures (
     league_id, round_number,
@@ -96,6 +96,9 @@ declare
   v_code text;
 begin
   if auth.uid() is null then raise exception 'Sign in first.'; end if;
+  if not exists (select 1 from public.school_classes where teacher_id = auth.uid()) then
+    raise exception 'Create or manage a class first. A league organizer must own a school class.';
+  end if;
   if char_length(btrim(coalesce(p_name, ''))) not between 3 and 80 then
     raise exception 'League name must be 3–80 characters.';
   end if;

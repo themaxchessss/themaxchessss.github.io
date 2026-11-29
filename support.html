@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d16"><title>Support MaxChess</title>
+<style>
+:root{color-scheme:dark;--gold:#e8bd61;--line:#344b63;--muted:#a6b6c9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#263e58,#0a111c 55%,#05080e);color:#f5f7fb;font:16px/1.6 system-ui,Arial,sans-serif}
+main{width:min(760px,92vw);margin:0 auto;padding:22px 0 54px}a{color:var(--gold)}.brand{font-size:22px;font-weight:1000;letter-spacing:3px;color:var(--gold)}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px;gap:10px}
+nav{display:flex;gap:12px;flex-wrap:wrap;font-size:13px}.hero{padding:34px 4px 18px}.eyebrow{font-size:10px;letter-spacing:2px;color:#75bfff;font-weight:900}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:7px 0 12px}h2{font-size:20px;color:var(--gold);margin:0 0 8px}
+.card{border:1px solid var(--line);border-radius:10px;background:linear-gradient(145deg,#17283b,#0c1521);padding:20px;margin:13px 0}
+.muted{color:var(--muted)}.rules{display:grid;gap:8px;margin:14px 0}.rule{padding:11px 13px;background:#0a1420;border:1px solid var(--line);border-radius:7px}
+button{background:linear-gradient(135deg,#ffe69a,#d4a43e);border:0;border-radius:7px;color:#17130a;font:inherit;font-weight:850;padding:11px 18px;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}.status{font-size:13px;color:var(--muted);min-height:22px;margin-top:10px}
+#paypal-container-5RFCQCTP2M9BL{min-height:40px;margin-top:12px}
+footer{border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:12px;margin-top:24px}
+</style></head>
+<body><main>
+<header><div class="brand">MAXCHESS</div><nav><a href="./index.html">Home</a><a href="./maxchess-community-hub.html">Community</a></nav></header>
+<section class="hero"><div class="eyebrow">VOLUNTARY COMMUNITY SUPPORT</div><h1>Support MaxChess</h1><p class="muted">If you enjoy MaxChess, you can choose to support the project. Every contribution is voluntary.</p></section>
+<section class="card"><h2>MaxChess stays free</h2>
+<div class="rules">
+<div class="rule">No subscriptions, paywalls or required donations.</div>
+<div class="rule">Donations do not unlock paid features, rating boosts or competitive advantages.</div>
+<div class="rule">A Gold Supporter Trophy is a digital thank-you, awarded manually after a contribution is confirmed.</div>
+</div>
+<p class="muted">You can keep playing, learning and joining tournaments without donating.</p>
+</section>
+<section class="card"><h2>Checkout</h2>
+<p class="muted">Use the secure Checkout area below when it is connected. If you see “Something went wrong. Contact the merchant for help,” try Checkout again.</p>
+<div id="paypal-container-5RFCQCTP2M9BL"></div>
+<button id="tryCheckout" type="button">Checkout</button>
+<div id="checkoutStatus" class="status" role="status" aria-live="polite">Checkout is waiting for the merchant's public client ID. No payment will be requested until secure Checkout is connected.</div>
+</section>
+<footer>MaxChess · Free chess for everyone · Support is optional.</footer>
+</main>
+<script>
+(function(){
+'use strict';
+const PAYPAL_CLIENT_ID=''; // Add the parent-managed public client ID here. Never place a client secret in website code.
+const HOSTED_BUTTON_ID='5RFCQCTP2M9BL';
+const CONTAINER='#paypal-container-5RFCQCTP2M9BL';
+let loading=false,rendered=false;
+const status=document.getElementById('checkoutStatus');
+const button=document.getElementById('tryCheckout');
+function say(message){status.textContent=message}
+function renderCheckout(){
+ if(rendered)return;
+ if(!window.paypal||typeof window.paypal.HostedButtons!=='function')throw new Error('Checkout did not finish loading.');
+ window.paypal.HostedButtons({hostedButtonId:HOSTED_BUTTON_ID}).render(CONTAINER);
+ rendered=true;
+ say('Secure Checkout is ready.');
+}
+function loadCheckout(){
+ if(!PAYPAL_CLIENT_ID){
+  say('Checkout setup needs the merchant public client ID. No payment has been started.');
+  return;
+ }
+ if(loading||rendered)return;
+ loading=true;button.disabled=true;say('Loading secure Checkout…');
+ const script=document.createElement('script');
+ script.src='https://www.paypal.com/sdk/js?client-id='+encodeURIComponent(PAYPAL_CLIENT_ID)+'&components=hosted-buttons&currency=USD';
+ script.async=true;
+ script.onload=()=>{try{renderCheckout()}catch(e){say('Checkout could not load. If you see “Something went wrong. Contact the merchant for help,” try Checkout again.')}finally{loading=false;button.disabled=false}};
+ script.onerror=()=>{loading=false;button.disabled=false;say('Checkout could not load. Check the merchant setup and try Checkout again.')};
+ document.head.appendChild(script);
+}
+button.addEventListener('click',loadCheckout);
+if(PAYPAL_CLIENT_ID)loadCheckout();
+})();
+</script>
+</body></html>

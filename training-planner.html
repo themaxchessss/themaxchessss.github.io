@@ -611,6 +611,16 @@ main { width:min(980px, calc(100% - 32px)); min-width:0; }
 1 | . . . . . . . ♔
     a b c d e f g h</pre>
 </div>
+<div class="decoy-trainer" id="enPassantTrainer">
+ <div class="decoy-trainer-head"><span>Interactive en passant practice</span><span id="enPassantTurn">White to move</span></div>
+ <p class="muted">Select the white pawn on e5, then tap d6. Watch the black pawn disappear from d5.</p>
+ <div class="decoy-board" id="enPassantBoard" role="group" aria-label="Interactive chessboard for the en passant capture"></div>
+ <div class="decoy-controls">
+  <button type="button" class="secondary" id="enPassantShow">Show the move</button>
+  <button type="button" class="secondary" id="enPassantReset">Reset board</button>
+ </div>
+ <p class="decoy-explanation" id="enPassantExplanation" role="status" aria-live="polite">White to move. Choose the pawn on e5 to begin.</p>
+</div>
 <div class="lesson-example"><b>Three rules to remember:</b>
 <ul>
 <li>The opponent's pawn must have just moved two squares from its starting square.</li>
@@ -751,5 +761,68 @@ paint();showTime();
   if(verified.join('|')!==EXPECTED.join('|'))throw new Error('Move notation mismatch: '+verified.join(' '));
   game=new Chess(FEN);render();statusEl.textContent='All 5 solution moves verified as legal. Play either side, inspect legal moves, or replay the solution.';
  }catch(error){boardEl.textContent='Interactive board unavailable.';statusEl.textContent=error.message;explanationEl.textContent='The corrected move sequence is shown above. Reload when the chess rules library is available.';}
+})();
+
+/* Interactive Lesson 15 board: demonstrate the one legal en passant capture. */
+(function(){
+ const root=document.getElementById('enPassantTrainer');if(!root)return;
+ const board=document.getElementById('enPassantBoard');
+ const turn=document.getElementById('enPassantTurn');
+ const explanation=document.getElementById('enPassantExplanation');
+ const glyph={wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟'};
+ const names={k:'king',q:'queen',r:'rook',b:'bishop',n:'knight',p:'pawn'};
+ const startingPieces={a8:'bk',d5:'bp',e5:'wp',h1:'wk'};
+ let pieces=Object.assign({},startingPieces),selected=null,played=false;
+ function render(){
+  board.textContent='';
+  for(let row=0;row<8;row++)for(let col=0;col<8;col++){
+   const square='abcdefgh'[col]+(8-row),piece=pieces[square],button=document.createElement('button');
+   button.type='button';button.className='decoy-square '+((row+col)%2===0?'light':'dark');button.dataset.square=square;
+   const target=selected==='e5'&&square==='d6';
+   if(selected===square||played&&square==='d6')button.classList.add('is-selected');
+   if(target)button.classList.add('is-target');
+   if(played&&square==='d5')button.classList.add('is-capture');
+   const label=piece?(piece[0]==='w'?'White ':'Black ')+names[piece[1]]:'empty square';
+   button.setAttribute('aria-label',square+', '+label+(target?', en passant destination':''));
+   button.setAttribute('aria-pressed',selected===square?'true':'false');
+   if(piece){const span=document.createElement('span');span.className=piece[0]==='w'?'piece-white':'piece-black';span.textContent=glyph[piece];button.appendChild(span);}
+   if(col===0||row===7){const coord=document.createElement('span');coord.className='decoy-coord';coord.textContent=(col===0?String(8-row):'')+(row===7?'abcdefgh'[col]:'');button.appendChild(coord);}
+   board.appendChild(button);
+  }
+  turn.textContent=played?'Move complete':'White to move';
+ }
+ function playMove(){
+  if(played)return;
+  delete pieces.e5;
+  delete pieces.d5;
+  pieces.d6='wp';
+  selected=null;
+  played=true;
+  render();
+  explanation.textContent='Correct: 1. exd6 e.p. The white pawn lands on d6, and the black pawn is removed from d5. The capture is only available on this immediate move.';
+ }
+ board.addEventListener('click',event=>{
+  const squareButton=event.target.closest('[data-square]');
+  if(!squareButton||played)return;
+  const square=squareButton.dataset.square;
+  if(selected==='e5'&&square==='d6'){playMove();return;}
+  if(square==='e5'){
+   selected='e5';
+   explanation.textContent='The white pawn is selected. Tap d6—the square the black pawn passed over.';
+   render();
+   return;
+  }
+  if(selected==='e5'){
+   explanation.textContent='For this en passant capture, move the pawn diagonally from e5 to d6. The pawn on d5 is the one captured.';
+   return;
+  }
+  explanation.textContent='Start by selecting the white pawn on e5.';
+ });
+ document.getElementById('enPassantShow').addEventListener('click',playMove);
+ document.getElementById('enPassantReset').addEventListener('click',()=>{
+  pieces=Object.assign({},startingPieces);selected=null;played=false;render();
+  explanation.textContent='Board reset. White to move: select the pawn on e5, then tap d6.';
+ });
+ render();
 })();
 </script></body></html>

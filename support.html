@@ -62,7 +62,7 @@ function loadCheckout(){
  if(loading||rendered)return;
  loading=true;button.disabled=true;say('Loading secure Checkout…');
  const script=document.createElement('script');
- script.src='https://www.paypal.com/sdk/js?client-id='+encodeURIComponent(PAYPAL_CLIENT_ID)+'&components=hosted-buttons&currency=USD';
+ script.src='https://www.paypal.com/sdk/js?client-id='+encodeURIComponent(PAYPAL_CLIENT_ID)+'&components=hosted-buttons&currency=USD&disable-funding=venmo';
  script.async=true;
  script.onload=()=>{try{renderCheckout()}catch(e){button.hidden=false;say('Checkout could not load. If you see “Something went wrong. Contact the merchant for help,” try Checkout again.')}finally{loading=false;button.disabled=false}};
  script.onerror=()=>{loading=false;button.hidden=false;button.disabled=false;say('Checkout could not load. Check the merchant setup and try Checkout again.')};

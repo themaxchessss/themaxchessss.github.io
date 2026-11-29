@@ -20,7 +20,7 @@ This roadmap distinguishes live code, beta workflows, prototypes, and work that 
 - **Chess news desk — available in Community Hub:** MaxChess news and newsletter publishing are supported.
 - **Opening encyclopedia — prototype:** opening reference content is present in the World Hub; broader coverage and interactive move trees remain.
 - **Interactive chess museum — prototype:** a history/museum experience is present in the World Hub; richer interactive exhibits remain.
-- **Achievements collection — planned:** a unified per-player achievement cabinet and unlock tracking are not yet complete.
+- **Achievements collection — beta:** a player cabinet calculates milestones from games, wins, draws, friends, tournaments, school classes, approved puzzles and awards. Two-account and live-account testing remains.
 - **Community-created puzzles — available in Community Hub:** players can submit puzzles for review and publication.
 
 ## Larger MaxChess projects

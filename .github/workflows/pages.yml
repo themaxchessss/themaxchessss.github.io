@@ -48,6 +48,27 @@ jobs:
           console.log('MaxChess Live smoke check passed: script syntax, DOM IDs, DGT feed, OBS mode and board rotation.');
           NODE
 
+
+      - name: Smoke-check main MaxChess homepage scripts and feature links
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const vm = require('node:vm');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const scripts = [...html.matchAll(/<script([^>]*)>([\\s\\S]*?)<\\/script>/gi)]
+            .filter(m => !/\\bsrc\\s*=/.test(m[1]))
+            .filter(m => !/\\btype\\s*=\\s*["'](?:application\\/ld\\+json|application\\/json)["']/i.test(m[1]))
+            .map(m => m[2]).filter(s => s.trim());
+          scripts.forEach((script, i) => new vm.Script(script, { filename: 'index.html inline script ' + (i + 1) }));
+          for (const path of ['maxchess-play-together.html', 'school-leagues.html', 'achievements.html']) {
+            if (!html.includes(path)) throw new Error('Homepage navigation is missing ' + path);
+          }
+          if (!html.includes("LICHESS_OAUTH_REDIRECT='https://themaxchessss.github.io/'")) {
+            throw new Error('Main Lichess OAuth redirect URI is incorrect');
+          }
+          console.log('Main MaxChess homepage scripts and feature links passed.');
+          NODE
+
       - name: Smoke-check MaxChess social, school and support pages
         run: |
           node <<'NODE'

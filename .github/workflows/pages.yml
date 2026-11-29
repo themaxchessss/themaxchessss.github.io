@@ -77,6 +77,8 @@ jobs:
           const vm = require('node:vm');
           const pages = [
             'maxchess-play-together.html',
+            'maxchess-community-hub.html',
+            'maxchess-world.html',
             'school-leagues.html',
             'support.html',
             'sso-connect.html',
@@ -104,6 +106,10 @@ jobs:
             'maxchess_school_league_report_result',
             'maxchess_school_league_standings'
           ]) if (!league.includes(name)) throw new Error('School league RPC missing: ' + name);
+          const community = fs.readFileSync('maxchess-community-hub.html', 'utf8');
+          for (const feature of ['data-event-join', 'data-event-leave', 'data-event-start', 'start_maxchess_tournament', 'Pairings &amp; results']) {
+            if (!community.includes(feature)) throw new Error('Championship workflow missing: ' + feature);
+          }
           const support = fs.readFileSync('support.html', 'utf8');
           if (!support.includes('5RFCQCTP2M9BL') || !support.includes('disable-funding=venmo') || support.includes('enable-funding=venmo')) {
             throw new Error('Support checkout configuration is incorrect');

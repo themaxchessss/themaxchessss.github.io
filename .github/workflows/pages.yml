@@ -63,7 +63,7 @@ jobs:
           for (const path of ['maxchess-play-together.html', 'school-leagues.html', 'achievements.html']) {
             if (!html.includes(path)) throw new Error('Homepage navigation is missing ' + path);
           }
-          if (!html.includes('disable-funding=venmo')) throw new Error('Homepage checkout should disable Venmo');
+          if (!html.includes('https://www.paypal.com/ncp/payment/5RFCQCTP2M9BL') || html.includes('paypal.com/sdk/js')) throw new Error('Homepage must use the hosted Checkout link without loading the Venmo SDK');
           if (!html.includes("LICHESS_OAUTH_REDIRECT='https://themaxchessss.github.io/'")) {
             throw new Error('Main Lichess OAuth redirect URI is incorrect');
           }
@@ -111,8 +111,8 @@ jobs:
             if (!community.includes(feature)) throw new Error('Championship workflow missing: ' + feature);
           }
           const support = fs.readFileSync('support.html', 'utf8');
-          if (!support.includes('5RFCQCTP2M9BL') || !support.includes('disable-funding=venmo') || support.includes('enable-funding=venmo')) {
-            throw new Error('Support checkout configuration is incorrect');
+          if (!support.includes('https://www.paypal.com/ncp/payment/5RFCQCTP2M9BL') || support.includes('paypal.com/sdk/js')) {
+            throw new Error('Support must use the hosted Checkout link without loading the Venmo SDK');
           }
           const sso = fs.readFileSync('sso-connect.html', 'utf8');
           if (!sso.includes('SUPABASE_URL=') || !sso.includes('new window.URL(')) {

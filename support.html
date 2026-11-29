@@ -46,10 +46,10 @@ let loading=false,rendered=false;
 const status=document.getElementById('checkoutStatus');
 const button=document.getElementById('tryCheckout');
 function say(message){status.textContent=message}
-function renderCheckout(){
+async function renderCheckout(){
  if(rendered)return;
  if(!window.paypal||typeof window.paypal.HostedButtons!=='function')throw new Error('Checkout did not finish loading.');
- window.paypal.HostedButtons({hostedButtonId:HOSTED_BUTTON_ID}).render(CONTAINER);
+ await window.paypal.HostedButtons({hostedButtonId:HOSTED_BUTTON_ID}).render(CONTAINER);
  rendered=true;
  button.hidden=true;
  say('Secure Checkout is ready.');
@@ -64,7 +64,7 @@ function loadCheckout(){
  const script=document.createElement('script');
  script.src='https://www.paypal.com/sdk/js?client-id='+encodeURIComponent(PAYPAL_CLIENT_ID)+'&components=hosted-buttons&currency=USD&disable-funding=venmo';
  script.async=true;
- script.onload=()=>{try{renderCheckout()}catch(e){button.hidden=false;say('Checkout could not load. If you see “Something went wrong. Contact the merchant for help,” try Checkout again.')}finally{loading=false;button.disabled=false}};
+ script.onload=async()=>{try{await renderCheckout()}catch(e){button.hidden=false;say('Checkout could not load. If you see “Something went wrong. Contact the merchant for help,” try Checkout again.')}finally{loading=false;button.disabled=false}};
  script.onerror=()=>{loading=false;button.hidden=false;button.disabled=false;say('Checkout could not load. Check the merchant setup and try Checkout again.')};
  document.head.appendChild(script);
 }

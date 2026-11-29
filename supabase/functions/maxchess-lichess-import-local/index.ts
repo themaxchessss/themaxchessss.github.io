@@ -100,7 +100,6 @@ Deno.serve(async (req: Request) => {
         "Authorization": "Bearer " + tokenRow.access_token,
         "Content-Type": "application/x-www-form-urlencoded",
         "Accept": "application/json",
-        "User-Agent": "MaxChess (https://themaxchessss.github.io)",
       },
       body: new URLSearchParams({ pgn }),
     });

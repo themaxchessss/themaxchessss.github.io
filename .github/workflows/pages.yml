@@ -57,7 +57,8 @@ jobs:
             'maxchess-play-together.html',
             'school-leagues.html',
             'support.html',
-            'sso-connect.html'
+            'sso-connect.html',
+            'achievements.html'
           ];
           for (const file of pages) {
             const html = fs.readFileSync(file, 'utf8');
@@ -68,6 +69,10 @@ jobs:
             const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
               .map(m => m[1]).filter(s => s.trim());
             scripts.forEach(script => new vm.Script(script, { filename: file }));
+          }
+          const achievements = fs.readFileSync('achievements.html', 'utf8');
+          if (!achievements.includes('First Game') || !achievements.includes('Tournament Debut')) {
+            throw new Error('Achievement collection milestones are missing');
           }
           const league = fs.readFileSync('school-leagues.html', 'utf8');
           for (const name of [

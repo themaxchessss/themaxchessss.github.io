@@ -421,6 +421,51 @@ main { width:min(980px, calc(100% - 32px)); min-width:0; }
 <p class="lesson-feedback" data-quiz-feedback role="status" aria-live="polite"></p>
 </div>
 </article>
+<article class="lesson-card">
+<div class="lesson-kicker">LESSON 17 · TACTICS</div>
+<h3>Find the in-between check</h3>
+<p>A <b>zwischenzug</b> is a forcing move played before the move your opponent expects. After a capture, do not automatically recapture: first look for a check, a strong threat, or another useful capture.</p>
+<div class="lesson-example"><b>Position after Black's last move, ...Nxe4:</b> Black's knight has captured White's bishop on e4. White can recapture with the rook, but there is a forcing check first.
+<p><b>FEN:</b> <code>8/8/8/7k/R3n3/8/4n3/K2Q4 w - - 0 1</code></p>
+<div class="decoy-trainer" id="zwischenzugTrainer">
+ <div class="decoy-trainer-head"><span>♞ Interactive in-between move puzzle</span><span id="zwischenzugTurn">White to move</span></div>
+ <div class="decoy-board" id="zwischenzugBoard" role="group" aria-label="Interactive chessboard. Select a piece, then a highlighted legal destination."></div>
+ <div class="decoy-controls"><button type="button" id="zwischenzugReplay">▶ Replay example</button><button type="button" class="secondary" id="zwischenzugPrevious">◀ Previous</button><button type="button" class="secondary" id="zwischenzugNext">Next ▶</button><button type="button" class="secondary" id="zwischenzugReset">Reset board</button></div>
+ <div class="decoy-moves" id="zwischenzugMoves" aria-label="Move-by-move replay"></div>
+ <p class="decoy-explanation" id="zwischenzugExplanation" role="status" aria-live="polite">Find a forcing move before recapturing.</p>
+ <p class="decoy-status" id="zwischenzugStatus" role="status" aria-live="polite">Loading the legal-move chessboard…</p>
+</div>
+<p><b>Example line:</b> <b>1. Qxe2+! Kh4 2. Rxe4+</b>. Kh4 is one legal king reply used in the replay; Black has other legal replies too.</p>
+<p><b>Why it works:</b> 1. Qxe2+! captures the second black knight and opens the queen's diagonal through f3 and g4 to the king on h5. After Black answers the check, 2. Rxe4+ captures the knight on e4 with check. White wins both knights instead of rushing to recapture.</p>
+</div>
+<div class="lesson-quiz" data-lesson-quiz data-success="Correct! Qxe2+ captures the knight on e2 with check before White recaptures on e4." data-hint="Look for a queen capture that also opens a checking diagonal toward the black king.">
+<p><b>Try it 1:</b> Which move is the zwischenzug in this position?</p>
+<div class="lesson-choices">
+<button class="secondary" type="button" data-quiz-option data-correct="true" aria-pressed="false">1. Qxe2+</button>
+<button class="secondary" type="button" data-quiz-option data-correct="false" aria-pressed="false">1. Rxe4</button>
+<button class="secondary" type="button" data-quiz-option data-correct="false" aria-pressed="false">1. Qd2</button>
+</div>
+<p class="lesson-feedback" data-quiz-feedback role="status" aria-live="polite"></p>
+</div>
+<div class="lesson-quiz" data-lesson-quiz data-success="Exactly. The knight on e2 was blocking the queen's diagonal. Once it is captured, the queen checks along e2–f3–g4–h5." data-hint="Trace the queen's diagonal from e2 toward the black king on h5.">
+<p><b>Try it 2:</b> Why does Qxe2+ give check?</p>
+<div class="lesson-choices">
+<button class="secondary" type="button" data-quiz-option data-correct="false" aria-pressed="false">The rook on a4 checks along the fourth rank</button>
+<button class="secondary" type="button" data-quiz-option data-correct="true" aria-pressed="false">It opens the queen's diagonal to the king on h5</button>
+<button class="secondary" type="button" data-quiz-option data-correct="false" aria-pressed="false">The white king moves next to the black king</button>
+</div>
+<p class="lesson-feedback" data-quiz-feedback role="status" aria-live="polite"></p>
+</div>
+<div class="lesson-quiz" data-lesson-quiz data-success="Correct. Rxe4+ captures the remaining knight and checks the king along the fourth rank." data-hint="After the king moves to h4, the rook on a4 has a clear path to the knight on e4.">
+<p><b>Try it 3:</b> After 1...Kh4, what is White's next move in the example line?</p>
+<div class="lesson-choices">
+<button class="secondary" type="button" data-quiz-option data-correct="false" aria-pressed="false">2. Qd2</button>
+<button class="secondary" type="button" data-quiz-option data-correct="true" aria-pressed="false">2. Rxe4+</button>
+<button class="secondary" type="button" data-quiz-option data-correct="false" aria-pressed="false">2. Kb2</button>
+</div>
+<p class="lesson-feedback" data-quiz-feedback role="status" aria-live="polite"></p>
+</div>
+</article>
 </div>
 <p class="muted">Training note: These are concept-based decision puzzles, not engine-verified board positions. On a real board, always confirm that the check or threat is legal and that your material remains safe.</p>
 </section>
@@ -959,5 +1004,105 @@ paint();showTime();
  }catch(error){
   board.textContent='Interactive board unavailable.';
   explanation.textContent=error.message;
+ }
+})();
+
+
+/* Interactive Lesson 17 board: verify and practise a concrete zwischenzug. */
+(function(){
+ const root=document.getElementById('zwischenzugTrainer');if(!root)return;
+ const FEN='8/8/8/7k/R3n3/8/4n3/K2Q4 w - - 0 1';
+ const SOLUTION=[{from:'d1',to:'e2'},{from:'h5',to:'h4'},{from:'a4',to:'e4'}];
+ const EXPECTED=['Qxe2+','Kh4','Rxe4+'];
+ const EXPLANATIONS=[
+  'White to move. Black has just played ...Nxe4 and captured the bishop. The rook can recapture, but first look for a forcing check.',
+  '1. Qxe2+! The queen captures the knight on e2 and opens the diagonal e2–f3–g4–h5, checking the king.',
+  '1...Kh4. This is one legal king reply in the example line. The king steps off the queen’s checking diagonal.',
+  '2. Rxe4+! The rook captures the knight on e4 and checks along the fourth rank. White has won both knights.'
+ ];
+ const glyph={wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟'};
+ const boardEl=document.getElementById('zwischenzugBoard'),turnEl=document.getElementById('zwischenzugTurn'),movesEl=document.getElementById('zwischenzugMoves'),explanationEl=document.getElementById('zwischenzugExplanation'),statusEl=document.getElementById('zwischenzugStatus');
+ const previousBtn=document.getElementById('zwischenzugPrevious'),nextBtn=document.getElementById('zwischenzugNext');
+ let game=null,moveStack=[],ply=0,selected=null,legalTargets=[],replayTimer=null;
+ function stopReplay(){if(replayTimer){clearInterval(replayTimer);replayTimer=null;}}
+ function solutionPrefix(){
+  if(ply>SOLUTION.length)return false;
+  for(let i=0;i<ply;i++)if(moveStack[i].from!==SOLUTION[i].from||moveStack[i].to!==SOLUTION[i].to)return false;
+  return true;
+ }
+ function rebuild(){
+  game=new Chess(FEN);
+  for(let i=0;i<ply;i++){if(!game.move(moveStack[i]))throw new Error('Illegal replay move '+(i+1));}
+  selected=null;legalTargets=[];render();
+ }
+ function render(){
+  const rows=game.board();boardEl.textContent='';
+  for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+   const square='abcdefgh'[c]+(8-r),piece=rows[r][c],button=document.createElement('button');
+   button.type='button';button.className='decoy-square '+((r+c)%2===0?'light':'dark');button.dataset.square=square;
+   const target=legalTargets.find(move=>move.to===square);
+   if(selected===square)button.classList.add('is-selected');
+   if(target)button.classList.add(piece?'is-capture':'is-target');
+   const name=piece?({k:'king',q:'queen',r:'rook',b:'bishop',n:'knight',p:'pawn'}[piece.type]):'empty';
+   button.setAttribute('aria-label',square+', '+(piece?(piece.color==='w'?'White ':'Black ')+name:'empty square')+(target?', legal move destination':''));
+   button.setAttribute('aria-pressed',selected===square?'true':'false');
+   if(piece){const span=document.createElement('span');span.className=piece.color==='w'?'piece-white':'piece-black';span.textContent=glyph[piece.color+piece.type];button.appendChild(span);}
+   if(c===0||r===7){const coord=document.createElement('span');coord.className='decoy-coord';coord.textContent=(c===0?String(8-r):'')+(r===7?'abcdefgh'[c]:'');button.appendChild(coord);}
+   boardEl.appendChild(button);
+  }
+  turnEl.textContent=(game.turn()==='w'?'White':'Black')+' to move'+(game.in_check()?' · CHECK':'');
+  previousBtn.disabled=ply===0;nextBtn.disabled=ply>=moveStack.length;
+  movesEl.textContent='';
+  const notationGame=new Chess(FEN);
+  for(let i=0;i<moveStack.length;i++){
+   const result=notationGame.move(moveStack[i]);if(!result)break;
+   const item=document.createElement('button');item.type='button';
+   item.textContent=(i%2===0?(Math.floor(i/2)+1)+'. ':'')+result.san;
+   if(i===ply-1)item.classList.add('is-current');
+   item.addEventListener('click',()=>{stopReplay();ply=i+1;rebuild();});
+   movesEl.appendChild(item);
+  }
+  explanationEl.textContent=solutionPrefix()?(EXPLANATIONS[ply]||'Example line complete. Try another legal move or replay the line.'):(game.in_check()?'The side to move is in check. Find a legal way to answer it.':'Position after '+ply+' half-move(s). Select a piece to inspect its legal moves.');
+  statusEl.textContent=(ply===SOLUTION.length&&solutionPrefix())?'Example line complete: both black knights have been captured.':'Select a piece belonging to the side to move. Highlighted squares are legal destinations.';
+ }
+ boardEl.addEventListener('click',event=>{
+  const button=event.target.closest('[data-square]');if(!button||!game||replayTimer)return;
+  const square=button.dataset.square;
+  if(selected&&legalTargets.some(move=>move.to===square)){
+   const piece=game.get(selected),move={from:selected,to:square};
+   if(piece&&piece.type==='p'&&(square[1]==='1'||square[1]==='8'))move.promotion='q';
+   if(game.move(move)){moveStack=moveStack.slice(0,ply);moveStack.push(move);ply++;selected=null;legalTargets=[];render();}
+   return;
+  }
+  const piece=game.get(square);
+  if(piece&&piece.color===game.turn()){selected=square;legalTargets=game.moves({square,verbose:true});render();}
+  else{selected=null;legalTargets=[];render();}
+ });
+ document.getElementById('zwischenzugReset').addEventListener('click',()=>{stopReplay();moveStack=[];ply=0;rebuild();});
+ previousBtn.addEventListener('click',()=>{if(ply>0){stopReplay();ply--;rebuild();}});
+ nextBtn.addEventListener('click',()=>{if(ply<moveStack.length){stopReplay();ply++;rebuild();}});
+ document.getElementById('zwischenzugReplay').addEventListener('click',()=>{
+  stopReplay();moveStack=SOLUTION.map(move=>Object.assign({},move));ply=0;rebuild();
+  replayTimer=setInterval(()=>{
+   if(ply>=moveStack.length){stopReplay();render();return;}
+   ply++;rebuild();
+  },950);
+ });
+ try{
+  if(typeof Chess!=='function')throw new Error('The chess rules library did not load. Reload this lesson when the connection is available.');
+  const verifier=new Chess(FEN),verified=[];
+  SOLUTION.forEach((move,index)=>{
+   const result=verifier.move(move);
+   if(!result)throw new Error('Example move '+(index+1)+' is illegal.');
+   verified.push(result.san);
+  });
+  if(verified.join('|')!==EXPECTED.join('|'))throw new Error('Example notation mismatch: '+verified.join(' '));
+  game=new Chess(FEN);render();
+  statusEl.textContent='All 3 example moves verified as legal by chess.js. Play either side, inspect legal moves, or replay the line.';
+ }catch(error){
+  console.error('MaxChess Lesson 17 move verification failed:',error);
+  boardEl.textContent='Interactive board unavailable.';
+  statusEl.textContent=error.message;
+  explanationEl.textContent='The written example line remains above. Reload when the chess rules library is available.';
  }
 })();

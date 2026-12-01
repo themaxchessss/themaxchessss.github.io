@@ -2197,6 +2197,7 @@ input[type="number"]{
   <div class="account-actions"><button type="button" class="greenbtn" id="connectAuth" style="margin:0">Connect account service</button></div>
   </details>
   <p class="account-notice" id="authStatus"></p>
+  <div id="emailCodePanel" hidden style="margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px"><strong>Verify your email with a code</strong><p class="desc" style="margin:6px 0">If your MaxChess email contains a six-digit code, enter it here. If it contains a confirmation link instead, open that link and then sign in.</p><label for="emailCode">Six-digit email code</label><input id="emailCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="123456"><button type="button" class="greenbtn" id="verifyEmailCode" style="width:100%;margin-top:10px">Verify code</button><p class="account-notice" id="emailCodeStatus" aria-live="polite"></p></div>
  </div>
 </div>
 
@@ -2790,9 +2791,11 @@ $('exportPGN').onclick=()=>{if(!game||!game.history().length){note('Play a move 
  
  const accountModal=$('accountModal'),accountForm=$('accountForm'),accountUsername=$('accountUsername'),accountPassword=$('accountPassword'),accountEmail=$('accountEmail');
  const authStatus=$('authStatus'),supabaseUrl=$('supabaseUrl'),supabaseKey=$('supabaseKey');
+ const emailCodePanel=$('emailCodePanel'),emailCodeInput=$('emailCode'),emailCodeStatus=$('emailCodeStatus'),verifyEmailCodeBtn=$('verifyEmailCode');let pendingVerificationEmail='';
  const wasRecovery=/[#&]type=recovery/.test(location.hash||'');let authClient=null,authStateSubscription=null,authMode='signup',authUser=null,onlineGameId=null,onlineColor=null,onlinePoll=null,onlineBusy=false,matchCheckBusy=false,clockPressPending=false,clockPressPlayer=null,clockStyle='digital';let activeDirectChat=null,privateChatChannel=null,rematchGameId=null;
  function savedAuthConfig(){try{return JSON.parse(localStorage.getItem('maxchess_auth_config')||'null')}catch(e){return null}}
  function setAuthStatus(msg){if(authStatus)authStatus.textContent=msg}
+ if(verifyEmailCodeBtn)verifyEmailCodeBtn.addEventListener('click',async()=>{const email=pendingVerificationEmail||accountEmail.value.trim().toLowerCase(),token=(emailCodeInput.value||'').replace(/\D/g,'');if(!authClient){emailCodeStatus.textContent='MaxChess account service is still connecting. Refresh and try again.';return}if(!email){emailCodeStatus.textContent='Enter the email address used to register.';return}if(!/^\d{6}$/.test(token)){emailCodeStatus.textContent='Enter the six-digit code from your email.';emailCodeInput.focus();return}verifyEmailCodeBtn.disabled=true;verifyEmailCodeBtn.textContent='Verifying…';emailCodeStatus.textContent='Checking your code…';try{const {data,error}=await authClient.auth.verifyOtp({email,token,type:'email'});if(error)throw error;if(!data.user)throw new Error('The code was accepted but no account was returned. Please sign in.');authUser=data.user;accountModal.classList.remove('open');paintProfile();note('Your MaxChess email is verified. Welcome!')}catch(err){emailCodeStatus.textContent='Could not verify that code: '+(err?.message||'Check the code and try again.')}finally{verifyEmailCodeBtn.disabled=false;verifyEmailCodeBtn.textContent='Verify code'}});
  function saveCred(id,pw,name){try{if(window.PasswordCredential&&navigator.credentials&&navigator.credentials.store)navigator.credentials.store(new PasswordCredential({id:id,password:pw,name:name||id}))}catch(e){}}
  function setAuthMode(mode){authMode=mode;const login=mode==='login',reset=mode==='reset',signup=mode==='signup';
   const emailLbl=$('accountEmailLabel'),userLbl=accountForm.querySelector('label[for="accountUsername"]'),pwLbl=accountForm.querySelector('label[for="accountPassword"]');
@@ -3999,7 +4002,7 @@ const movetext=pgn.split(/\r?\n\r?\n/).slice(1).join(' ').replace(/\d+\.(?:\.\.)
     }else{
      if(data.user&&Array.isArray(data.user.identities)&&data.user.identities.length===0){setAuthStatus('This email may already have a MaxChess account. Try signing in or use Forgot password.');accountPassword.value='';return}
      if(data.session?.user){authUser=data.session.user;accountModal.classList.remove('open');paintProfile();note('Welcome to MaxChess, '+username+'!')}
-     else if(data.user){accountPassword.value='';setAuthStatus('Registration started! Check '+email+' for the MaxChess confirmation email. Open the link in that email, then return to MaxChess and sign in.')}
+     else if(data.user){pendingVerificationEmail=email;accountPassword.value='';if(emailCodePanel)emailCodePanel.hidden=false;setAuthStatus('Registration started! Check '+email+' for your MaxChess email. If it has a six-digit code, enter it below. If it has a confirmation link, open that link, then return here and sign in.')}
      else throw new Error('The account service returned an empty response. Please try again.');
     }
    }catch(err){

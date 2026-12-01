@@ -470,6 +470,59 @@ main { width:min(980px, calc(100% - 32px)); min-width:0; }
 <p class="muted">Training note: These are concept-based decision puzzles, not engine-verified board positions. On a real board, always confirm that the check or threat is legal and that your material remains safe.</p>
 </section>
 
+
+<section class="panel" id="knightForkLesson">
+<h2>♘ Chess tactic lesson · The knight fork</h2>
+<p class="muted">A fork is one move that attacks two or more targets at once. Knights are especially good at forks because their jumps cannot be blocked.</p>
+<article class="lesson-card">
+<div class="lesson-kicker">LESSON 18 · TACTICS</div>
+<h3>Check the king and attack the queen</h3>
+<p>In this teaching position, White has just played <b>1. Nc7+</b>. The knight on c7 checks the black king on e8 while also attacking the black queen on a8.</p>
+<div class="lesson-example">
+<b>Practice position · Black to move:</b> Black king e8 and queen a8; White knight c7 and king h2. All other squares are empty.
+<pre class="lesson-board" role="img" aria-label="Chessboard with a black queen on a8, black king on e8, white knight on c7 giving check, and white king on h2. Black to move.">8 | ♛ . . . ♚ . . .
+7 | . . ♘ . . . . .
+6 | . . . . . . . .
+5 | . . . . . . . .
+4 | . . . . . . . .
+3 | . . . . . . . .
+2 | . . . . . . . ♔
+1 | . . . . . . . .
+    a b c d e f g h</pre>
+<p><b>FEN:</b> <code>q3k3/2N5/8/8/8/8/7K/8 b - - 0 1</code></p>
+<p><b>Why it is a fork:</b> The knight attacks the king and queen at the same time. Black must answer the check first. A knight check cannot be blocked, and the queen cannot capture the knight in this position.</p>
+<p><b>Example:</b> <b>1...Kd8 2. Nxa8</b>. The king moves out of check, then White's knight captures the queen.</p>
+</div>
+<div class="lesson-quiz" data-lesson-quiz data-success="Correct! The knight on c7 attacks the king on e8 and the queen on a8 at the same time." data-hint="A fork attacks two targets with one move. Check the knight's L-shaped moves from c7.">
+<p><b>Try it 1:</b> Which two pieces are attacked by the knight?</p>
+<div class="lesson-choices">
+<button class="secondary" type="button" data-quiz-option data-correct="true" aria-pressed="false">The king and the queen</button>
+<button class="secondary" type="button" data-quiz-option data-correct="false" aria-pressed="false">The king and a rook</button>
+<button class="secondary" type="button" data-quiz-option data-correct="false" aria-pressed="false">The queen and a pawn</button>
+</div>
+<p class="lesson-feedback" data-quiz-feedback role="status" aria-live="polite"></p>
+</div>
+<div class="lesson-quiz" data-lesson-quiz data-success="Exactly. Black is in check. A knight's check cannot be blocked, and the queen cannot capture the knight here, so Black must move the king." data-hint="The king is in check. Black cannot ignore it or block a knight's attack.">
+<p><b>Try it 2:</b> What must Black deal with first?</p>
+<div class="lesson-choices">
+<button class="secondary" type="button" data-quiz-option data-correct="false" aria-pressed="false">Move the queen to safety</button>
+<button class="secondary" type="button" data-quiz-option data-correct="true" aria-pressed="false">Answer the king's check</button>
+<button class="secondary" type="button" data-quiz-option data-correct="false" aria-pressed="false">Capture the white king</button>
+</div>
+<p class="lesson-feedback" data-quiz-feedback role="status" aria-live="polite"></p>
+</div>
+<div class="lesson-quiz" data-lesson-quiz data-success="Correct. Nxa8 captures the queen. The knight has used the check to win time to collect the second target." data-hint="After the king moves, the knight can jump from c7 to a8 and capture the queen.">
+<p><b>Try it 3:</b> After <b>1...Kd8</b>, how does White win the queen?</p>
+<div class="lesson-choices">
+<button class="secondary" type="button" data-quiz-option data-correct="false" aria-pressed="false">2. Kb2</button>
+<button class="secondary" type="button" data-quiz-option data-correct="true" aria-pressed="false">2. Nxa8</button>
+<button class="secondary" type="button" data-quiz-option data-correct="false" aria-pressed="false">2. Nd5</button>
+</div>
+<p class="lesson-feedback" data-quiz-feedback role="status" aria-live="polite"></p>
+</div>
+</article>
+</section>
+
 <section class="panel" id="pawnSquareLesson">
 <h2>♙ Endgame lesson · The square of the pawn</h2>
 <p class="muted">When a passed pawn races toward promotion, the square rule helps you decide whether the enemy king can catch it. Count the pawn's moves to promotion, then imagine a square with that many steps on each side.</p>
@@ -759,7 +812,7 @@ main { width:min(980px, calc(100% - 32px)); min-width:0; }
 
 <section class="panel"><h2>Useful MaxChess places</h2><div class="grid">
 <div><b>♟ Puzzles</b><p class="muted">Practise tactics and calculation.</p><a href="./">Open MaxChess</a></div>
-<div><b>📚 Learn</b><p class="muted">Study chess lessons and opening principles.</p><a href="#quickLessons">Jump to quick lessons</a> · <a href="#doubleCheckLesson">Double-check lesson</a> · <a href="#enPassantLesson">En passant lesson</a> · <a href="#castlingPracticeLesson">Castling practice</a></div>
+<div><b>📚 Learn</b><p class="muted">Study chess lessons and opening principles.</p><a href="#quickLessons">Jump to quick lessons</a> · <a href="#doubleCheckLesson">Double-check lesson</a> · <a href="#enPassantLesson">En passant lesson</a> · <a href="#castlingPracticeLesson">Castling practice</a> · <a href="#knightForkLesson">Knight fork lesson</a></div>
 <div><b>🏆 Play</b><p class="muted">Put your practice into a real game.</p><a href="./">Play chess</a></div>
  <div><b>🏆 Tournament Desk</b><p class="muted">Organize players, practice Swiss-style rounds, record results and print standings.</p><a href="./tournament-desk.html">Open Tournament Desk</a></div>
  <div><b>💡 1,000 MaxChess Ideas</b><p class="muted">Explore the big idea library for future free features.</p><a href="./maxchess-1000-ideas.md">Open the idea library</a> <span class="muted">·</span> <a href="./maxchess-top-100.html">Best 100 shortlist</a></div>

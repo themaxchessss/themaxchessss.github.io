@@ -88,6 +88,7 @@
   host.querySelectorAll('[data-review-ply]').forEach(b=>b.addEventListener('click',()=>{selectedPly=Number(b.dataset.reviewPly);showSelected()}));
  }
  function explain(a,m){
+  if(a.label==='Missed win')return 'You had a strong winning position, but this move let much of that advantage disappear. Look for forcing moves that keep the win.';
   if(a.label==='Blunder')return 'This move gave away a large amount of evaluation. Compare the suggested move and look for the opponent’s strongest reply.';
   if(a.label==='Mistake')return 'This move noticeably worsened the position. Check what your opponent could do immediately afterward.';
   if(a.label==='Inaccuracy')return 'This move was playable, but a stronger continuation was available. Look for a move that improves your pieces or creates a threat.';
@@ -122,7 +123,7 @@
  }
  function renderSummary(){
   if(!currentReview)return;
-  const rows=currentReview.analysis||[],counts={Best:0,Excellent:0,Good:0,Inaccuracy:0,Mistake:0,Blunder:0};
+  const rows=currentReview.analysis||[],counts={Best:0,Excellent:0,Good:0,Inaccuracy:0,Mistake:0,Blunder:0,'Missed win':0};
   rows.forEach(a=>{if(counts[a.label]!==undefined)counts[a.label]++});
   const total=rows.length,avg=total?rows.reduce((n,a)=>n+a.lossCp,0)/total:0;
   const score=Math.max(0,Math.round(100-avg*.22));
@@ -151,6 +152,9 @@
     const after=await evaluate(start.fen(),start.turn());
     const loss=Math.max(0,Math.round((turn==='w'?pre.scoreWhite-after.scoreWhite:after.scoreWhite-pre.scoreWhite)*100));
     let label=loss<=20?'Best':loss<=50?'Excellent':loss<=100?'Good':loss<=200?'Inaccuracy':loss<=400?'Mistake':'Blunder';
+    const moverAdvantage=turn==='w'?pre.scoreWhite:-pre.scoreWhite;
+    const afterMoverAdvantage=turn==='w'?after.scoreWhite:-after.scoreWhite;
+    if(moverAdvantage>=2.0&&afterMoverAdvantage<=1.0)label='Missed win';
     if(bestSan&&bestSan===m.san&&loss<=20)label='Best';
     review.analysis.push({label,lossCp:loss,bestSan,bestFen:before,depth:Math.min(pre.depth||depth,after.depth||depth)});
     saveSaved();selectedPly=i;renderSummary();moveList();showSelected();
@@ -164,7 +168,7 @@
   if(!done.length){host.innerHTML='<p class="muted">Complete a review to start your improvement statistics.</p>';return}
   const all=done.flatMap(g=>g.analysis),avgLoss=all.reduce((n,a)=>n+(a.lossCp||0),0)/all.length;
   const score=Math.max(0,Math.round(100-avgLoss*.22));
-  const counts={Inaccuracy:0,Mistake:0,Blunder:0};all.forEach(a=>{if(counts[a.label]!==undefined)counts[a.label]++});
+  const counts={Inaccuracy:0,Mistake:0,Blunder:0,'Missed win':0};all.forEach(a=>{if(counts[a.label]!==undefined)counts[a.label]++});
   const common=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0];
   const recent=done.slice(0,10),recentScores=recent.map(g=>g.reviewScore??Math.max(0,Math.round(100-g.analysis.reduce((n,a)=>n+(a.lossCp||0),0)/g.analysis.length*.22)));
   const trend=recentScores.length>1?recentScores[0]-recentScores[recentScores.length-1]:0;

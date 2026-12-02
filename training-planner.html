@@ -672,6 +672,26 @@ main { width:min(980px, calc(100% - 32px)); min-width:0; }
 1 | . . . ♖ . . ♔ .
     a b c d e f g h</pre>
 </div>
+
+<div class="lesson-example">
+<b>Verified position · White to move:</b>
+<p><b>FEN:</b> <code>3k4/8/3N4/8/8/8/8/3R2K1 w - - 0 1</code></p>
+<p><b>Worked line:</b> <b>1. Nf7+ Kc8</b>. The knight checks the king on d8 and leaves the d-file, uncovering the rook's check. Black's king can escape to c8, so this double check is not checkmate.</p>
+<p>Use the board to replay the line, step backward, or try other legal moves. The board checks every move with the site's chess rules library.</p>
+</div>
+<div class="decoy-trainer" id="doubleCheckTrainer">
+ <div class="decoy-trainer-head"><span>♞ Interactive double-check board</span><span id="doubleCheckTurn">White to move</span></div>
+ <div class="decoy-board" id="doubleCheckBoard" role="group" aria-label="Interactive chessboard for the double-check lesson. Select a piece, then a highlighted legal destination."></div>
+ <div class="decoy-controls">
+  <button type="button" id="doubleCheckReplay">▶ Replay line</button>
+  <button type="button" class="secondary" id="doubleCheckPrevious">◀ Back</button>
+  <button type="button" class="secondary" id="doubleCheckNext">Next ▶</button>
+  <button type="button" class="secondary" id="doubleCheckReset">Restart</button>
+ </div>
+ <div class="decoy-moves" id="doubleCheckMoves" aria-label="Move-by-move notation"></div>
+ <p class="decoy-explanation" id="doubleCheckExplanation" role="status" aria-live="polite">Select the white knight on d6, then choose f7 to give double check.</p>
+ <p class="decoy-status" id="doubleCheckStatus" role="status" aria-live="polite">Loading the legal-move chessboard…</p>
+</div>
 <div class="lesson-example"><b>The important rule:</b>
 <ul>
 <li>In a double check, the only legal response is to move the king.</li>
@@ -844,7 +864,98 @@ main { width:min(980px, calc(100% - 32px)); min-width:0; }
 </div><button class="secondary" id="export">Download my training summary</button></section>
 <footer class="muted">MaxChess is free. Progress is stored only in this browser unless you choose to download it.</footer>
 </main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js">
+/* Interactive Lesson 14 board: chess.js verifies the double-check line and all free-play moves. */
+(function(){
+ const root=document.getElementById('doubleCheckTrainer');if(!root)return;
+ const FEN='3k4/8/3N4/8/8/8/8/3R2K1 w - - 0 1';
+ const SOLUTION=[{from:'d6',to:'f7'},{from:'d8',to:'c8'}];
+ const EXPECTED=['Nf7+','Kc8'];
+ const EXPLANATIONS=[
+  'White to move. The knight on d6 blocks the rook on d1 from the king on d8. Find a knight move that also gives check.',
+  '1. Nf7+! The knight attacks d8. By leaving the d-file, it also uncovers the rook on d1, so the king is checked by two pieces.',
+  '1...Kc8. The king moves to a safe square. This proves that a double check is powerful, but is not automatically checkmate.'
+ ];
+ const glyph={wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟'};
+ const board=document.getElementById('doubleCheckBoard'),turn=document.getElementById('doubleCheckTurn'),moves=document.getElementById('doubleCheckMoves'),explanation=document.getElementById('doubleCheckExplanation'),status=document.getElementById('doubleCheckStatus');
+ const back=document.getElementById('doubleCheckPrevious'),next=document.getElementById('doubleCheckNext');
+ let game=null,history=[],cursor=0,selected=null,targets=[],replayTimer=null;
+ function stopReplay(){if(replayTimer){clearInterval(replayTimer);replayTimer=null;}}
+ function isLessonPrefix(){return cursor<=SOLUTION.length&&history.slice(0,cursor).every((m,i)=>m.from===SOLUTION[i].from&&m.to===SOLUTION[i].to);}
+ function rebuild(){
+  game=new Chess(FEN);
+  for(let i=0;i<cursor;i++){if(!game.move(history[i]))throw new Error('Illegal move while restoring the board at ply '+(i+1)+'.');}
+  selected=null;targets=[];render();
+ }
+ function render(){
+  const rows=game.board();board.textContent='';
+  for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+   const square='abcdefgh'[c]+(8-r),piece=rows[r][c],button=document.createElement('button');
+   button.type='button';button.className='decoy-square '+((r+c)%2===0?'light':'dark');button.dataset.square=square;
+   const target=targets.find(m=>m.to===square);
+   if(selected===square)button.classList.add('is-selected');
+   if(target)button.classList.add(piece?'is-capture':'is-target');
+   const name=piece?({k:'king',q:'queen',r:'rook',b:'bishop',n:'knight',p:'pawn'}[piece.type]):'empty square';
+   button.setAttribute('aria-label',square+', '+(piece?(piece.color==='w'?'White ':'Black ')+name:'empty square')+(target?', legal destination':''));
+   button.setAttribute('aria-pressed',selected===square?'true':'false');
+   if(piece){const span=document.createElement('span');span.className=piece.color==='w'?'piece-white':'piece-black';span.textContent=glyph[piece.color+piece.type];button.appendChild(span);}
+   if(c===0||r===7){const coord=document.createElement('span');coord.className='decoy-coord';coord.textContent=(c===0?String(8-r):'')+(r===7?'abcdefgh'[c]:'');button.appendChild(coord);}
+   board.appendChild(button);
+  }
+  const ended=game.game_over();
+  turn.textContent=ended?'Game over':(game.turn()==='w'?'White':'Black')+' to move'+(game.in_check()?' · CHECK':'');
+  back.disabled=cursor===0;next.disabled=ended||!(cursor<history.length||isLessonPrefix()&&cursor<SOLUTION.length);
+  moves.textContent='';
+  const notation=new Chess(FEN);
+  for(let i=0;i<cursor;i++){const result=notation.move(history[i]);if(!result)break;const item=document.createElement('span');item.textContent=(i%2===0?(Math.floor(i/2)+1)+'. ':'')+result.san+' ';moves.appendChild(item);}
+  explanation.textContent=isLessonPrefix()?(EXPLANATIONS[cursor]||'The worked line is complete. Try another legal move or replay the example.'):(game.in_check()?'The side to move is in check. Find a legal response.':'Free play: select a piece to see its legal moves.');
+  status.textContent=ended?'The position is over. Restart to try again.':(cursor===SOLUTION.length&&isLessonPrefix()?'Example line complete. Black escaped the double check.':'Select a piece belonging to the side to move. Highlighted squares are legal destinations.');
+ }
+ function advance(){
+  if(cursor<history.length){cursor++;rebuild();return;}
+  if(!isLessonPrefix()||cursor>=SOLUTION.length||game.game_over())return;
+  const expected=SOLUTION[cursor],result=game.move(expected);
+  if(!result){status.textContent='The next example move is not legal from this position. Restart the lesson.';return;}
+  history=history.slice(0,cursor);history.push(expected);cursor++;rebuild();
+ }
+ function play(from,to){
+  const piece=game.get(from),move={from,to};
+  if(piece&&piece.type==='p'&&(to[1]==='1'||to[1]==='8'))move.promotion='q';
+  const result=game.move(move);
+  if(!result){status.textContent='That move is not legal. Choose a highlighted destination.';return;}
+  history=history.slice(0,cursor);history.push({from:result.from,to:result.to,promotion:result.promotion});cursor++;rebuild();
+ }
+ board.addEventListener('click',event=>{
+  if(!game||game.game_over()||replayTimer)return;
+  const button=event.target.closest('[data-square]');if(!button)return;
+  const square=button.dataset.square;
+  if(selected&&targets.some(m=>m.to===square)){play(selected,square);return;}
+  const piece=game.get(square);
+  if(piece&&piece.color===game.turn()){selected=square;targets=game.moves({square,verbose:true});render();}
+  else{selected=null;targets=[];render();}
+ });
+ back.addEventListener('click',()=>{if(cursor>0){stopReplay();cursor--;rebuild();}});
+ next.addEventListener('click',()=>{stopReplay();advance();});
+ document.getElementById('doubleCheckReset').addEventListener('click',()=>{stopReplay();history=[];cursor=0;rebuild();});
+ document.getElementById('doubleCheckReplay').addEventListener('click',()=>{
+  stopReplay();history=[];cursor=0;rebuild();
+  replayTimer=setInterval(()=>{if(cursor>=SOLUTION.length){stopReplay();render();return;}advance();},1100);
+ });
+ try{
+  if(typeof Chess!=='function')throw new Error('The chess rules library did not load. Reload this lesson when the connection is available.');
+  const verifier=new Chess(FEN),verified=[];
+  SOLUTION.forEach((move,index)=>{const result=verifier.move(move);if(!result)throw new Error('Example move '+(index+1)+' is illegal.');verified.push(result.san);});
+  if(verified.join('|')!==EXPECTED.join('|'))throw new Error('Example notation mismatch: '+verified.join(' '));
+  if(verifier.in_check())throw new Error('The final king position should be safe.');
+  history=[];cursor=0;rebuild();
+  status.textContent='Both example moves verified as legal by chess.js. Try the line or explore other legal moves.';
+ }catch(error){
+  console.error('MaxChess double-check lesson verification failed:',error);
+  board.textContent='Interactive board unavailable.';status.textContent=error.message;
+  explanation.textContent='The written example remains above. Reload when the chess rules library is available.';
+ }
+})();
+</script>
 <script>
 (function(){
 const KEY='maxchess_daily_training_v1',today=new Date().toLocaleDateString('en-CA');

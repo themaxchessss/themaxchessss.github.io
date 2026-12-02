@@ -2513,13 +2513,13 @@ try{const db=window.supabase.createClient('https://bvukakfhkebpsviehirr.supabase
   const notationRows=[];for(let i=0;i<history.length;i+=2){const n=i/2+1,w=history[i],b=history[i+1]||'';notationRows.push('<div class="notation-row"><span class="notation-number">'+n+'.</span><span class="notation-move '+(i===history.length-1?'current':'')+'">'+w+'</span><span class="notation-move '+(i+1===history.length-1?'current':'')+(b?'':' empty')+'">'+(b||'…')+'</span></div>')}$('moves').innerHTML=notationRows.length?notationRows.join(''):'<div class="notation-empty">Your moves will appear here.</div>';
   $('opponentSub').textContent=onlineGameId?$('opponentSub').textContent:computerMode?'MaxChess computer · '+computerLevel+' rated':'Local two-player game';
   finalizeRating();
-  if(over&&!onlineGameId){
+  if(over){
    const reviewPgn=game.pgn({max_width:80});
    if(reviewPgn&&reviewPgn!==window.__maxchessLastReviewPgn){
     window.__maxchessLastReviewPgn=reviewPgn;
     window.dispatchEvent(new CustomEvent('maxchess:game-finished',{detail:{pgn:reviewPgn}}));
    }
-   importLocalCompletedGame();
+   if(!onlineGameId)importLocalCompletedGame();
   }
  }
  const copyNotationButton=$('copyNotation');if(copyNotationButton)copyNotationButton.onclick=async()=>{try{const pgn=game.pgn({newline:'\n'});await navigator.clipboard.writeText(pgn||'[Event "MaxChess game"]\n\n*');note('Game notation copied as PGN.')}catch(e){note('Could not copy notation. Use Download PGN instead.')}};

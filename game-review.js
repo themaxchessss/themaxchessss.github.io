@@ -16,7 +16,7 @@
   try{
    const code='self.Module={locateFile:function(p){return "'+WORKER_BASE+'"+p}};importScripts("'+WORKER_BASE+'stockfish-19-lite-single.js");';
    const url=URL.createObjectURL(new Blob([code],{type:'application/javascript'}));
-   worker=new Worker(url);URL.revokeObjectURL(url);
+   worker=new Worker(url);
    worker.onmessage=e=>onEngineLine(String(e.data||''));
    worker.onerror=()=>{workerReady=false;status('Stockfish could not start in this browser. You can still replay and save PGNs.');};
    worker.postMessage('uci');
@@ -108,7 +108,16 @@
     (a?'<p><strong>'+safe(a.label)+'</strong> · Evaluation loss: '+(a.lossCp/100).toFixed(2)+' pawns</p><p>Best move: <b>'+safe(a.bestSan||'Not available')+'</b></p><p>'+safe(explain(a,m))+'</p>':'<p>This move has not been analyzed yet.</p>');
   }
   const practice=$('gameReviewPractice');
-  if(practice){const a2=currentReview.analysis[selectedPly];practice.hidden=!(a2&&a2.bestFen&&a2.bestSan);if(!practice.hidden){practice.innerHTML='<b>Practice this position</b><p>Try the engine’s suggested move: <strong>'+safe(a2.bestSan)+'</strong>. Use the PGN replay and analysis board to explore it.'}}
+  if(practice){
+   const a2=currentReview.analysis[selectedPly],eligible=a2&&a2.bestFen&&a2.bestSan&&a2.label!=='Best'&&a2.label!=='Excellent';
+   practice.hidden=!eligible;
+   if(eligible){
+    practice.innerHTML='<b>♟ Practice this position</b><p>Find the strongest move for '+(m.color==='w'?'White':'Black')+'. The answer is hidden until you solve it or ask for a hint.</p><div id="grPracticeBoard"></div><p id="grPracticeStatus" class="desc" aria-live="polite">Choose a piece, then its destination square.</p><button type="button" class="toolbtn" id="grPracticeHint">Show hint</button>';
+    const root=$('grPracticeBoard'),hint=$('grPracticeHint'),msg=$('grPracticeStatus'),startFen=a2.bestFen,pc=new Chess(startFen);let from=null,solved=false;
+    const paint=()=>{const b=pc.board();let h='<div class="gr-board" role="grid" aria-label="Practice chessboard">';for(let r=0;r<8;r++)for(let f=0;f<8;f++){const p=b[r][f],sq='abcdefgh'[f]+(8-r);h+='<button type="button" class="gr-square '+((r+f)%2===0?'light':'dark')+'" data-practice-square="'+sq+'" aria-label="'+sq+(p?', '+(p.color==='w'?'white ':'black ')+p.type:' empty')+'">'+(p?glyph[p.color+p.type]:'')+'</button>'}root.innerHTML=h+'</div>';root.querySelectorAll('[data-practice-square]').forEach(btn=>btn.addEventListener('click',()=>{if(solved)return;const sq=btn.dataset.practiceSquare,piece=pc.get(sq);if(from){let moved=null;try{moved=pc.move({from,to:sq,promotion:'q'})}catch(_){}if(moved){if(moved.san===a2.bestSan){solved=true;msg.textContent='Correct! '+a2.bestSan+' is the engine’s suggested move. '+explain(a2,m);hint.disabled=true}else{msg.textContent='Not quite. Look for a stronger move, then try again.';pc=new Chess(startFen)}from=null;paint();return}}if(piece&&piece.color===pc.turn()){from=sq;msg.textContent='Now choose a destination square for '+sq+'.'}else{from=null;msg.textContent='Select one of your pieces first.'}}))};
+    paint();hint.addEventListener('click',()=>{msg.textContent='Hint: look for forcing moves—checks, captures, and threats. Suggested move: '+a2.bestSan;hint.disabled=true});
+   }
+  }
   moveList();
  }
  function renderSummary(){
@@ -143,7 +152,7 @@
     let label=loss<=20?'Best':loss<=50?'Excellent':loss<=100?'Good':loss<=200?'Inaccuracy':loss<=400?'Mistake':'Blunder';
     if(bestSan&&bestSan===m.san&&loss<=20)label='Best';
     review.analysis.push({label,lossCp:loss,bestSan,bestFen:before,depth:Math.min(pre.depth||depth,after.depth||depth)});
-    selectedPly=i;renderSummary();moveList();showSelected();
+    saveSaved();selectedPly=i;renderSummary();moveList();showSelected();
    }
    review.complete=true;review.analyzedAt=new Date().toISOString();saveSaved();renderHistory();renderSummary();status('Game Review complete. Your review is saved on this device.');
   }catch(e){status(e.message==='Review paused.'?'Review paused. You can resume it by tapping Analyze again.':'Review stopped: '+e.message);saveSaved();renderHistory()}

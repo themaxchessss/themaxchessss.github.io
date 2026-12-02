@@ -2514,7 +2514,7 @@ try{const db=window.supabase.createClient('https://bvukakfhkebpsviehirr.supabase
   $('opponentSub').textContent=onlineGameId?$('opponentSub').textContent:computerMode?'MaxChess computer · '+computerLevel+' rated':'Local two-player game';
   finalizeRating();
   if(over&&!onlineGameId){
-   const reviewPgn=game.pgn({max_width:80,newline_char:'\\n'});
+   const reviewPgn=game.pgn({max_width:80});
    if(reviewPgn&&reviewPgn!==window.__maxchessLastReviewPgn){
     window.__maxchessLastReviewPgn=reviewPgn;
     window.dispatchEvent(new CustomEvent('maxchess:game-finished',{detail:{pgn:reviewPgn}}));

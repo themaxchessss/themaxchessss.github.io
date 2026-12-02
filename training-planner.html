@@ -193,9 +193,9 @@ main { width:min(980px, calc(100% - 32px)); min-width:0; }
 <p>A discovered attack happens when one piece moves away from a line and uncovers an attack by a rook, bishop, or queen. The moving piece may create a second threat at the same time.</p>
 <div class="lesson-example">
 <b>Worked position · White to move:</b>
-<p>White has a king on a1, rook on d1, and knight on d4. Black has a king on g5 and queen on d8. The knight on d4 is blocking the rook's path to the queen.</p>
-<pre class="lesson-board" role="img" aria-label="Chess position: White king a1, rook d1 and knight d4; Black queen d8 and king g5. White to move.">8 | . . . ♛ . . . .
-7 | . . . . . . . .
+<p>White has a king on a1, rook on d1, and knight on d4. Black has a king on g5 and queen on d7. The knight on d4 is blocking the rook's path to the queen.</p>
+<pre class="lesson-board" role="img" aria-label="Chess position: White king a1, rook d1 and knight d4; Black queen d8 and king g5. White to move.">8 | . . . . . . . .
+7 | . . . ♛ . . . .
 6 | . . . . . . . .
 5 | . . . . . . ♚ .
 4 | . . . ♘ . . . .
@@ -203,9 +203,9 @@ main { width:min(980px, calc(100% - 32px)); min-width:0; }
 2 | . . . . . . . .
 1 | ♔ . . ♖ . . . .
     a b c d e f g h</pre>
-<p><b>FEN:</b> <code>3q4/8/8/6k1/3N4/8/8/K2R4 w - - 0 1</code></p>
-<p><b>1. Ne6+!</b> The knight leaves d4, opens the rook's path to the queen on d8, and checks the king on g5. The knight gives the check; the rook is the piece that attacks the queen. This is a discovered attack combined with check, not a discovered check.</p>
-<p><b>One example line:</b> <b>1...Kh6 2. Rxd8</b>. The king steps to h6, then the rook captures the queen. Black has other legal replies; the important idea is that Black must answer the knight's check before trying to capture the rook.</p>
+<p><b>FEN:</b> <code>8/3q4/8/6k1/3N4/8/8/K2R4 w - - 0 1</code></p>
+<p><b>1. Ne6+!</b> The knight leaves d4, opens the rook's path to the queen on d7, and checks the king on g5. The knight gives the check; the rook is the piece that attacks the queen. This is a discovered attack combined with check, not a discovered check.</p>
+<p><b>One example line:</b> <b>1...Kh6 2. Rxd7</b>. The king steps to h6, then the rook captures the queen. Black has other legal replies; the important idea is that Black must answer the knight's check before trying to capture the rook.</p>
 <p><b>Remember:</b> A discovered attack does not automatically win the target. Check whether the target can move, capture the line piece, or defend against the threat.</p>
 </div>
 <div class="lesson-quiz" data-lesson-quiz data-success="Correct! Ne6+ moves the blocker, checks the king, and uncovers the rook's attack on the queen." data-hint="The knight must leave d4 and land on a square that attacks the king on g5.">

@@ -68,7 +68,7 @@
  }
  function makeReview(pgn,source){
   const parsed=parseGame(pgn);
-  return {id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random()),date:new Date().toISOString(),source:source||'PGN import',pgn,moves:parsed.moves.map(m=>({san:m.san,from:m.from,to:m.to,color:m.color,flags:m.flags})),initialFen:parsed.initialFen,result:parsed.result,analysis:[],complete:false};
+  const opening=(pgn.match(/\\[Opening\\s+\"([^\"]+)\"\\]/i)||[])[1]||'Opening not tagged';\n  return {id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random()),date:new Date().toISOString(),source:source||'PGN import',opening,pgn,moves:parsed.moves.map(m=>({san:m.san,from:m.from,to:m.to,color:m.color,flags:m.flags})),initialFen:parsed.initialFen,result:parsed.result,analysis:[],complete:false};
  }
  function drawBoard(fen){
   const host=$('gameReviewBoard');if(!host||!window.Chess)return;
@@ -126,6 +126,7 @@
   rows.forEach(a=>{if(counts[a.label]!==undefined)counts[a.label]++});
   const total=rows.length,avg=total?rows.reduce((n,a)=>n+a.lossCp,0)/total:0;
   const score=Math.max(0,Math.round(100-avg*.22));
+  currentReview.reviewScore=score;
   const el=$('gameReviewSummary');
   if(el)el.innerHTML='<div class="gr-stat"><b>'+score+'</b><small>MaxChess review score*</small></div>'+Object.keys(counts).map(k=>'<div class="gr-stat"><b>'+counts[k]+'</b><small>'+k+'</small></div>').join('')+'<p class="gr-note">*A simple MaxChess estimate based on engine evaluation changes, not an official rating or universal chess accuracy score.</p>';
   status(currentReview.complete?'Review complete · '+total+' moves analyzed.':('Analyzed '+total+' of '+currentReview.moves.length+' moves.'));
@@ -154,10 +155,26 @@
     review.analysis.push({label,lossCp:loss,bestSan,bestFen:before,depth:Math.min(pre.depth||depth,after.depth||depth)});
     saveSaved();selectedPly=i;renderSummary();moveList();showSelected();
    }
-   review.complete=true;review.analyzedAt=new Date().toISOString();saveSaved();renderHistory();renderSummary();status('Game Review complete. Your review is saved on this device.');
+   review.complete=true;review.analyzedAt=new Date().toISOString();saveSaved();renderHistory();renderSummary();renderStats();status('Game Review complete. Your review is saved on this device.');
   }catch(e){status(e.message==='Review paused.'?'Review paused. You can resume it by tapping Analyze again.':'Review stopped: '+e.message);saveSaved();renderHistory()}
  }
+ function renderStats(){
+  const host=$('gameReviewStats');if(!host)return;
+  const done=reviewGames.filter(g=>g.complete&&Array.isArray(g.analysis)&&g.analysis.length);
+  if(!done.length){host.innerHTML='<p class="muted">Complete a review to start your improvement statistics.</p>';return}
+  const all=done.flatMap(g=>g.analysis),avgLoss=all.reduce((n,a)=>n+(a.lossCp||0),0)/all.length;
+  const score=Math.max(0,Math.round(100-avgLoss*.22));
+  const counts={Inaccuracy:0,Mistake:0,Blunder:0};all.forEach(a=>{if(counts[a.label]!==undefined)counts[a.label]++});
+  const common=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0];
+  const recent=done.slice(0,10),recentScores=recent.map(g=>g.reviewScore??Math.max(0,Math.round(100-g.analysis.reduce((n,a)=>n+(a.lossCp||0),0)/g.analysis.length*.22)));
+  const trend=recentScores.length>1?recentScores[0]-recentScores[recentScores.length-1]:0;
+  host.innerHTML='<div class="gr-summary"><div class="gr-stat"><b>'+done.length+'</b><small>Games reviewed</small></div><div class="gr-stat"><b>'+score+'</b><small>Overall review score*</small></div><div class="gr-stat"><b>'+counts.Mistake+'</b><small>Mistakes</small></div><div class="gr-stat"><b>'+counts.Blunder+'</b><small>Blunders</small></div><div class="gr-stat"><b>'+(trend>0?'+':'')+trend+'</b><small>Recent score change</small></div></div><p class="desc">Most frequent review area: '+safe(common&&common[1]?common[0]:'No major errors yet')+'. Recent trend compares your newest review with the oldest of your last 10 reviewed games. *MaxChess estimate, not a chess rating.</p>';
+  const openings={};done.forEach(g=>{const k=g.opening||'Opening not tagged';if(k==='Opening not tagged')return;(openings[k]??=[]).push(g.reviewScore??0)});
+  const list=Object.entries(openings).sort((a,b)=>b[1].length-a[1].length).slice(0,5);
+  if(list.length)host.innerHTML+='<h4>Opening performance (from PGN tags)</h4>'+list.map(([k,v])=>'<p class="desc">'+safe(k)+' · '+v.length+' game(s) · average review score '+Math.round(v.reduce((a,b)=>a+b,0)/v.length)+'</p>').join('');
+ }
  function renderHistory(){
+  renderStats();
   const host=$('gameReviewHistory');if(!host)return;
   if(!reviewGames.length){host.innerHTML='<p class="muted">Your saved reviews will appear here. Finished games on this device are added automatically.</p>';return}
   host.innerHTML=reviewGames.map(g=>'<div class="gr-history-row"><div><b>'+safe(g.source||'MaxChess game')+'</b><small>'+new Date(g.date).toLocaleString()+' · '+g.moves.length+' moves · '+(g.complete?'Reviewed':'Not reviewed')+'</small></div><button type="button" class="toolbtn" data-open-review="'+safe(g.id)+'">Open</button><button type="button" class="toolbtn" data-delete-review="'+safe(g.id)+'" aria-label="Delete review">Delete</button></div>').join('');
@@ -168,11 +185,11 @@
   const g=makeReview(pgn,source);
   const exists=reviewGames.find(x=>x.pgn===g.pgn);
   if(exists){currentReview=exists;selectedPly=0;renderSummary();moveList();showSelected();status('This game is already in your review history.');return exists}
-  reviewGames.unshift(g);reviewGames=reviewGames.slice(0,100);saveSaved();currentReview=g;selectedPly=0;renderHistory();renderSummary();moveList();showSelected();return g;
+  reviewGames.unshift(g);reviewGames=reviewGames.slice(0,100);saveSaved();renderStats();currentReview=g;selectedPly=0;renderHistory();renderSummary();moveList();showSelected();return g;
  }
  function init(){
   if(!$('gameReviewPanel')||!window.Chess)return;
-  reviewGames=loadSaved();renderHistory();
+  reviewGames=loadSaved();renderHistory();renderStats();
   $('gameReviewImport').addEventListener('click',()=>{
    try{const pgn=$('gameReviewPGN').value.trim();if(!pgn)throw new Error('Paste a PGN first.');addPgn(pgn,'Imported PGN');status('PGN loaded. Tap Analyze this game to begin.')}
    catch(e){status(e.message)}

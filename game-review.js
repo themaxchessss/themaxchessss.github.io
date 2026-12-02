@@ -68,7 +68,7 @@
  }
  function makeReview(pgn,source){
   const parsed=parseGame(pgn);
-  const opening=(pgn.match(/\\[Opening\\s+\"([^\"]+)\"\\]/i)||[])[1]||'Opening not tagged';\n  return {id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random()),date:new Date().toISOString(),source:source||'PGN import',opening,pgn,moves:parsed.moves.map(m=>({san:m.san,from:m.from,to:m.to,color:m.color,flags:m.flags})),initialFen:parsed.initialFen,result:parsed.result,analysis:[],complete:false};
+  const opening=(pgn.match(/\[Opening\s+"([^"]+)"\]/i)||[])[1]||'Opening not tagged';
  }
  function drawBoard(fen){
   const host=$('gameReviewBoard');if(!host||!window.Chess)return;

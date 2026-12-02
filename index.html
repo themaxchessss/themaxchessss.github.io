@@ -1214,6 +1214,20 @@ input[type="number"]{
   background-color:var(--panel3,#292929);
 }
 </style>
+
+<style id="maxchess-december-bots">
+/* Seasonal styling is limited to the Bots page; the homepage and board remain unchanged. */
+#page-bots{position:relative;isolation:isolate}
+#page-bots:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.42;background-image:radial-gradient(circle at 12% 18%,#fff 0 1px,transparent 2px),radial-gradient(circle at 78% 12%,#c9eaff 0 1.5px,transparent 2.5px),radial-gradient(circle at 45% 42%,#fff 0 1px,transparent 2px),radial-gradient(circle at 90% 72%,#fff 0 1.5px,transparent 2.5px);background-size:130px 150px,190px 180px,230px 210px,170px 190px}
+#page-bots .max-december-bot-hero{background:linear-gradient(125deg,#10233d 0%,#1c4160 52%,#7b2838 100%);border:1px solid #9bc9e8;box-shadow:0 12px 30px #06182b88;position:relative;overflow:hidden}
+#page-bots .max-december-bot-hero:after{content:"❄  ✦  ❄  ♟  ❄";display:block;margin-top:12px;color:#e9f6ff;letter-spacing:.35em;font-size:18px;text-shadow:0 0 12px #9edfff}
+#page-bots .max-december-ribbon{margin-top:12px;padding:9px 12px;border:1px solid #a9d8f2;border-radius:10px;background:#071b2b99;color:#eaf7ff;font-size:12px;font-weight:900;letter-spacing:.06em}
+#page-bots .watch-grid>.puzzlebox{border:1px solid #527b9d;background:linear-gradient(160deg,#182c42,#252421 70%);box-shadow:0 8px 22px #0004}
+#page-bots .watch-grid>.puzzlebox h3{color:#f5e4b7}
+#page-bots .max-december-feature{border:1px solid #8cb9d6;background:linear-gradient(120deg,#172d43,#252421 80%)}
+#page-bots .max-december-feature h3{color:#f4dfaa}
+@media(max-width:600px){#page-bots .max-december-bot-hero{padding:17px}#page-bots .max-december-ribbon{line-height:1.7}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -1452,34 +1466,45 @@ input[type="number"]{
 <section class="pageview" id="page-computer"><div class="simplepage"><h2>Play computer</h2><p class="muted">Choose a level, play as White, and build your MaxChess computer rating.</p><div class="puzzlebox"><h3>Choose your challenge</h3><label for="computerLevel" style="display:block;margin:12px 0 6px">Computer level</label><select id="computerLevel" style="width:100%;max-width:none;padding:11px"><option value="400">Beginner · 400</option><option value="600">Easy · 600</option><option value="800" selected>Club · 800</option><option value="1000">Intermediate · 1000</option><option value="1400">Advanced · 1400</option><option value="1800">Expert · 1800</option></select><div style="display:flex;align-items:center;gap:12px;margin:16px 0"><div><div class="desc">YOUR COMPUTER RATING</div><strong id="computerRatingDisplay" style="font-size:34px;color:var(--green2)">800</strong></div><div class="muted" style="font-size:13px">Wins <b id="computerWins">0</b> · Losses <b id="computerLosses">0</b> · Draws <b id="computerDraws">0</b></div></div><button class="greenbtn" id="computerStart">Start rated game</button><p class="desc">Your rating starts at 800 and syncs to your account across devices when you sign in. Without an account, it stays on this device. Stockfish powers the computer levels. Ratings change after checkmate or a draw.</p></div></div></section>
 <section class="pageview" id="page-bots">
  <div class="simplepage" style="max-width:1000px">
-  <div class="training-hero" style="background:linear-gradient(120deg,#17152f,#233b5a 65%,#6a4b19);border-color:var(--gold)">
-   <span class="eyebrow">♟ MAXCHESS BOT ARENA</span>
-   <h2>🤖 Daily, Weekly &amp; Yearly Bots</h2>
-   <p>Three MaxChess chess opponents powered by the existing Stockfish computer player. Each has its own challenge schedule and strength. Play for free.</p>
+  <div class="training-hero max-december-bot-hero">
+   <span class="eyebrow">❄️ MAXCHESS DECEMBER BOT ARENA · FREE ALL MONTH</span>
+   <h2>🎄 December Chess Festival</h2>
+   <p>Meet Snowflake, Rudolph and Santa — the December editions of your Daily, Weekly and Yearly MaxChess opponents. Snowy seasonal styling, familiar chess challenges, and no paid features.</p>
+   <div class="max-december-ribbon">❄️ WINTER CHESS · DAILY PUZZLES · FREE PLAY · 🏆 SEASONAL BADGES</div>
   </div>
   <div class="watch-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:14px">
    <section class="puzzlebox">
-    <span class="eyebrow">☀️ DAILY BOT</span><h3>Daily Challenger</h3>
-    <p>Play a fresh game every day against the club-level bot, or solve today's puzzles.</p>
+    <span class="eyebrow">❄️ DAILY BOT · SNOWFLAKE</span><h3>Snowflake</h3>
+    <p>Your friendly daily challenger. Play a fresh game or solve the December daily puzzle.</p>
     <p class="desc" id="dailyBotSchedule">A new daily challenge starts each local day.</p>
-    <button class="greenbtn" type="button" data-max-bot-level="800">Play Daily Bot · 800</button>
+    <button class="greenbtn" type="button" data-max-bot-level="800">Play Snowflake · 800</button>
     <button class="toolbtn" type="button" data-max-bot-page="puzzles" style="margin-top:8px">Open daily puzzles</button>
    </section>
    <section class="puzzlebox">
-    <span class="eyebrow">📅 WEEKLY BOT</span><h3>Weekly Rival</h3>
-    <p>Take on a stronger weekly opponent and enter the weekly MaxChess tournament.</p>
+    <span class="eyebrow">🦌 WEEKLY BOT · RUDOLPH</span><h3>Rudolph</h3>
+    <p>Your weekly rival brings a tougher chess challenge and a festive tournament theme.</p>
     <p class="desc" id="weeklyBotSchedule">Weekly event schedule loads automatically.</p>
-    <button class="greenbtn" type="button" data-max-bot-level="1400">Play Weekly Bot · 1400</button>
+    <button class="greenbtn" type="button" data-max-bot-level="1400">Play Rudolph · 1400</button>
     <button class="toolbtn" type="button" data-max-bot-page="tournaments" data-max-bot-event="weekly" style="margin-top:8px">Open weekly tournament</button>
    </section>
    <section class="puzzlebox">
-    <span class="eyebrow">👑 YEARLY BOT</span><h3>Yearly Champion</h3>
-    <p>Face the strongest bot and visit the annual MaxChess championship tournament area.</p>
+    <span class="eyebrow">🎅 YEARLY BOT · SANTA</span><h3>Santa</h3>
+    <p>Take on the year-end champion and explore the annual MaxChess championship.</p>
     <p class="desc" id="yearlyBotSchedule">Annual event schedule loads automatically.</p>
-    <button class="greenbtn" type="button" data-max-bot-level="1800">Play Yearly Bot · 1800</button>
+    <button class="greenbtn" type="button" data-max-bot-level="1800">Play Santa · 1800</button>
     <button class="toolbtn" type="button" data-max-bot-page="tournaments" data-max-bot-event="yearly" style="margin-top:8px">Open yearly championship</button>
    </section>
   </div>
+  <section class="puzzlebox max-december-feature" style="margin-top:14px">
+   <h3>🔍 December Game Review</h3>
+   <p>Review a completed game on the MaxChess analysis board. Replay moves, explore alternatives and note mistakes or missed chances. Engine-powered automatic blunder labels are not added by this seasonal theme update.</p>
+   <button class="greenbtn" type="button" data-max-bot-page="analysis">Open Game Review &amp; Analysis</button>
+  </section>
+  <section class="puzzlebox max-december-feature" style="margin-top:14px">
+   <h3>🎁 December Checkmate Challenge</h3>
+   <p>Try the free puzzle collection and practise checkmate patterns. Seasonal completion badges are decorative participation goals, not paid rewards.</p>
+   <button class="greenbtn" type="button" data-max-bot-page="puzzles">Open December puzzles</button>
+  </section>
   <section class="puzzlebox" style="margin-top:14px">
    <h3>🛠 MaxChess Manager Bot</h3>
    <p>The website's existing hourly GitHub Actions health check monitors published pages, JavaScript errors, broken images, internal links and iPad-sized layouts. It reports failures in the repository's Issues and closes the report after a successful check.</p>
@@ -2512,9 +2537,10 @@ $('playComputer').onclick=()=>askComputerMoveHelp(()=>{reset(true);navigate('pla
   const monday=new Date(now.getFullYear(),now.getMonth(),now.getDate()+daysToMonday);
   const newYear=new Date(now.getFullYear()+1,0,1);
   const daily=$('dailyBotSchedule'),weekly=$('weeklyBotSchedule'),yearly=$('yearlyBotSchedule');
-  if(daily)daily.textContent='Daily challenge resets tomorrow · '+dateText(tomorrow)+'.';
-  if(weekly)weekly.textContent='Next weekly event begins Monday · '+dateText(monday)+'.';
-  if(yearly)yearly.textContent='Next annual championship season begins · '+dateText(newYear)+'.';
+  const isDecember=now.getMonth()===11;
+  if(daily)daily.textContent=isDecember?'December daily puzzle refreshes tomorrow · '+dateText(tomorrow)+'.':'Daily challenge resets tomorrow · '+dateText(tomorrow)+'.';
+  if(weekly)weekly.textContent=isDecember?'Rudolph’s next weekly challenge begins Monday · '+dateText(monday)+'.':'Next weekly event begins Monday · '+dateText(monday)+'.';
+  if(yearly)yearly.textContent=isDecember?'Santa’s year-end championship season begins · '+dateText(newYear)+'.':'Next annual championship season begins · '+dateText(newYear)+'.';
  }
  updateMaxChessBotSchedule();
 $('openingStart').onclick=()=>navigate('play');$('practiceStart').onclick=()=>navigate('play');$('puzzleStart').onclick=()=>navigate('play');

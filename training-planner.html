@@ -515,6 +515,7 @@ main { width:min(980px, calc(100% - 32px)); min-width:0; }
 1 | . . . . . . . .
     a b c d e f g h</pre>
 <p><b>FEN:</b> <code>q3k3/2N5/8/8/8/8/7K/8 b - - 0 1</code></p>
+<p class="decoy-status" id="fork18Verification" role="status" aria-live="polite">Checking the example line…</p>
 <p><b>Why it is a fork:</b> The knight attacks the king and queen at the same time. Black must answer the check first. A knight check cannot be blocked, and the queen cannot capture the knight in this position.</p>
 <p><b>Example:</b> <b>1...Kd8 2. Nxa8</b>. The king moves out of check, then White's knight captures the queen.</p>
 </div>
@@ -1294,4 +1295,18 @@ paint();showTime();
   statusEl.textContent=error.message;
   explanationEl.textContent='The written example line remains above. Reload when the chess rules library is available.';
  }
+})();
+
+/* Lesson 18: verify the fork example against the chess rules library. */
+(function(){
+ const status=document.getElementById('fork18Verification');
+ if(!status)return;
+ try{
+  if(typeof Chess!=='function')throw new Error('The chess rules library did not load; the written example is still available.');
+  const game=new Chess('q3k3/2N5/8/8/8/8/7K/8 b - - 0 1');
+  const first=game.move({from:'e8',to:'d8'});
+  const second=first&&game.move({from:'c7',to:'a8'});
+  if(!first||first.san!=='Kd8'||!second||second.san!=='Nxa8'||!game.get('a8')||game.get('a8').type!=='n'||game.get('a8').color!=='w')throw new Error('The example line did not match the expected legal moves.');
+  status.textContent='Verified: 1...Kd8 2. Nxa8 are legal moves, and White’s knight captures the queen.';
+ }catch(error){status.textContent='Example check unavailable: '+error.message;}
 })();

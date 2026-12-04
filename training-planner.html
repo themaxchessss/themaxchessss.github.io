@@ -556,19 +556,20 @@ main { width:min(980px, calc(100% - 32px)); min-width:0; }
 <article class="lesson-card">
 <div class="lesson-kicker">LESSON 11 · ENDGAMES</div>
 <h3>Can the king catch the pawn?</h3>
-<p>Assume a White pawn is on a4 and has already moved. It needs four moves— a5, a6, a7, and a8=Q—to promote.</p>
-<div class="lesson-example"><b>Draw the square:</b> Its corners are a4, e4, a8, and e8. A Black king well inside this square can catch the pawn; a king outside it cannot catch the pawn by itself before promotion.</div>
-<pre class="lesson-board" role="img" aria-label="Chessboard with a white pawn on a4 and a black king on f8, just outside the pawn's promotion square.">8 | . . . . . k . .
+<p>Assume a White pawn is on a4 and has already moved, White's king is on h1, and Black's king is on f8. The pawn needs four moves— a5, a6, a7, and a8=Q—to promote.</p>
+<div class="lesson-example"><b>Draw the square:</b> Its corners are a4, e4, a8, and e8. A Black king well inside this square can catch the pawn; a king outside it cannot catch the pawn by itself before promotion. The kings are included in the example position; no other pieces are needed.</div>
+<pre class="lesson-board" role="img" aria-label="Chessboard with White king h1 and pawn a4, and Black king f8, just outside the pawn's promotion square.">8 | . . . . . k . .
 7 | . . . . . . . .
 6 | . . . . . . . .
 5 | . . . . . . . .
 4 | P . . . . . . .
 3 | . . . . . . . .
 2 | . . . . . . . .
-1 | . . . . . . . .
+1 | . . . . . . . K
     a b c d e f g h</pre>
+<p><b>Position (FEN):</b> <code>5k2/8/8/8/P7/8/8/7K w - - 0 1</code></p>
 <p>Here, the Black king on f8 is just outside the square. If White is to move, the pawn can race: <b>1. a5 Ke7 2. a6 Kd6 3. a7 Kc6 4. a8=Q+</b>. The new queen checks the king along the diagonal.</p>
-<p>Compare an inside king on d8: <b>1. a5 Kc7 2. a6 Kb6 3. a7 Kxa7</b>. Black captures the pawn before it can promote.</p>
+<p>Compare the same pawn and White king with Black's king on d8 (FEN: <code>3k4/8/8/8/P7/8/8/7K w - - 0 1</code>): <b>1. a5 Kc7 2. a6 Kb6 3. a7 Kxa7</b>. Black captures the pawn before it can promote.</p>
 <div class="lesson-quiz" data-lesson-quiz data-success="Correct! The king on f8 is outside the square a4–e8. White can advance: 1. a5 Ke7 2. a6 Kd6 3. a7 Kc6 4. a8=Q+." data-hint="Count four pawn moves from a4 to a8. The square reaches file e, so f8 is outside it.">
 <p><b>Try it:</b> White has a pawn on a4, Black has a king on f8, and White is to move. What is the best plan?</p>
 <div class="lesson-choices">

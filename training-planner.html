@@ -373,6 +373,56 @@ main { width:min(980px, calc(100% - 32px)); min-width:0; }
 </section>
 
 
+<section class="panel" id="stalemateLesson">
+<h2>♟ Lesson 19 · Endgames: Avoid stalemate</h2>
+<p class="muted">A winning position can still become a draw if you accidentally leave your opponent with no legal move while their king is not in check. Always check the opponent's replies before playing your final move.</p>
+<article class="lesson-card">
+<div class="lesson-kicker">LESSON 19 · ENDGAMES</div>
+<h3>Recognize a stalemate</h3>
+<div class="lesson-example">
+<b>Worked position · Black to move:</b> The black king is on a8. White has a queen on b6 and a king on c6. Every other square is empty.
+<pre class="lesson-board" role="img" aria-label="Chess position: black king a8, white queen b6, white king c6. Black to move.">8 | ♚ . . . . . . .
+7 | . . . . . . . .
+6 | . ♕ ♔ . . . . .
+5 | . . . . . . . .
+4 | . . . . . . . .
+3 | . . . . . . . .
+2 | . . . . . . . .
+1 | . . . . . . . .
+    a b c d e f g h</pre>
+<b>Position (FEN):</b> <code>k7/8/1QK5/8/8/8/8/8 b - - 0 1</code>
+<p>The black king is <b>not in check</b>. Its only possible destination squares are a7, b7, and b8, and White's queen or king controls all three. Black has no legal move, so the game is a <b>draw by stalemate</b>—not checkmate.</p>
+</div>
+<div class="lesson-quiz" data-lesson-quiz data-success="Correct! Black is not in check and has no legal move, so the result is a draw by stalemate." data-hint="Check two things: is the king in check, and does the player have any legal move?">
+<p><b>Try it 1:</b> What is the result in the worked position?</p>
+<div class="lesson-choices">
+<button class="secondary" type="button" data-quiz-option data-correct="false" aria-pressed="false">White wins by checkmate</button>
+<button class="secondary" type="button" data-quiz-option data-correct="true" aria-pressed="false">Draw by stalemate</button>
+<button class="secondary" type="button" data-quiz-option data-correct="false" aria-pressed="false">Black wins</button>
+</div>
+<p class="lesson-feedback" data-quiz-feedback role="status" aria-live="polite"></p>
+</div>
+<div class="lesson-quiz" data-lesson-quiz data-success="Exactly. Stalemate means the player to move is not in check but has no legal move." data-hint="Checkmate requires check. Stalemate does not. Both positions have no legal move for the side to move.">
+<p><b>Try it 2:</b> Which two conditions define stalemate?</p>
+<div class="lesson-choices">
+<button class="secondary" type="button" data-quiz-option data-correct="false" aria-pressed="false">The king is in check and cannot escape</button>
+<button class="secondary" type="button" data-quiz-option data-correct="true" aria-pressed="false">The king is not in check and the player has no legal move</button>
+<button class="secondary" type="button" data-quiz-option data-correct="false" aria-pressed="false">The player has only one legal move</button>
+</div>
+<p class="lesson-feedback" data-quiz-feedback role="status" aria-live="polite"></p>
+</div>
+<div class="lesson-quiz" data-lesson-quiz data-success="Good habit. Before a move that leaves the opponent with very few pieces or squares, check every legal reply so you do not throw away a win with stalemate." data-hint="Do not focus only on whether your move gives check. Count the opponent's legal moves too.">
+<p><b>Try it 3:</b> You are far ahead and your opponent has only a king. What should you check before your move?</p>
+<div class="lesson-choices">
+<button class="secondary" type="button" data-quiz-option data-correct="true" aria-pressed="false">Whether the king has a legal move afterward, and whether it is in check</button>
+<button class="secondary" type="button" data-quiz-option data-correct="false" aria-pressed="false">Only whether your queen attacks the king</button>
+<button class="secondary" type="button" data-quiz-option data-correct="false" aria-pressed="false">Whether you can move as quickly as possible</button>
+</div>
+<p class="lesson-feedback" data-quiz-feedback role="status" aria-live="polite"></p>
+</div>
+</article>
+</section>
+
 <section class="panel" id="zwischenzugPuzzles">
 <h2>⚡ Zwischenzug puzzles · Intermediate moves</h2>
 <p class="muted">Zwischenzug means “in-between move.” Before making an obvious recapture, pause and look for a forcing check, threat, or attack. These short training scenarios practise the decision-making pattern.</p>

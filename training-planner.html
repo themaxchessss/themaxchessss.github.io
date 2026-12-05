@@ -828,6 +828,7 @@ main { width:min(980px, calc(100% - 32px)); min-width:0; }
   <button type="button" class="secondary" data-castle-case="attacked">Attacked crossing square</button>
   <button type="button" class="secondary" data-castle-case="blocked">Blocked path</button>
   <button type="button" class="secondary" data-castle-case="moved">King moved earlier</button>
+  <button type="button" class="secondary" data-castle-case="inCheck">King starts in check</button>
  </div>
  <p class="muted" id="castlingScenario">Position: the path is clear, neither king nor rook has moved, and the king's route is safe.</p>
  <div class="decoy-board" id="castlingBoard" role="group" aria-label="Interactive chessboard for castling practice"></div>
@@ -1127,7 +1128,8 @@ paint();showTime();
   long:{fen:'k7/8/8/8/8/8/8/R3K3 w Q - 0 1',from:'e1',to:'c1',label:'Legal queenside castling',intro:'The path b1, c1, and d1 is empty, the king and rook have not moved, and the king’s route is safe.'},
   attacked:{fen:'k4r2/8/8/8/8/8/8/4K2R w K - 0 1',from:'e1',to:'g1',label:'Illegal: f1 is attacked',intro:'The black rook on f8 attacks f1. The king would cross that attacked square, so castling is illegal.'},
   blocked:{fen:'k7/8/8/8/8/8/8/4KB1R w K - 0 1',from:'e1',to:'g1',label:'Illegal: bishop blocks the path',intro:'White’s bishop on f1 sits between the king and rook. Every square between them must be empty.'},
-  moved:{fen:'k7/8/8/8/8/8/8/4K2R w - - 0 1',from:'e1',to:'g1',label:'Illegal: king moved earlier',intro:'The king has already moved in this example. Castling rights are lost permanently, even though the king is back on e1.'}
+  moved:{fen:'k7/8/8/8/8/8/8/4K2R w - - 0 1',from:'e1',to:'g1',label:'Illegal: king moved earlier',intro:'The king has already moved in this example. Castling rights are lost permanently, even though the king is back on e1.'},
+  inCheck:{fen:'4r2k/8/8/8/8/8/8/4K2R w K - 0 1',from:'e1',to:'g1',label:'Illegal: king starts in check',intro:'The black rook on e8 is already checking the white king on e1. A king may not castle out of check, even if the crossing and destination squares would otherwise be safe.'}
  };
  let active='short',game=null,selected=null,targets=[];
  function render(){

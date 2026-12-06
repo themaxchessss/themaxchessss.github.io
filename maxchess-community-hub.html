@@ -48,7 +48,7 @@ async function namesFor(ids){const clean=[...new Set(ids.filter(Boolean))];if(!c
 let communityPresence=null,communityPresenceIdentity='';
 function readGuestNickname(){try{return (localStorage.getItem('maxchess_guest_nickname')||'').trim().slice(0,20)}catch(_){return ''}}
 let guestNickname=readGuestNickname();
-function cleanGuestNickname(value){return String(value||'').replace(/@/g,'').replace(/[<>]/g,'').trim().replace(/\\s+/g,' ').slice(0,20)}
+function cleanGuestNickname(value){return String(value||'').replace(/@/g,'').replace(/[<>]/g,'').trim().replace(/\s+/g,' ').slice(0,20)}
 function saveGuestNickname(){const input=$('guestNickname');const value=cleanGuestNickname(input?.value);if(!value){status('guestNicknameStatus','Enter a nickname first.','warn');return}guestNickname=value;try{localStorage.setItem('maxchess_guest_nickname',value)}catch(_){}status('guestNicknameStatus','Your guest name is MaxChess guest '+value+'.','good');if(communityPresence&&!user)communityPresence.track({role:'guest',user_id:null,guest_name:value,joined_at:new Date().toISOString()}).then(renderCommunityPresence).catch(()=>status('guestNicknameStatus','Nickname saved on this device; live update unavailable.','warn'))}
 $('guestNickname').value=guestNickname;
 $('saveGuestNickname').addEventListener('click',saveGuestNickname);

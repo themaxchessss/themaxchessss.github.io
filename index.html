@@ -4775,6 +4775,7 @@ window.dispatchEvent(new Event("maxchess:ready"));
 <style id="maxchess-home-watch-board-size">
 /* The Watch page is part of the homepage app: give its boards real screen space. */
 #page-watch #watchTournamentBoard{width:100%;max-width:760px;margin:0 auto}
+#page-watch #watchTournamentBoard>div{font-size:clamp(24px,6.2vw,58px)!important;line-height:1!important;min-width:0;min-height:0;overflow:hidden}
 #page-watch #watchGameBoard{width:100%;max-width:760px;margin:0 auto}
 #page-watch .watch-grid{align-items:start}
 @media(max-width:600px){#page-watch #watchTournamentBoard,#page-watch #watchGameBoard{width:100%;max-width:100%;}#page-watch .watch-grid{grid-template-columns:minmax(0,1fr)!important}}

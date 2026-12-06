@@ -71,7 +71,7 @@ async function startCommunityPresence(){
  if(previous)await db.removeChannel(previous);
  try{
   const key=user?.id||('guest-'+randomToken(8));
-  const channel=db.channel('maxchess-community-online-v1',{config:{presence:{key}}});
+  const channel=db.channel('maxchess-live-presence-v1',{config:{presence:{key}}});
   communityPresence=channel;
   channel.on('presence',{event:'sync'},renderCommunityPresence)
    .on('presence',{event:'join'},renderCommunityPresence)

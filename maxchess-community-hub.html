@@ -20,7 +20,7 @@
   <div id="ownerEmailCodeStatus" class="status" aria-live="polite"></div>
 </div>
 </section></section>
-<section class="card wide" id="communityOnlineCard"><h2>🟢 Who’s online</h2><p>See MaxChess players and guests currently visiting the Community Hub. Guests get an automatically generated display name, such as MaxChess Guest 4821.</p><div id="communityOnlineSummary" class="status" aria-live="polite">Connecting to live presence…</div><div id="communityOnlineList" class="online-roster" aria-live="polite"><div class="empty">Loading online visitors…</div></div><p class="desc">This is a live visitor list, not a friends list. It refreshes automatically while this page is open.</p></section>
+<section class="card wide" id="communityOnlineCard"><h2>🟢 Who’s online</h2><p>See MaxChess players and guests currently visiting the Community Hub.</p><div id="guestNameControls" class="row"><label for="guestNickname">Guest nickname</label><input id="guestNickname" maxlength="20" autocomplete="nickname" placeholder="Choose your nickname"><button id="saveGuestNickname" type="button">Set nickname</button><span id="guestNicknameStatus" class="desc" aria-live="polite">Guests appear as MaxChess guest YourName.</span></div><div id="communityOnlineSummary" class="status" aria-live="polite">Connecting to live presence…</div><div id="communityOnlineList" class="online-roster" aria-live="polite"><div class="empty">Loading online visitors…</div></div><p class="desc">Your nickname is shown while you are online. This is a live visitor list, not a friends list.</p></section>
 <div class="grid">
 <section class="card"><h2>🧩 Community puzzle library</h2><p>Browse puzzles approved by the MaxChess team. New submissions are checked before appearing publicly.</p><div id="puzzleLibrary" class="list"><div class="empty">Loading approved puzzles…</div></div><h3>Submit a puzzle for review</h3><label for="pTitle">Puzzle title</label><input id="pTitle" maxlength="80" placeholder="Example: A surprising fork"><label for="pFen">Starting position (FEN)</label><input id="pFen" maxlength="200" placeholder="Paste the full six-field FEN"><label for="pSolution">Solution (moves)</label><input id="pSolution" maxlength="500" placeholder="Example: Nf7+ ..."><label for="pExplanation">Explain the idea</label><textarea id="pExplanation" maxlength="1200" placeholder="Explain what the solver should notice."></textarea><button id="submitPuzzle" class="primary" type="button">Submit for review</button><div id="puzzleStatus" class="status" aria-live="polite">Sign in to submit a puzzle. Submissions are not published automatically.</div></section>
 <section class="card"><h2>👀 Spectator chat</h2><p>Chat with other viewers while watching a game that its players have chosen to share publicly. Players should use their in-game chat instead.</p><label for="publicGameSelect">Choose a public game</label><select id="publicGameSelect"><option value="">Loading public games…</option></select><div id="spectatorGameStatus" class="status" aria-live="polite"></div><div id="spectatorChatLog" class="chatlog" role="log" aria-live="polite"><div class="empty">Choose a public game to see its spectator chat.</div></div><label for="spectatorMessage">Message (300 characters maximum)</label><textarea id="spectatorMessage" maxlength="300" rows="2" placeholder="Keep it friendly and about chess. No personal information, email addresses, phone numbers or links." style="min-height:60px"></textarea><button id="sendSpectatorMessage" type="button">Send spectator message</button><div id="spectatorChatStatus" class="status" aria-live="polite">You must be signed in and watching someone else's public game to send a message.</div></section>
@@ -46,6 +46,13 @@ function monthValue(){const d=new Date();return d.getFullYear()+'-'+String(d.get
 function fenLooksValid(fen){const f=String(fen||'').trim().split(/\s+/);if(f.length!==6)return false;const ranks=f[0].split('/');if(ranks.length!==8)return false;for(const rank of ranks){let n=0;for(const ch of rank){if(/[1-8]/.test(ch))n+=Number(ch);else if(/[prnbqkPRNBQK]/.test(ch))n++;else return false}if(n!==8)return false}return /^[wb]$/.test(f[1])}
 async function namesFor(ids){const clean=[...new Set(ids.filter(Boolean))];if(!clean.length)return {};const q=await db.from('profiles').select('id,username').in('id',clean);return Object.fromEntries((q.data||[]).map(p=>[p.id,p.username||'MaxChess player']))}
 let communityPresence=null,communityPresenceIdentity='';
+function readGuestNickname(){try{return (localStorage.getItem('maxchess_guest_nickname')||'').trim().slice(0,20)}catch(_){return ''}}
+let guestNickname=readGuestNickname();
+function cleanGuestNickname(value){return String(value||'').replace(/@/g,'').replace(/[<>]/g,'').trim().replace(/\\s+/g,' ').slice(0,20)}
+function saveGuestNickname(){const input=$('guestNickname');const value=cleanGuestNickname(input?.value);if(!value){status('guestNicknameStatus','Enter a nickname first.','warn');return}guestNickname=value;try{localStorage.setItem('maxchess_guest_nickname',value)}catch(_){}status('guestNicknameStatus','Your guest name is MaxChess guest '+value+'.','good');if(communityPresence&&!user)communityPresence.track({role:'guest',user_id:null,guest_name:value,joined_at:new Date().toISOString()}).then(renderCommunityPresence).catch(()=>status('guestNicknameStatus','Nickname saved on this device; live update unavailable.','warn'))}
+$('guestNickname').value=guestNickname;
+$('saveGuestNickname').addEventListener('click',saveGuestNickname);
+$('guestNickname').addEventListener('keydown',event=>{if(event.key==='Enter')saveGuestNickname()});
 async function renderCommunityPresence(){
  if(!communityPresence)return;
  const state=communityPresence.presenceState()||{};
@@ -55,9 +62,8 @@ async function renderCommunityPresence(){
  const players=new Map(),guestNames=new Map();
  for(const entry of entries){
   if(entry.role==='guest'||!entry.user_id){
-   const token=String(entry.presenceKey||'visitor').replace(/[^a-z0-9]/gi,'').toUpperCase();
-   const suffix=token.slice(-5).padStart(5,'0');
-   guestNames.set(entry.presenceKey,entry.guest_name||('MaxChess Guest '+suffix));
+   const nickname=cleanGuestNickname(entry.guest_name||'');
+   guestNames.set(entry.presenceKey,'MaxChess guest '+(nickname||'Guest'));
    continue;
   }
   if(!players.has(entry.user_id))players.set(entry.user_id,names[entry.user_id]||'MaxChess player');
@@ -83,7 +89,7 @@ async function startCommunityPresence(){
    .on('presence',{event:'leave'},renderCommunityPresence)
    .subscribe(async state=>{
     if(state==='SUBSCRIBED'){
-     try{await channel.track({role:user?'player':'guest',user_id:user?.id||null,joined_at:new Date().toISOString()});renderCommunityPresence()}
+     try{await channel.track({role:user?'player':'guest',user_id:user?.id||null,guest_name:user?null:guestNickname,joined_at:new Date().toISOString()});renderCommunityPresence()}
      catch(_){$('communityOnlineSummary').textContent='Live visitor list is temporarily unavailable.'}
     }else if(state==='CHANNEL_ERROR'||state==='TIMED_OUT'||state==='CLOSED'){
      $('communityOnlineSummary').textContent='Live visitor list is temporarily unavailable.';

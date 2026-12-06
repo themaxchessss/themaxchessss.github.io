@@ -464,7 +464,7 @@ body{background:var(--bg)!important}
 .mc-desk-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:16px;padding:16px}
 .mc-board-panel,.mc-desk-card{background:var(--panel3);border:1px solid var(--line);border-radius:3px;padding:12px;min-width:0}
 .mc-panel-title{margin-bottom:10px}
-.mc-desk-board{width:min(100%,560px);aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);border:4px solid #4a4640;border-radius:2px;overflow:hidden;margin:0 auto;background:var(--boardlight)}
+.mc-desk-board{width:min(100%,760px);aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);border:4px solid #4a4640;border-radius:2px;overflow:hidden;margin:0 auto;background:var(--boardlight)}
 .mc-desk-square{position:relative;display:grid;place-items:center;font-size:clamp(22px,4vw,48px);line-height:1;user-select:none}
 .mc-desk-square.light{background:var(--boardlight);color:#171512}
 .mc-desk-square.dark{background:var(--boarddark);color:#171512}
@@ -1099,6 +1099,11 @@ window.addEventListener('beforeunload',function(){if(demoClockTimer)clearInterva
 .mc-desk-square span{font-size:inherit!important}
 @media(max-width:760px){.mc-desk-grid{grid-template-columns:1fr!important;padding:12px!important}.mc-desk-board{width:min(100%,min(94vw,760px))!important;max-width:760px!important}.mc-desk-square{font-size:clamp(32px,10vw,82px)!important}.mc-desk-notation{max-height:260px!important}}
 @media(min-width:761px) and (max-width:1050px){.mc-desk-grid{grid-template-columns:minmax(0,1fr) minmax(210px,.7fr)!important}.mc-desk-board{max-width:760px!important}}
+
+/* Restore a standard-size board in the spectator watch desk. */
+.mc-desk-grid{grid-template-columns:minmax(0,1.3fr) minmax(280px,.85fr)}
+.mc-desk-board{width:min(100%,760px)}
+@media(max-width:760px){.mc-desk-grid{grid-template-columns:1fr}.mc-desk-board{width:min(100%,760px)}}
 </style>
 </body>
 </html>

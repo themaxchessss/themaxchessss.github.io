@@ -52,15 +52,20 @@ async function renderCommunityPresence(){
  const entries=Object.entries(state).flatMap(([presenceKey,metas])=>(Array.isArray(metas)?metas:[]).filter(Boolean).map(meta=>({presenceKey,...meta})));
  const ids=entries.map(x=>x.user_id).filter(Boolean);
  const names=await namesFor(ids);
- const players=new Map(),guestKeys=new Set();
+ const players=new Map(),guestNames=new Map();
  for(const entry of entries){
-  if(entry.role==='guest'||!entry.user_id){guestKeys.add(entry.presenceKey);continue}
+  if(entry.role==='guest'||!entry.user_id){
+   const token=String(entry.presenceKey||'visitor').replace(/[^a-z0-9]/gi,'').toUpperCase();
+   const suffix=token.slice(-5).padStart(5,'0');
+   guestNames.set(entry.presenceKey,entry.guest_name||('Guest-'+suffix));
+   continue;
+  }
   if(!players.has(entry.user_id))players.set(entry.user_id,names[entry.user_id]||'MaxChess player');
  }
  const rows=[...players.entries()].sort((a,b)=>a[1].localeCompare(b[1])).map(([id,name])=>'<div class="online-person"><span class="online-dot"></span><span class="online-name">♟ '+esc(name)+'</span><span class="online-kind">PLAYER</span></div>');
- [...guestKeys].sort().forEach((key,i)=>rows.push('<div class="online-person"><span class="online-dot"></span><span class="online-name">👤 Guest '+(i+1)+'</span><span class="online-kind">GUEST</span></div>'));
- const total=players.size+guestKeys.size;
- $('communityOnlineSummary').innerHTML='<strong>'+total.toLocaleString()+'</strong> online <span class="online-count-detail">· '+players.size+' players · '+guestKeys.size+' guests</span>';
+ [...guestNames.entries()].sort((a,b)=>a[1].localeCompare(b[1])).forEach(([key,name])=>rows.push('<div class="online-person"><span class="online-dot"></span><span class="online-name">👤 '+esc(name)+'</span><span class="online-kind">GUEST</span></div>'));
+ const total=players.size+guestNames.size;
+ $('communityOnlineSummary').innerHTML='<strong>'+total.toLocaleString()+'</strong> online <span class="online-count-detail">· '+players.size+' players · '+guestNames.size+' guests</span>';
  $('communityOnlineList').innerHTML=rows.length?rows.join(''):'<div class="empty">Nobody is online right now. Invite someone to join MaxChess!</div>';
 }
 async function startCommunityPresence(){

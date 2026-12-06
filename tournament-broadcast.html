@@ -1091,18 +1091,15 @@ window.addEventListener('beforeunload',function(){if(demoClockTimer)clearInterva
 </script>
 
 <style id="maxchess-watch-board-size-fix">
-/* Keep the Watch replay board at a normal, readable size on every screen. */
-.mc-desk-grid{grid-template-columns:minmax(0,1fr) minmax(250px,.72fr)!important;gap:22px!important}
-.mc-board-panel{min-width:0!important}
-.mc-desk-board{width:min(100%,760px)!important;max-width:760px!important;margin:0 auto!important;aspect-ratio:1}
-.mc-desk-square{min-width:0;min-height:0;font-size:clamp(28px,5.8vw,72px)!important;line-height:1!important;overflow:hidden}
-.mc-desk-square>span:not(.coord){display:block;font-size:inherit!important;line-height:1!important}
-.mc-desk-square .coord{font:9px/1 Arial,sans-serif!important;position:absolute;left:3px;top:2px;z-index:1}
+/* Correct the featured big-tournament replay: Unicode pieces must fit one square. */
+#gukeshGameBoard{width:min(100%,760px)!important;max-width:760px!important;margin:0 auto!important;aspect-ratio:1}
+#gukeshGameBoard .mc-desk-square{min-width:0;min-height:0;overflow:hidden;font-size:clamp(20px,3.2vw,42px)!important;line-height:1!important}
+#gukeshGameBoard .mc-desk-square>span:not(.coord){display:block;font-size:.72em!important;line-height:1!important;max-width:100%;white-space:nowrap;transform:scale(.9);transform-origin:center}
+#gukeshGameBoard .mc-desk-square .coord{font:9px/1 Arial,sans-serif!important;position:absolute;left:3px;top:2px;z-index:1}
 @media(max-width:760px){
- .mc-desk-grid{grid-template-columns:minmax(0,1fr)!important;padding:12px!important}
- .mc-desk-board{width:min(100%,min(94vw,700px))!important;max-width:700px!important}
- .mc-desk-square{font-size:clamp(28px,8vw,64px)!important}
- .mc-desk-notation{max-height:260px!important}
+ #gukeshGameBoard{width:min(100%,min(94vw,700px))!important;max-width:700px!important}
+ #gukeshGameBoard .mc-desk-square{font-size:clamp(20px,5vw,38px)!important}
+ #gukeshGameBoard .mc-desk-square>span:not(.coord){font-size:.7em!important}
 }
 </style>
 

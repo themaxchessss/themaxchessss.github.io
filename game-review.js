@@ -68,7 +68,20 @@
  }
  function makeReview(pgn,source){
   const parsed=parseGame(pgn);
-  const opening=(pgn.match(/\[Opening\s+"([^"]+)"\]/i)||[])[1]||'Opening not tagged';
+  const opening=parsed.headers.Opening||(pgn.match(/\[Opening\s+"([^"]+)"\]/i)||[])[1]||'Opening not tagged';
+  return {
+   id:typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID():'review-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10),
+   date:new Date().toISOString(),
+   source:source||'MaxChess game',
+   pgn:String(pgn),
+   opening,
+   moves:parsed.moves,
+   initialFen:parsed.initialFen,
+   result:parsed.result,
+   headers:parsed.headers,
+   analysis:[],
+   complete:false
+  };
  }
  function drawBoard(fen){
   const host=$('gameReviewBoard');if(!host||!window.Chess)return;

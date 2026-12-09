@@ -30,6 +30,28 @@
 <div><button id="nextQuestion" type="button" disabled>Next question</button><button class="secondary" id="restartQuiz" type="button">Restart test</button></div>
 <div id="quizResult" class="card" hidden aria-live="polite"></div>
 </section>
+<section class="panel" id="zwischenzugLesson" aria-labelledby="zwischenzugTitle">
+<div class="tag">TACTICAL LESSON · INTERACTIVE PRACTICE</div>
+<h2 id="zwischenzugTitle">⚡ Zwischenzug: the in-between move</h2>
+<p>A <b>zwischenzug</b> (German for “in-between move”) is a forcing move—often a check, capture, or threat—that you play before the move your opponent expects. Instead of automatically recapturing a piece, pause and look for a stronger move first.</p>
+<div class="grid">
+ <article class="card"><h3>1. Notice the obvious move</h3><p>Your opponent has just captured one of your pieces. Your first instinct may be to capture their piece back.</p></article>
+ <article class="card"><h3>2. Scan for forcing moves</h3><p>Before recapturing, look for checks, captures, and direct threats. A check can gain a tempo if the king must respond.</p></article>
+ <article class="card"><h3>3. Recheck the position</h3><p>After the forcing move, calculate the opponent’s replies. Only then decide whether the original recapture is still best.</p></article>
+</div>
+<div class="card">
+ <h3>Think it through</h3>
+ <p>Your opponent has just taken one of your pieces. You notice you may have a safe check that also attacks an undefended rook. What should you do?</p>
+ <div id="zwischenzugChoices">
+  <button class="answer" type="button" data-z-answer="0">Recapture immediately every time.</button>
+  <button class="answer" type="button" data-z-answer="1">Calculate the check first, including the king’s replies and whether the rook is really vulnerable.</button>
+  <button class="answer" type="button" data-z-answer="2">Ignore the position and make a random threat.</button>
+ </div>
+ <p id="zwischenzugFeedback" class="feedback" role="status" aria-live="polite">Choose the most careful plan.</p>
+ <button class="secondary" id="zwischenzugReset" type="button">Try again</button>
+</div>
+<p class="muted"><b>Remember:</b> a zwischenzug is not automatically good just because it is a check. Calculate the opponent’s best reply and compare the result with the immediate recapture.</p>
+</section>
 <footer class="muted">MaxChess is free. Nothing here changes your rating or affects game results.</footer>
 </main>
 <script>
@@ -102,6 +124,19 @@ function finish(){
 }
 $('nextQuestion').addEventListener('click',()=>{if(index===questions.length-1)finish();else{index++;showQuestion();}});
 $('restartQuiz').addEventListener('click',()=>{index=0;score=0;$('quizResult').hidden=true;showQuestion();});
+const zChoices=$('zwischenzugChoices');
+function resetZwischenzug(){
+ zChoices.querySelectorAll('[data-z-answer]').forEach(btn=>{btn.disabled=false;btn.setAttribute('aria-pressed','false');});
+ $('zwischenzugFeedback').textContent='Choose the most careful plan.';
+}
+zChoices.querySelectorAll('[data-z-answer]').forEach(btn=>btn.addEventListener('click',()=>{
+ const correct=btn.dataset.zAnswer==='1';
+ zChoices.querySelectorAll('[data-z-answer]').forEach(option=>{option.disabled=true;option.setAttribute('aria-pressed',option===btn?'true':'false');});
+ $('zwischenzugFeedback').textContent=correct
+  ?'Correct. A forcing check may gain a tempo, but calculate every reply and verify the rook can actually be won.'
+  :'Not quite. Do not play automatically: first calculate forcing moves and your opponent’s best response.';
+}));
+$('zwischenzugReset').addEventListener('click',resetZwischenzug);
 $('refreshReviews').addEventListener('click',renderMistakes);
 renderMistakes();showQuestion();
 })();

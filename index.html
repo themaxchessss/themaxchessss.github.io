@@ -4255,7 +4255,7 @@ const movetext=pgn.split(/\r?\n\r?\n/).slice(1).join(' ').replace(/\d+\.(?:\.\.)
     const data=result.data||{};
     if(mode==='login'){
      if(!data.user)throw new Error('MaxChess did not return an account after sign-in. Please try again.');
-     authUser=data.user;accountModal.classList.remove('open');paintProfile();note('Welcome back to MaxChess!');
+     authUser=data.user;if(pendingRecoveryCode){const enrolled=await enrollPendingRecoveryCode();if(!enrolled){setAuthStatus('You are signed in, but MaxChess could not save the recovery code yet. Use the recovery setup in your profile or retry from this tab.');return}}accountModal.classList.remove('open');paintProfile();note('Welcome back to MaxChess!');
     }else{
      if(data.user&&Array.isArray(data.user.identities)&&data.user.identities.length===0){setAuthStatus('This email may already have a MaxChess account. Try signing in or use Forgot password.');accountPassword.value='';return}
      if(data.session?.user){authUser=data.session.user;const enrolled=await enrollPendingRecoveryCode();if(enrolled){accountModal.classList.remove('open');paintProfile();note('Welcome to MaxChess, '+username+'! Your recovery code is saved.')}else{recoverySetupPanel.hidden=false;setAuthStatus('Your account was created, but MaxChess could not save the recovery code yet. Keep this tab open and press Save recovery code to MaxChess.')}}

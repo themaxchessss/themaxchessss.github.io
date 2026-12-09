@@ -82,7 +82,8 @@ jobs:
             'school-leagues.html',
             'support.html',
             'sso-connect.html',
-            'achievements.html'
+            'achievements.html',
+            'maxchess-challenge-lab.html'
           ];
           for (const file of pages) {
             const html = fs.readFileSync(file, 'utf8');
@@ -93,6 +94,10 @@ jobs:
             const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
               .map(m => m[1]).filter(s => s.trim());
             scripts.forEach(script => new vm.Script(script, { filename: file }));
+          }
+          const challengeLab = fs.readFileSync('maxchess-challenge-lab.html', 'utf8');
+          for (const feature of ['Chess IQ Test', 'Opening Trainer', 'Blindfold Memory', 'Endgame Academy', 'Mate-in-One Streak']) {
+            if (!challengeLab.includes(feature)) throw new Error('Challenge Lab feature missing: ' + feature);
           }
           const achievements = fs.readFileSync('achievements.html', 'utf8');
           if (!achievements.includes('First Game') || !achievements.includes('Tournament Debut')) {

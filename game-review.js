@@ -189,6 +189,25 @@
   const openings={};done.forEach(g=>{const k=g.opening||'Opening not tagged';if(k==='Opening not tagged')return;(openings[k]??=[]).push(g.reviewScore??0)});
   const list=Object.entries(openings).sort((a,b)=>b[1].length-a[1].length).slice(0,5);
   if(list.length)host.innerHTML+='<h4>Opening performance (from PGN tags)</h4>'+list.map(([k,v])=>'<p class="desc">'+safe(k)+' · '+v.length+' game(s) · average review score '+Math.round(v.reduce((a,b)=>a+b,0)/v.length)+'</p>').join('');
+  renderMistakeMuseum(done);
+ }
+ function renderMistakeMuseum(done){
+  const host=$('gameReviewMistakeMuseum');if(!host)return;
+  const entries=[];
+  done.forEach(g=>(g.analysis||[]).forEach((a,i)=>{
+   if(!a||!['Inaccuracy','Mistake','Blunder','Missed win'].includes(a.label))return;
+   const m=g.moves?.[i];if(!m)return;
+   entries.push({game:g,ply:i,move:m.san,label:a.label,loss:Number(a.lossCp)||0,best:a.bestSan||''});
+  }));
+  entries.sort((a,b)=>b.loss-a.loss);
+  if(!entries.length){host.innerHTML='<p class="muted">Your reviewed games will appear here once Stockfish finds an inaccuracy, mistake, blunder or missed win.</p>';return}
+  host.innerHTML=entries.slice(0,8).map((x,i)=>'<div class="gr-history-row"><div><b>'+safe(x.label)+' · '+safe(x.move)+'</b><small>'+safe(x.game.source||'MaxChess game')+' · Move '+(Math.floor(x.ply/2)+1)+(x.ply%2?'…':'')+' · '+(x.loss/100).toFixed(2)+' pawn(s) evaluation change'+(x.best?' · Suggested: '+safe(x.best):'')+'</small></div><button type="button" class="toolbtn" data-museum-review="'+safe(x.game.id)+'" data-museum-ply="'+x.ply+'">Revisit</button></div>').join('');
+  host.querySelectorAll('[data-museum-review]').forEach(b=>b.addEventListener('click',()=>{
+   const g=reviewGames.find(x=>x.id===b.dataset.museumReview);if(!g)return;
+   currentReview=g;selectedPly=Number(b.dataset.museumPly)||0;renderSummary();moveList();showSelected();
+   status('Mistake Museum position loaded. Compare your move with the engine suggestion and try the practice board.');
+   $('gameReviewPanel')?.scrollIntoView({behavior:'smooth',block:'start'});
+  }));
  }
  function renderHistory(){
   renderStats();

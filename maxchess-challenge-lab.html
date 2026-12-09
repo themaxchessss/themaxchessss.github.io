@@ -59,7 +59,7 @@ const opening=['e4','e5','Nf3','Nc6','Bc4','Bc5','c3','Nf6','d4','exd4'];
 let op=0,opGame=new Chess();
 function draw(host,fen,hide){const game=new Chess(fen),board=game.board(),glyph={wp:'♙',wn:'♘',wb:'♗',wr:'♖',wq:'♕',wk:'♔',bp:'♟',bn:'♞',bb:'♝',br:'♜',bq:'♛',bk:'♚'};let html='';for(let r=0;r<8;r++)for(let f=0;f<8;f++){const p=board[r][f],piece=p?glyph[p.color+p.type]:'';html+='<div class="sq '+((r+f)%2?'dark':'light')+'">'+(hide?'':piece)+'</div>'}$(host).innerHTML=html;}
 function showOpening(){$('openingStep').textContent=op+' / '+opening.length;$('openingLine').textContent=op===0?'Starting position · White to move':('Moves completed: '+op+' · '+(op%2?'Black':'White')+' to move');}
-$('openingSubmit').addEventListener('click',()=>{const raw=$('openingMove').value.trim();if(!raw)return;let m;try{m=opGame.move(raw,{sloppy:true})}catch(_){m=null}if(!m){$('openingStatus').textContent='That move is not legal here. Check the notation and try again.';return}if(m.san!==opening[op]){opGame.undo();$('openingStatus').textContent='Legal move, but not the next move in this training line. Try '+(op%2?'Black':'White')+'’s developing idea again.';return}op++;$('openingMove').value='';$('openingStatus').textContent='Correct: '+m.san+'. '+(op===opening.length?'You completed the Italian Game training line!':'');showOpening()});$('openingMove').addEventListener('keydown',e=>{if(e.key==='Enter')$('openingSubmit').click()});$('openingReset').addEventListener('click',()=>{op=0;opGame=new Chess();$('openingStatus').textContent='Line restarted.';showOpening()});showOpening();
+$('openingSubmit').addEventListener('click',()=>{const raw=$('openingMove').value.trim();if(!raw)return;let m;try{m=opGame.move(raw,{sloppy:true})}catch(_){m=null}if(!m){$('openingStatus').textContent='That move is not legal here. Check the notation and try again.';return}if(m.san!==opening[op]){opGame.undo();$('openingStatus').textContent='Legal move, but not the next move in this training line. Try '+(op%2?'Black':'White')+'’s developing idea again.';return}op++;$('openingMove').value='';$('openingStatus').textContent='Correct: '+m.san+'. '+(op===opening.length?'You completed the Italian Game training line!':'');if(op===opening.length)$('openingSubmit').disabled=true;showOpening()});$('openingMove').addEventListener('keydown',e=>{if(e.key==='Enter')$('openingSubmit').click()});$('openingReset').addEventListener('click',()=>{op=0;opGame=new Chess();$('openingSubmit').disabled=false;$('openingStatus').textContent='Line restarted.';showOpening()});showOpening();
 const starting=new Chess(),pieceSquares={WhiteKing:'e1',WhiteQueen:'d1',WhiteRook:'a1',WhiteBishop:'c1',WhiteKnight:'b1',BlackKing:'e8',BlackQueen:'d8',BlackRook:'a8',BlackBishop:'c8',BlackKnight:'b8'};
 let memoryKey='',memoryStarted=false;
 function boardStart(){draw('memoryBoard',starting.fen(),false)}
@@ -71,15 +71,16 @@ const mates=[
 {fen:'7k/5K2/6Q1/8/8/8/8/8 w - - 0 1',answer:'Qg7#'},
 {fen:'k7/2K5/1Q6/8/8/8/8/8 w - - 0 1',answer:'Qb7#'}
 ];
-let currentMate=0,streak=0,bestStreak=0;
+let currentMate=0,streakMate=0,streak=0,bestStreak=0;
 try{bestStreak=Number(localStorage.getItem('maxchess_mate_best'))||0}catch(_){}
-function newMate(){currentMate=Math.floor(Math.random()*mates.length);draw('endgameBoard',mates[currentMate].fen,false);draw('streakBoard',mates[currentMate].fen,false);$('endgameMove').value='';$('streakMove').value='';$('endgameStatus').textContent='Find checkmate in one.';$('streakStatus').textContent='Find checkmate in one.'}
-function checkMate(input,status){const g=new Chess(mates[currentMate].fen);let m=null;try{m=g.move(input,{sloppy:true})}catch(_){m=null}if(m&&g.in_checkmate())return true;return false}
-$('endgameCheck').addEventListener('click',()=>{$('endgameStatus').textContent=checkMate($('endgameMove').value.trim())?'Correct—checkmate!':'Not checkmate yet. Look for a forcing queen move and try again.'});
-$('endgameNext').addEventListener('click',newMate);
+function newEndgame(){currentMate=Math.floor(Math.random()*mates.length);draw('endgameBoard',mates[currentMate].fen,false);$('endgameMove').value='';$('endgameStatus').textContent='Find checkmate in one.'}
+function newStreakPuzzle(){streakMate=Math.floor(Math.random()*mates.length);draw('streakBoard',mates[streakMate].fen,false);$('streakMove').value='';$('streakStatus').textContent='Find checkmate in one.'}
+function checkMate(input,index){const g=new Chess(mates[index].fen);let m=null;try{m=g.move(input,{sloppy:true})}catch(_){m=null}return !!(m&&g.in_checkmate())}
+$('endgameCheck').addEventListener('click',()=>{$('endgameStatus').textContent=checkMate($('endgameMove').value.trim(),currentMate)?'Correct—checkmate!':'Not checkmate yet. Look for a forcing queen move and try again.'});
+$('endgameNext').addEventListener('click',newEndgame);
 function updateStreak(){ $('streakCount').textContent=streak;$('streakBest').textContent='Best streak: '+bestStreak}
-$('streakCheck').addEventListener('click',()=>{if(checkMate($('streakMove').value.trim())){streak++;if(streak>bestStreak){bestStreak=streak;try{localStorage.setItem('maxchess_mate_best',String(bestStreak))}catch(_){}}$('streakStatus').textContent='Correct! Your streak is '+streak+'. New puzzle loaded.';updateStreak();newMate()}else{streak=0;updateStreak();$('streakStatus').textContent='Not checkmate. The streak resets—try a fresh position.';newMate()}});
-$('streakNew').addEventListener('click',newMate);updateStreak();newMate();
+$('streakCheck').addEventListener('click',()=>{if(checkMate($('streakMove').value.trim(),streakMate)){streak++;if(streak>bestStreak){bestStreak=streak;try{localStorage.setItem('maxchess_mate_best',String(bestStreak))}catch(_){}}updateStreak();newStreakPuzzle();$('streakStatus').textContent='Correct! Your streak is '+streak+'. Keep going.'}else{streak=0;updateStreak();newStreakPuzzle();$('streakStatus').textContent='Not checkmate. Your streak has reset—try a new position.'}});
+$('streakNew').addEventListener('click',newStreakPuzzle);updateStreak();newEndgame();newStreakPuzzle();
 })();
 </script>
 </body></html>

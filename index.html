@@ -2274,12 +2274,23 @@ input[type="number"]{
    <label for="accountEmail" id="accountEmailLabel">Email address</label><input id="accountEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required>
    <label for="accountUsername">Username</label><input id="accountUsername" name="username" maxlength="30" minlength="3" autocomplete="nickname" placeholder="The Max of Chess" required>
    <label for="accountPassword">Password</label><input id="accountPassword" name="password" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters" required>
+   <label for="recoveryCodeInput" id="recoveryCodeLabel" style="display:none">Separate recovery code</label><input id="recoveryCodeInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your MaxChess recovery code" style="display:none">
+   <div id="recoverySetupPanel" hidden style="margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:10px">
+    <b>Your separate MaxChess recovery code</b>
+    <p class="desc">Save this code somewhere private. It is different from your account password and is needed for password recovery and account deletion. MaxChess stores only a salted hash, not the readable code.</p>
+    <input id="recoveryCodeDisplay" type="text" readonly autocomplete="off" spellcheck="false" aria-label="Your recovery code" style="width:100%;font-family:monospace">
+    <button type="button" class="widebtn" id="copyRecoveryCode" style="width:100%;margin-top:8px">Copy recovery code</button>
+    <label style="display:flex;gap:8px;align-items:flex-start;margin-top:10px"><input id="recoveryCodeSaved" type="checkbox" style="width:auto;margin-top:3px"> I saved this recovery code somewhere private.</label>
+    <button type="button" class="widebtn" id="saveRecoveryCodeBtn" style="width:100%;margin-top:8px">Save recovery code to MaxChess</button>
+    <p class="account-notice" id="recoverySetupStatus" aria-live="polite"></p>
+   </div>
    <div class="account-actions"><button class="greenbtn" type="submit" style="margin:0">Register</button><button class="account-close" type="button" id="closeAccount">Cancel</button></div>
    <button type="button" class="widebtn" id="continueGuest" style="width:100%;margin-top:10px">👤 Continue as guest — no account needed</button><p class="desc" style="margin-top:5px">Guest games stay on this device. Online matchmaking, saved cloud progress and rated games need a free MaxChess account.</p>
    <p class="desc">Signing in with Lichess lets MaxChess import your completed online MaxChess games into your Lichess Imported Games. These imports are unrated and do not change your Lichess rating.</p><button type="button" class="widebtn" id="lichessLoginBtn" style="width:100%;margin-top:10px;border:1px solid var(--line)">♞ Sign in with Lichess</button>
     <p class="desc" style="margin:12px 0 6px">Chess.com sign-in is being prepared. It will be enabled after Chess.com approves MaxChess and provides its secure OAuth setup details.</p><button type="button" class="widebtn" id="chesscomLoginBtn" style="width:100%;margin-top:4px;border:1px solid var(--line);opacity:.65;cursor:not-allowed" disabled aria-disabled="true" title="Waiting for Chess.com OAuth approval">♟ Chess.com sign-in — coming soon</button>
    <p style="margin:12px 0 0"><button type="button" class="mini-link" id="switchAccountMode">Already have an account? Sign in</button></p>
-   <p style="margin:4px 0 0"><button type="button" class="mini-link" id="forgotPw" style="display:none">Forgot password?</button></p>
+   <p style="margin:4px 0 0"><button type="button" class="mini-link" id="forgotPw" style="display:none">Email me a reset link</button></p>
+   <p style="margin:4px 0 0"><button type="button" class="mini-link" id="recoveryResetLink" style="display:none">Reset with my recovery code</button></p>
   </form>
   <details style="margin-top:18px;border-top:1px solid var(--line);padding-top:12px"><summary style="cursor:pointer;font-weight:700">Connection settings (advanced)</summary>
   <h3 style="margin:10px 0 6px;font-size:16px">Connect MaxChess accounts</h3>
@@ -2302,10 +2313,20 @@ input[type="number"]{
   <details>
    <summary class="danger-sum">Delete account</summary>
    <p style="margin-top:10px">Your account is scheduled for permanent deletion in 7 days. MaxChess will email you a one-time Undo Deletion link. Open that link within 7 days to restore your account. If you do nothing, your profile and MaxChess account data will be permanently deleted. Any active online game will be recorded as a loss at that time.</p>
+   <p class="desc">Please ask a parent or guardian to review this request with you.</p>
    <label for="closeConfirm">Type DELETE to confirm</label>
    <input id="closeConfirm" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DELETE">
+   <label for="closeRecoveryCode">Your separate recovery code</label>
+   <input id="closeRecoveryCode" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Recovery code">
    <div class="account-actions"><button type="button" class="danger" id="closeAccountBtn">Delete my account</button></div>
    <p class="account-notice" id="closeStatus" aria-live="polite"></p>
+  </details>
+  <details style="margin-top:14px">
+   <summary>Set up a recovery code</summary>
+   <p class="desc">Create a separate code for password recovery and account deletion. Save it somewhere private before saving it to MaxChess.</p>
+   <input id="profileRecoveryCode" type="text" readonly autocomplete="off" spellcheck="false" aria-label="New recovery code" style="width:100%;font-family:monospace">
+   <div class="account-actions"><button type="button" class="widebtn" id="generateProfileRecoveryCode">Generate code</button><button type="button" class="widebtn" id="saveProfileRecoveryCode">Save code</button></div>
+   <p class="account-notice" id="profileRecoveryStatus" aria-live="polite"></p>
   </details>
   <div class="account-actions"><button class="account-close" type="button" id="closeProfile">Done</button></div>
  </div>
@@ -2898,25 +2919,38 @@ $('exportPGN').onclick=()=>{if(!game||!game.history().length){note('Play a move 
  
  const accountModal=$('accountModal'),accountForm=$('accountForm'),accountUsername=$('accountUsername'),accountPassword=$('accountPassword'),accountEmail=$('accountEmail');
  const authStatus=$('authStatus'),supabaseUrl=$('supabaseUrl'),supabaseKey=$('supabaseKey');
- const emailCodePanel=$('emailCodePanel'),emailCodeInput=$('emailCode'),emailCodeStatus=$('emailCodeStatus'),verifyEmailCodeBtn=$('verifyEmailCode');let pendingVerificationEmail='';
+ const emailCodePanel=$('emailCodePanel'),emailCodeInput=$('emailCode'),emailCodeStatus=$('emailCodeStatus'),verifyEmailCodeBtn=$('verifyEmailCode');let pendingVerificationEmail='',pendingRecoveryCode='';
+ const recoverySetupPanel=$('recoverySetupPanel'),recoveryCodeDisplay=$('recoveryCodeDisplay'),recoveryCodeSaved=$('recoveryCodeSaved'),recoverySetupStatus=$('recoverySetupStatus');
+ function generateRecoveryCode(){const bytes=crypto.getRandomValues(new Uint8Array(24));return [...bytes].map(x=>x.toString(16).padStart(2,'0')).join('')}
+ function prepareRecoveryCode(){if(!pendingRecoveryCode)pendingRecoveryCode=generateRecoveryCode();recoveryCodeDisplay.value=pendingRecoveryCode;recoveryCodeSaved.checked=false;recoverySetupStatus.textContent='';recoverySetupPanel.hidden=false}
+ async function enrollPendingRecoveryCode(){if(!authClient||!authUser||!pendingRecoveryCode)return false;recoverySetupStatus.textContent='Saving your recovery code securely…';const {data,error}=await authClient.functions.invoke('maxchess-recovery',{body:{action:'enroll',code:pendingRecoveryCode}});if(error||data?.error){const msg=data?.error||error?.message||'Please retry.';recoverySetupStatus.textContent=msg;return false}pendingRecoveryCode='';recoveryCodeDisplay.value='';recoverySetupPanel.hidden=true;recoverySetupStatus.textContent='Recovery code saved securely.';return true}
+ async function copyText(text){if(!text)return false;try{await navigator.clipboard.writeText(text);return true}catch(_e){const el=document.createElement('textarea');el.value=text;el.style.position='fixed';el.style.opacity='0';document.body.appendChild(el);el.select();const ok=document.execCommand('copy');el.remove();return ok}}
+ $('copyRecoveryCode').addEventListener('click',async()=>{recoverySetupStatus.textContent=await copyText(recoveryCodeDisplay.value)?'Copied. Save it somewhere private.':'Copy was blocked. Select the code and copy it manually.'});
+ $('saveRecoveryCodeBtn').addEventListener('click',async()=>{if(!recoveryCodeSaved.checked){recoverySetupStatus.textContent='First confirm that you saved your code somewhere private.';return}if(!authUser){recoverySetupStatus.textContent='Verify your email first, then save your recovery code.';return}await enrollPendingRecoveryCode()});
+ $('recoveryResetLink').addEventListener('click',()=>{setAuthMode('recovery');setAuthStatus('Enter your email, recovery code and a new password.')});
+ $('generateProfileRecoveryCode').addEventListener('click',()=>{$('profileRecoveryCode').value=generateRecoveryCode();$('profileRecoveryStatus').textContent='Copy and save this code somewhere private, then select Save code.'});
+ $('saveProfileRecoveryCode').addEventListener('click',async()=>{const code=$('profileRecoveryCode').value.trim();if(!/^[a-f0-9]{48}$/i.test(code)){$('profileRecoveryStatus').textContent='Generate a code first.';return}const {data,error}=await authClient.functions.invoke('maxchess-recovery',{body:{action:'enroll',code}});if(error||data?.error){$('profileRecoveryStatus').textContent=data?.error||error?.message||'Could not save the code.';return}$('profileRecoveryCode').value='';$('profileRecoveryStatus').textContent='Recovery code saved securely.'});
  const wasRecovery=/[#&]type=recovery/.test(location.hash||'');let authClient=null,authStateSubscription=null,authMode='signup',authUser=null,onlineGameId=null,onlineColor=null,onlinePoll=null,onlineBusy=false,matchCheckBusy=false,clockPressPending=false,clockPressPlayer=null,clockStyle='digital';let activeDirectChat=null,privateChatChannel=null,rematchGameId=null;
  function savedAuthConfig(){try{return JSON.parse(localStorage.getItem('maxchess_auth_config')||'null')}catch(e){return null}}
  function setAuthStatus(msg){if(authStatus)authStatus.textContent=msg}
- if(verifyEmailCodeBtn)verifyEmailCodeBtn.addEventListener('click',async()=>{const email=pendingVerificationEmail||accountEmail.value.trim().toLowerCase(),token=(emailCodeInput.value||'').replace(/\D/g,'');if(!authClient){emailCodeStatus.textContent='MaxChess account service is still connecting. Refresh and try again.';return}if(!email){emailCodeStatus.textContent='Enter the email address used to register.';return}if(!/^\d{6}$/.test(token)){emailCodeStatus.textContent='Enter the six-digit code from your email.';emailCodeInput.focus();return}verifyEmailCodeBtn.disabled=true;verifyEmailCodeBtn.textContent='Verifying…';emailCodeStatus.textContent='Checking your code…';try{const {data,error}=await authClient.auth.verifyOtp({email,token,type:'email'});if(error)throw error;if(!data.user)throw new Error('The code was accepted but no account was returned. Please sign in.');authUser=data.user;accountModal.classList.remove('open');paintProfile();note('Your MaxChess email is verified. Welcome!')}catch(err){emailCodeStatus.textContent='Could not verify that code: '+(err?.message||'Check the code and try again.')}finally{verifyEmailCodeBtn.disabled=false;verifyEmailCodeBtn.textContent='Verify code'}});
+ if(verifyEmailCodeBtn)verifyEmailCodeBtn.addEventListener('click',async()=>{const email=pendingVerificationEmail||accountEmail.value.trim().toLowerCase(),token=(emailCodeInput.value||'').replace(/\D/g,'');if(!authClient){emailCodeStatus.textContent='MaxChess account service is still connecting. Refresh and try again.';return}if(!email){emailCodeStatus.textContent='Enter the email address used to register.';return}if(!/^\d{6}$/.test(token)){emailCodeStatus.textContent='Enter the six-digit code from your email.';emailCodeInput.focus();return}verifyEmailCodeBtn.disabled=true;verifyEmailCodeBtn.textContent='Verifying…';emailCodeStatus.textContent='Checking your code…';try{const {data,error}=await authClient.auth.verifyOtp({email,token,type:'email'});if(error)throw error;if(!data.user)throw new Error('The code was accepted but no account was returned. Please sign in.');authUser=data.user;const enrolled=await enrollPendingRecoveryCode();if(enrolled){accountModal.classList.remove('open');paintProfile();note('Your MaxChess email is verified and your recovery code is saved. Welcome!')}else{recoverySetupPanel.hidden=false;emailCodeStatus.textContent='Your email is verified. Save your recovery code below before closing this tab.';paintProfile()}}catch(err){emailCodeStatus.textContent='Could not verify that code: '+(err?.message||'Check the code and try again.')}finally{verifyEmailCodeBtn.disabled=false;verifyEmailCodeBtn.textContent='Verify code'}});
  function saveCred(id,pw,name){try{if(window.PasswordCredential&&navigator.credentials&&navigator.credentials.store)navigator.credentials.store(new PasswordCredential({id:id,password:pw,name:name||id}))}catch(e){}}
- function setAuthMode(mode){authMode=mode;const login=mode==='login',reset=mode==='reset',signup=mode==='signup';
+ function setAuthMode(mode){authMode=mode;const login=mode==='login',reset=mode==='reset',recovery=mode==='recovery',signup=mode==='signup';
   const emailLbl=$('accountEmailLabel'),userLbl=accountForm.querySelector('label[for="accountUsername"]'),pwLbl=accountForm.querySelector('label[for="accountPassword"]');
   accountEmail.required=!reset;accountEmail.style.display=reset?'none':'';emailLbl.style.display=reset?'none':'';
   accountUsername.required=signup;accountUsername.style.display=signup?'':'none';userLbl.style.display=signup?'':'none';
   accountPassword.required=true;accountPassword.style.display='';pwLbl.style.display='';
-  pwLbl.textContent=reset?'New password':'Password';
-  $('accountTitle').textContent=reset?'Set a new password':login?'Sign in':'Register';
-  $('accountIntro').textContent=reset?'Choose a new password for your account.':login?'Sign in with your email address and password.':'Create your free MaxChess account with your email address.';
+  pwLbl.textContent=(reset||recovery)?'New password':'Password';
+  $('recoveryCodeLabel').style.display=recovery?'':'none';$('recoveryCodeInput').style.display=recovery?'':'none';$('recoveryCodeInput').required=recovery;
+  recoverySetupPanel.hidden=!signup;
+  if(signup&&!pendingRecoveryCode)prepareRecoveryCode();
+  $('accountTitle').textContent=reset?'Set a new password':recovery?'Reset with recovery code':login?'Sign in':'Register';
+  $('accountIntro').textContent=reset?'Choose a new password for your account.':recovery?'Use the separate recovery code you saved when registering.':login?'Sign in with your email address and password.':'Create your free MaxChess account with your email address.';
   accountPassword.autocomplete=login?'current-password':'new-password';accountEmail.autocomplete='email';
-  accountForm.querySelector('button[type="submit"]').textContent=reset?'Save new password':login?'Sign in':'Register';
+  accountForm.querySelector('button[type="submit"]').textContent=(reset||recovery)?'Save new password':login?'Sign in':'Register';
   $('switchAccountMode').style.display=reset?'none':'';
-  $('forgotPw').style.display=login?'':'none';
-  $('switchAccountMode').textContent=login?'Register':'Already have an account? Sign in'}
+  $('forgotPw').style.display=login?'':'none';$('recoveryResetLink').style.display=login?'':'none';
+  $('switchAccountMode').textContent=login?'Register':recovery?'Back to sign in':'Already have an account? Sign in'}
  paintRating();
  async function saveProgressCloud(){if(!authClient||!authUser)return;let activeComputerGame=null;try{activeComputerGame=JSON.parse(localStorage.getItem('maxchess_active_computer_game_v1')||'null')}catch(e){}const data={activeComputerGame,computerRating:computerRatingData,puzzleRating:localStorage.getItem('maxchess_puzzle_rating')||'800',training:localStorage.getItem('maxchess_training_v1')||'{}',study:localStorage.getItem('maxchess_study_library_v1')||'[]',boardTheme:localStorage.getItem('maxchess_theme')||'royal',pieceStyle:localStorage.getItem('maxchess_pieces')||'friendly',quizBest:localStorage.getItem('maxchess_quiz_best')||'0',puzzleRushBest:localStorage.getItem('maxchess_puzzle_rush_best')||'0',puzzleRushBests:localStorage.getItem('maxchess_puzzle_rush_bests')||'{}'};const z=await authClient.from('user_progress').upsert({user_id:authUser.id,data,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(z.error)console.warn('MaxChess cloud save:',z.error.message)}
  async function restoreProgressCloud(){if(!authClient||!authUser)return;const z=await authClient.from('user_progress').select('data').eq('user_id',authUser.id).maybeSingle();if(z.error)return;if(!z.data?.data){await saveProgressCloud();return}const d=z.data.data;if(d.activeComputerGame?.fen&&!onlineGameId&&!game.history().length){try{localStorage.setItem('maxchess_active_computer_game_v1',JSON.stringify(d.activeComputerGame));game.load(d.activeComputerGame.fen);computerMode=true;computerLevel=Number(d.activeComputerGame.computerLevel)||800;clockInitial=Number(d.activeComputerGame.clockInitial)||0;whiteSeconds=Number(d.activeComputerGame.whiteSeconds)||clockInitial;blackSeconds=Number(d.activeComputerGame.blackSeconds)||clockInitial;clockStarted=false;clockPaused=false;flaggedSide=null;selected=null;legal=[];lastMove=null;render();note('Your computer game was restored from your account.');if(game.turn()==='b')setTimeout(()=>{if(computerMode&&game.turn()==='b'&&!game.game_over())computerMove()},500);}catch(e){console.warn('Could not restore computer game',e)}}if(d.computerRating&&Number.isFinite(Number(d.computerRating.rating))){computerRatingData=d.computerRating;try{localStorage.setItem(computerRatingKey,JSON.stringify(computerRatingData))}catch(e){}paintRating()}if(d.puzzleRating){localStorage.setItem('maxchess_puzzle_rating',String(d.puzzleRating));const pr=$('puzzleRating');if(pr)pr.textContent=String(d.puzzleRating)}if(d.training){const savedTraining=typeof d.training==='string'?d.training:JSON.stringify(d.training);localStorage.setItem('maxchess_training_v1',savedTraining);try{training=JSON.parse(savedTraining);paintTraining()}catch(e){}}if(d.study){localStorage.setItem('maxchess_study_library_v1',typeof d.study==='string'?d.study:JSON.stringify(d.study));renderStudyLibrary()}if(d.boardTheme){localStorage.setItem('maxchess_theme',String(d.boardTheme));if(typeof themes!=='undefined'&&themes[d.boardTheme]){$('boardTheme').value=d.boardTheme;applyTheme(d.boardTheme)}}if(d.pieceStyle){localStorage.setItem('maxchess_pieces',String(d.pieceStyle));if(['classic','bold','friendly','maxchess','lichess','ice','ruby','gold'].includes(d.pieceStyle)){const chosen=d.pieceStyle==='friendly'?'maxchess':d.pieceStyle;$('pieceStyle').value=chosen;if($('pieceShopChoice'))$('pieceShopChoice').value=chosen;style=chosen;render()}}if(d.quizBest!=null)localStorage.setItem('maxchess_quiz_best',String(d.quizBest));if(d.puzzleRushBest!=null){const localBest=Number(localStorage.getItem('maxchess_puzzle_rush_best')||0),cloudBest=Number(d.puzzleRushBest)||0,best=Math.max(localBest,cloudBest);localStorage.setItem('maxchess_puzzle_rush_best',String(best));if(localBest>cloudBest)saveProgressCloud()}if(d.puzzleRushBests){const local=readRushBests();let changed=false;try{const cloud=typeof d.puzzleRushBests==='string'?JSON.parse(d.puzzleRushBests):d.puzzleRushBests;for(const [k,v] of Object.entries(cloud||{})){if(Number(v)>Number(local[k]||0)){local[k]=Number(v);changed=true}}if(changed)localStorage.setItem(rushBestsKey,JSON.stringify(local));if(changed)saveProgressCloud()}catch(e){console.warn('Could not restore category high scores',e)}}paintRush();}
@@ -4079,7 +4113,7 @@ const movetext=pgn.split(/\r?\n\r?\n/).slice(1).join(' ').replace(/\d+\.(?:\.\.)
   if(authClient&&authUser)await authClient.from('matchmaking_queue').delete().eq('user_id',authUser.id);
   $('onlineStatus').textContent='Search cancelled.';note('Online search cancelled.');
  };
- function openAccount(mode){setAuthMode(mode||'signup');accountUsername.value='';accountEmail.value='';accountPassword.value='';accountModal.classList.add('open');(mode==='reset'?accountPassword:mode==='login'?accountEmail:accountUsername).focus()}
+ function openAccount(mode){setAuthMode(mode||'signup');accountUsername.value='';accountEmail.value='';accountPassword.value='';$('recoveryCodeInput').value='';if(mode==='signup')prepareRecoveryCode();accountModal.classList.add('open');(mode==='reset'?accountPassword:mode==='login'||mode==='recovery'?accountEmail:accountUsername).focus()}
 
  const LICHESS_OAUTH_CLIENT_ID='https://themaxchessss.github.io';
  const LICHESS_OAUTH_REDIRECT='https://themaxchessss.github.io/';
@@ -4141,7 +4175,7 @@ const movetext=pgn.split(/\r?\n\r?\n/).slice(1).join(' ').replace(/\d+\.(?:\.\.)
   finally{if(btn)btn.disabled=false}
  }
  const profileModal=$('profileModal');
- function openProfile(){$('profileInfo').textContent='Signed in as '+(authUser.user_metadata?.username||'player')+(authUser.email?' ('+authUser.email+')':'')+'.';$('closeConfirm').value='';$('closeStatus').textContent='';profileModal.querySelector('details').open=false;profileModal.classList.add('open')}
+ function openProfile(){$('profileInfo').textContent='Signed in as '+(authUser.user_metadata?.username||'player')+(authUser.email?' ('+authUser.email+')':'')+'.';$('closeConfirm').value='';$('closeRecoveryCode').value='';$('closeStatus').textContent='';profileModal.querySelector('details').open=false;profileModal.classList.add('open')}
  $('loginBtn').onclick=()=>{if(authUser){openProfile();return}openAccount('login')};
  $('lichessLoginBtn').onclick=startLichessLogin;
  $('closeProfile').onclick=()=>profileModal.classList.remove('open');
@@ -4152,7 +4186,9 @@ const movetext=pgn.split(/\r?\n\r?\n/).slice(1).join(' ').replace(/\d+\.(?:\.\.)
   if($('closeConfirm').value.trim()!=='DELETE'){st.textContent='Type DELETE in capital letters to confirm.';return}
   btn.disabled=true;st.textContent='Scheduling deletion and sending your undo email…';
   try{
-   const {data,error}=await authClient.functions.invoke('maxchess-close-account',{body:{confirm:'DELETE'}});
+   const recoveryCode=$('closeRecoveryCode').value.trim();
+   if(!recoveryCode){st.textContent='Enter your separate recovery code.';return}
+   const {data,error}=await authClient.functions.invoke('maxchess-close-account',{body:{confirm:'DELETE',recoveryCode}});
    if(error||data?.error){let msg=data?.error||error?.message||'Please try again.';if(error?.context?.json){try{msg=(await error.context.json()).error||msg}catch(e){}}throw new Error(msg)}
    if(!data?.ok||!data?.pending||!data?.emailed)throw new Error('MaxChess did not confirm that the undo email was sent. Your account may not be scheduled; please try again.');
    const expiry=data.expires_at?new Date(data.expires_at).toLocaleString():'in 7 days';
@@ -4165,7 +4201,7 @@ const movetext=pgn.split(/\r?\n\r?\n/).slice(1).join(' ').replace(/\d+\.(?:\.\.)
  };
  $('signupBtn').onclick=async()=>{if(authUser){if(authClient){const {error}=await authClient.auth.signOut();if(error){note('Could not sign out: '+error.message);return}authUser=null;paintProfile();note('Signed out of MaxChess.')}return}openAccount('signup')};
  $('connectAuth').onclick=async()=>{const ok=await connectAuth(supabaseUrl.value.trim(),supabaseKey.value.trim());if(ok)note('MaxChess account service connected.')};
- $('switchAccountMode').onclick=()=>{setAuthMode(authMode==='login'?'signup':'login');setAuthStatus(authMode==='login'?'Enter your account details below.':'Create your account below.');accountPassword.value='';accountUsername.value=''};
+ $('switchAccountMode').onclick=()=>{setAuthMode(authMode==='login'?'signup':'login');setAuthStatus(authMode==='login'?'Enter your account details below.':'Create your account below.');accountPassword.value='';accountUsername.value='';$('recoveryCodeInput').value=''};
  $('closeAccount').onclick=()=>accountModal.classList.remove('open');
  $('continueGuest').onclick=()=>{try{localStorage.setItem('maxchess_guest_mode','true')}catch(e){}accountModal.classList.remove('open');note('Guest mode is on. You can play without registering.');};
  function paintExternalChessProfiles(){const out=$('externalChessProfiles');if(!out)return;let saved={};try{saved=JSON.parse(localStorage.getItem('maxchess_external_chess_profiles')||'{}')}catch(e){}const rows=[];if(saved.lichess)rows.push('<div class="lesson"><b>♞ Lichess · '+escapeCommunity(saved.lichess)+'</b><small><a href="https://lichess.org/@/'+encodeURIComponent(saved.lichess)+'" target="_blank" rel="noopener noreferrer">Open public Lichess profile ↗</a></small></div>');if(saved.chesscom)rows.push('<div class="lesson"><b>♟ Chess.com · '+escapeCommunity(saved.chesscom)+'</b><small><a href="https://www.chess.com/member/'+encodeURIComponent(saved.chesscom)+'" target="_blank" rel="noopener noreferrer">Open public Chess.com profile ↗</a></small></div>');out.innerHTML=rows.length?rows.join(''):'<p class="muted">No external profiles added yet.</p>';}
@@ -4182,6 +4218,15 @@ const movetext=pgn.split(/\r?\n\r?\n/).slice(1).join(' ').replace(/\d+\.(?:\.\.)
    if(!submitButton)return;
    const originalLabel=submitButton.textContent,mode=authMode;
    if(!authClient){setAuthStatus('MaxChess account service is still connecting. Refresh the page and try again.');return}
+   if(mode==='recovery'){
+    const email=accountEmail.value.trim().toLowerCase(),code=$('recoveryCodeInput').value.trim(),pw=accountPassword.value;
+    if(!email||!code||pw.length<8){setAuthStatus('Enter your email, recovery code and a new password of at least 8 characters.');return}
+    accountSubmitBusy=true;submitButton.disabled=true;submitButton.textContent='Resetting…';setAuthStatus('Verifying your recovery code…');
+    try{const {data,error}=await authClient.functions.invoke('maxchess-recovery',{body:{action:'reset',email,code,newPassword:pw}});if(error||data?.error)throw new Error(data?.error||error?.message||'Recovery failed.');accountPassword.value='';$('recoveryCodeInput').value='';setAuthMode('login');setAuthStatus('Password updated. Sign in with your new password.');note('Your MaxChess password has been reset.')}
+    catch(err){setAuthStatus('Could not reset password: '+(err?.message||'Check your recovery code and try again.'))}
+    finally{accountSubmitBusy=false;submitButton.disabled=false;submitButton.textContent=originalLabel}
+    return;
+   }
    if(mode==='reset'){
     const pw=accountPassword.value;
     if(!authUser){setAuthStatus('This reset link has expired. Request a new one with Forgot password.');return}
@@ -4197,6 +4242,7 @@ const movetext=pgn.split(/\r?\n\r?\n/).slice(1).join(' ').replace(/\d+\.(?:\.\.)
    if(password.length<8){setAuthStatus('Use a password with at least 8 characters.');accountPassword.focus();return}
    if(mode==='signup'&&(username.length<3||username.length>30)){setAuthStatus('Username must be 3–30 characters.');accountUsername.focus();return}
    if(mode==='signup'&&!/^[A-Za-z0-9_ -]+$/.test(username)){setAuthStatus('Username can use letters, numbers, spaces, underscores and hyphens.');accountUsername.focus();return}
+   if(mode==='signup'&&(!recoveryCodeSaved.checked||!pendingRecoveryCode)){setAuthStatus('Save your separate recovery code and confirm that you stored it privately before registering.');return}
    accountSubmitBusy=true;submitButton.disabled=true;submitButton.textContent=mode==='login'?'Signing in…':'Creating account…';
    setAuthStatus(mode==='login'?'Signing in to MaxChess…':'Sending your MaxChess confirmation email…');
    let timeoutId=null;
@@ -4212,8 +4258,8 @@ const movetext=pgn.split(/\r?\n\r?\n/).slice(1).join(' ').replace(/\d+\.(?:\.\.)
      authUser=data.user;accountModal.classList.remove('open');paintProfile();note('Welcome back to MaxChess!');
     }else{
      if(data.user&&Array.isArray(data.user.identities)&&data.user.identities.length===0){setAuthStatus('This email may already have a MaxChess account. Try signing in or use Forgot password.');accountPassword.value='';return}
-     if(data.session?.user){authUser=data.session.user;accountModal.classList.remove('open');paintProfile();note('Welcome to MaxChess, '+username+'!')}
-     else if(data.user){pendingVerificationEmail=email;accountPassword.value='';if(emailCodePanel)emailCodePanel.hidden=false;setAuthStatus('Registration started! Check '+email+' for your MaxChess email. If it has a six-digit code, enter it below. If it has a confirmation link, open that link, then return here and sign in.')}
+     if(data.session?.user){authUser=data.session.user;const enrolled=await enrollPendingRecoveryCode();if(enrolled){accountModal.classList.remove('open');paintProfile();note('Welcome to MaxChess, '+username+'! Your recovery code is saved.')}else{recoverySetupPanel.hidden=false;setAuthStatus('Your account was created, but MaxChess could not save the recovery code yet. Keep this tab open and press Save recovery code to MaxChess.')}}
+     else if(data.user){pendingVerificationEmail=email;accountPassword.value='';if(emailCodePanel)emailCodePanel.hidden=false;setAuthStatus('Registration started! Check '+email+' for your MaxChess email. Enter the six-digit code below. Keep this tab open and save your separate recovery code before closing MaxChess.')}
      else throw new Error('The account service returned an empty response. Please try again.');
     }
    }catch(err){

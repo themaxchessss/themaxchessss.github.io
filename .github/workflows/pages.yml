@@ -96,7 +96,7 @@ jobs:
             scripts.forEach(script => new vm.Script(script, { filename: file }));
           }
           const challengeLab = fs.readFileSync('maxchess-challenge-lab.html', 'utf8');
-          for (const feature of ['Chess IQ Test', 'Opening Trainer', 'Blindfold Memory', 'Endgame Academy', 'Mate-in-One Streak']) {
+          for (const feature of ['Chess IQ Test', 'Opening Trainer', 'Blindfold Memory', 'Endgame Academy', 'Mate-in-One Streak', 'Post-Game Interview']) {
             if (!challengeLab.includes(feature)) throw new Error('Challenge Lab feature missing: ' + feature);
           }
           const achievements = fs.readFileSync('achievements.html', 'utf8');

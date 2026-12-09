@@ -8,6 +8,13 @@ const cors = {
 const reply = (body: unknown, status = 200) => new Response(JSON.stringify(body), {
   status, headers: { ...cors, "Content-Type": "application/json" },
 });
+function validCode(value: unknown) { return typeof value === "string" && /^[a-f0-9]{48}$/i.test(value); }
+function sameHex(a: string, b: string) {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
 async function sha256(value: string) {
   const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
   return [...new Uint8Array(bytes)].map(x => x.toString(16).padStart(2, "0")).join("");
@@ -37,6 +44,26 @@ Deno.serve(async (req) => {
     if (error || !user) return reply({ error: "Your sign-in expired. Sign in again and retry." }, 401);
     const body = await req.json().catch(() => ({}));
     if (body?.confirm !== "DELETE") return reply({ error: "Type DELETE to confirm." }, 400);
+    const recoveryCode = String(body?.recoveryCode || "").trim().toLowerCase();
+    if (!validCode(recoveryCode)) return reply({ error: "Enter your separate MaxChess recovery code to continue." }, 400);
+    const { data: recovery, error: recoveryReadError } = await admin.from("maxchess_recovery_codes")
+      .select("code_salt,code_hash,failed_attempts,locked_until").eq("user_id", user.id).maybeSingle();
+    if (recoveryReadError || !recovery) return reply({ error: "This account does not have a recovery code saved yet. Nothing was deleted." }, 403);
+    if (recovery.locked_until && new Date(recovery.locked_until).getTime() > Date.now()) {
+      return reply({ error: "Too many recovery-code attempts. Wait 15 minutes before trying again." }, 429);
+    }
+    const recoveryHash = await sha256(recovery.code_salt + ":" + recoveryCode);
+    if (!sameHex(recoveryHash, recovery.code_hash)) {
+      const attempts = Math.min(5, Number(recovery.failed_attempts || 0) + 1);
+      const lockedUntil = attempts >= 5 ? new Date(Date.now() + 15 * 60 * 1000).toISOString() : null;
+      await admin.from("maxchess_recovery_codes").update({
+        failed_attempts: attempts, locked_until: lockedUntil, updated_at: new Date().toISOString(),
+      }).eq("user_id", user.id).eq("failed_attempts", Number(recovery.failed_attempts || 0));
+      return reply({ error: attempts >= 5 ? "Too many recovery-code attempts. Wait 15 minutes before trying again." : "The recovery code is not correct. Nothing was deleted." }, attempts >= 5 ? 429 : 403);
+    }
+    await admin.from("maxchess_recovery_codes").update({
+      failed_attempts: 0, locked_until: null, updated_at: new Date().toISOString(),
+    }).eq("user_id", user.id);
     if (!user.email) return reply({ error: "This account has no email address, so MaxChess cannot send an undo link. Nothing was changed." }, 400);
 
     const raw = new Uint8Array(32);

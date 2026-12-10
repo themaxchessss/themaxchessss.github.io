@@ -1013,9 +1013,14 @@ main { width:min(980px, calc(100% - 32px)); min-width:0; }
 (function(){
 const KEY='maxchess_daily_training_v1',today=new Date().toLocaleDateString('en-CA');
 const $=id=>document.getElementById(id);
-function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
-let data=load();if(data.date!==today){const d=new Date();d.setDate(d.getDate()-1);const yesterday=d.toLocaleDateString('en-CA');data={date:today,missions:{},minutes:0,completed:false,streak:data.lastCompleted===yesterday?(data.streak||0):0,lastCompleted:data.lastCompleted||''};save()}
-function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function load(){try{const saved=JSON.parse(localStorage.getItem(KEY)||'{}');return saved&&typeof saved==='object'&&!Array.isArray(saved)?saved:{}}catch(e){return {}}}
+let data=load();
+if(data.date!==today){const d=new Date();d.setDate(d.getDate()-1);const yesterday=d.toLocaleDateString('en-CA');data={date:today,missions:{},minutes:0,completed:false,streak:data.lastCompleted===yesterday?(Number(data.streak)||0):0,lastCompleted:typeof data.lastCompleted==='string'?data.lastCompleted:''};save()}
+if(!data.missions||typeof data.missions!=='object'||Array.isArray(data.missions))data.missions={};
+data.minutes=Number.isFinite(Number(data.minutes))&&Number(data.minutes)>=0?Number(data.minutes):0;
+data.streak=Number.isFinite(Number(data.streak))&&Number(data.streak)>=0?Number(data.streak):0;
+data.completed=data.completed===true;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));return true}catch(error){const status=$('missionStatus');if(status)status.textContent='Your browser could not save this progress. Check available website storage and try again.';return false}}
 $('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
 function paint(){const boxes=[...document.querySelectorAll('[data-mission]')];boxes.forEach(b=>b.checked=!!data.missions[b.dataset.mission]);const n=boxes.filter(b=>b.checked).length;$('done').textContent=n+' / 4';$('minutes').textContent=String(data.minutes||0);$('streak').textContent=String(data.streak||0);$('progressBar').style.width=(n/4*100)+'%';$('missionStatus').textContent=data.completed?'Plan complete! Great work. Your streak is saved.':n===4?'All missions checked. Press Finish today’s plan to record your streak.':n+' of 4 missions completed.'}
 document.querySelectorAll('[data-mission]').forEach(b=>b.addEventListener('change',()=>{data.missions[b.dataset.mission]=b.checked;save();paint()}));

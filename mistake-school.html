@@ -74,6 +74,27 @@
 </div>
 <p class="muted"><b>Practical habit:</b> before moving a piece, look behind it. Is your king, queen, or another valuable piece on the same line as an enemy rook, bishop, or queen?</p>
 </section>
+<section class="panel" id="doubleCheckLesson" aria-labelledby="doubleCheckTitle">
+<div class="tag">TACTICAL LESSON · CHECKING THE KING</div>
+<h2 id="doubleCheckTitle">♔ Double check: two attackers at once</h2>
+<p>A <b>double check</b> happens when two pieces give check to the king at the same time. For example, one piece may move out of the way and uncover a rook or bishop while also giving check itself.</p>
+<div class="grid">
+ <article class="card"><h3>What makes it special?</h3><p>The king must move. You cannot answer a double check by blocking both lines or by using another piece to capture just one checker.</p></article>
+ <article class="card"><h3>What should you calculate?</h3><p>Look at every legal king move. The king may sometimes capture a checking piece, but only if the destination square is safe.</p></article>
+</div>
+<div class="card">
+ <h3>Quick check</h3>
+ <p>Your king is attacked by a rook and a bishop at the same time. What kind of move can answer the double check?</p>
+ <div id="doubleCheckChoices">
+  <button class="answer" type="button" data-double-answer="0">Move another piece to block one attacker.</button>
+  <button class="answer" type="button" data-double-answer="1">Make a legal king move, including a safe capture if one exists.</button>
+  <button class="answer" type="button" data-double-answer="2">Ignore one checker because the other is farther away.</button>
+ </div>
+ <p id="doubleCheckFeedback" class="feedback" role="status" aria-live="polite">Choose an answer.</p>
+ <button class="secondary" id="doubleCheckReset" type="button">Try again</button>
+</div>
+<p class="muted"><b>Remember:</b> in double check, focus on the king's legal escape squares—not on blocking or capturing with another piece.</p>
+</section>
 <footer class="muted">MaxChess is free. Nothing here changes your rating or affects game results.</footer>
 </main>
 <script>
@@ -190,6 +211,19 @@ pinChoices.querySelectorAll('[data-pin-answer]').forEach(btn=>btn.addEventListen
   :'Not quite. A piece pinned to its king cannot move if doing so exposes the king to check.';
 }));
 $('pinReset').addEventListener('click',resetPinLesson);
+const doubleCheckChoices=$('doubleCheckChoices');
+function resetDoubleCheckLesson(){
+ doubleCheckChoices.querySelectorAll('[data-double-answer]').forEach(btn=>{btn.disabled=false;btn.setAttribute('aria-pressed','false');});
+ $('doubleCheckFeedback').textContent='Choose an answer.';
+}
+doubleCheckChoices.querySelectorAll('[data-double-answer]').forEach(btn=>btn.addEventListener('click',()=>{
+ const correct=btn.dataset.doubleAnswer==='1';
+ doubleCheckChoices.querySelectorAll('[data-double-answer]').forEach(option=>{option.disabled=true;option.setAttribute('aria-pressed',option===btn?'true':'false');});
+ $('doubleCheckFeedback').textContent=correct
+  ?'Correct. A double check can only be answered with a legal king move. A capture is possible only if the king is safe on that square.'
+  :'Not quite. Because two pieces are checking the king, blocking or capturing with another piece cannot solve both checks. Find a legal king move.';
+}));
+$('doubleCheckReset').addEventListener('click',resetDoubleCheckLesson);
 $('refreshReviews').addEventListener('click',renderMistakes);
 renderMistakes();renderBestScore();showQuestion();
 })();

@@ -95,6 +95,27 @@
 </div>
 <p class="muted"><b>Remember:</b> in double check, focus on the king's legal escape squares—not on blocking or capturing with another piece.</p>
 </section>
+<section class="panel" id="oppositionLesson" aria-labelledby="oppositionTitle">
+<div class="tag">ENDGAME LESSON · KING ACTIVITY</div>
+<h2 id="oppositionTitle">♔ The opposition: take the key squares</h2>
+<p>In many king-and-pawn endings, the kings face each other on the same rank or file with one square between them. This is called <b>direct opposition</b>. The player who is <b>not</b> to move has the opposition: the other king must give way.</p>
+<div class="grid">
+ <article class="card"><h3>Why it matters</h3><p>Your king may need to step in front of your pawn or escort it toward promotion. Opposition can force the enemy king away from the important route.</p></article>
+ <article class="card"><h3>Count the squares</h3><p>When the kings are separated by one square, the player to move must usually move aside. Do not assume opposition wins by itself—pawn placement and king access still matter.</p></article>
+</div>
+<div class="card">
+ <h3>Practice: who has the opposition?</h3>
+ <p>Imagine the white king on e4 and the black king on e6. The kings face each other with e5 between them. It is White to move. Who has the opposition right now?</p>
+ <div id="oppositionChoices">
+  <button class="answer" type="button" data-opposition-answer="0">White, because White is about to move.</button>
+  <button class="answer" type="button" data-opposition-answer="1">Black, because Black is not the side to move.</button>
+  <button class="answer" type="button" data-opposition-answer="2">Neither; kings cannot oppose each other.</button>
+ </div>
+ <p id="oppositionFeedback" class="feedback" role="status" aria-live="polite">Choose an answer.</p>
+ <button class="secondary" id="oppositionReset" type="button">Try again</button>
+</div>
+<p class="muted"><b>Remember:</b> opposition is a tool, not an automatic win. Before advancing a pawn, calculate whether your king can reach the key squares.</p>
+</section>
 <footer class="muted">MaxChess is free. Nothing here changes your rating or affects game results.</footer>
 </main>
 <script>
@@ -224,6 +245,19 @@ doubleCheckChoices.querySelectorAll('[data-double-answer]').forEach(btn=>btn.add
   :'Not quite. Because two pieces are checking the king, blocking or capturing with another piece cannot solve both checks. Find a legal king move.';
 }));
 $('doubleCheckReset').addEventListener('click',resetDoubleCheckLesson);
+const oppositionChoices=$('oppositionChoices');
+function resetOppositionLesson(){
+ oppositionChoices.querySelectorAll('[data-opposition-answer]').forEach(btn=>{btn.disabled=false;btn.setAttribute('aria-pressed','false');});
+ $('oppositionFeedback').textContent='Choose an answer.';
+}
+oppositionChoices.querySelectorAll('[data-opposition-answer]').forEach(btn=>btn.addEventListener('click',()=>{
+ const correct=btn.dataset.oppositionAnswer==='1';
+ oppositionChoices.querySelectorAll('[data-opposition-answer]').forEach(option=>{option.disabled=true;option.setAttribute('aria-pressed',option===btn?'true':'false');});
+ $('oppositionFeedback').textContent=correct
+  ?'Correct. The side not to move has the direct opposition, so Black currently has it.'
+  :'Not quite. In direct opposition, the player who is not to move has the opposition. Here that is Black.';
+}));
+$('oppositionReset').addEventListener('click',resetOppositionLesson);
 $('refreshReviews').addEventListener('click',renderMistakes);
 renderMistakes();renderBestScore();showQuestion();
 })();

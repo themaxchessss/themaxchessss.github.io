@@ -23,6 +23,7 @@
 <div class="tag">8 QUESTIONS · NO TIMER</div><h2 id="iqTitle">♛ Chess IQ Test</h2>
 <p class="muted">A friendly chess knowledge check—not a psychological IQ test, chess rating, or official assessment. Read each question and choose the best answer. You can take it again anytime.</p>
 <div class="progress" aria-label="Quiz progress"><span id="quizProgress"></span></div>
+<p class="muted" id="quizBestScore" role="status" aria-live="polite">Loading your saved quiz progress…</p>
 <p id="questionNumber" class="tag">QUESTION 1 OF 8</p>
 <h3 id="questionText"></h3>
 <div id="choices"></div>
@@ -79,6 +80,7 @@
 (function(){
 'use strict';
 const STORE='maxchess_game_reviews_v1';
+const QUIZ_STORE='maxchess_chess_iq_best_v1';
 const $=id=>document.getElementById(id);
 const safe=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function renderMistakes(){
@@ -132,7 +134,24 @@ function showQuestion(){
   $('nextQuestion').disabled=false;
  }));
 }
+function renderBestScore(currentScore){
+ let best=null;
+ try{
+  const saved=JSON.parse(localStorage.getItem(QUIZ_STORE)||'null');
+  if(saved&&Number.isInteger(saved.bestScore)&&saved.bestScore>=0&&saved.bestScore<=questions.length)best=saved.bestScore;
+ }catch(_){}
+ if(Number.isInteger(currentScore))best=Math.max(best??0,currentScore);
+ $('quizBestScore').textContent=Number.isInteger(currentScore)
+  ?'This test: '+currentScore+' / '+questions.length+' · Personal best: '+best+' / '+questions.length
+  :best===null?'No completed test saved on this device yet.':'Personal best: '+best+' / '+questions.length;
+}
 function finish(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(QUIZ_STORE)||'null');
+  const best=Math.max(score,saved&&Number.isInteger(saved.bestScore)&&saved.bestScore>=0&&saved.bestScore<=questions.length?saved.bestScore:0);
+  localStorage.setItem(QUIZ_STORE,JSON.stringify({bestScore:best,lastScore:score,completedAt:new Date().toISOString()}));
+ }catch(_){}
+ renderBestScore(score);
  $('questionNumber').textContent='TEST COMPLETE';
  $('questionText').textContent='Your chess knowledge check is complete.';
  $('choices').innerHTML='';
@@ -172,7 +191,7 @@ pinChoices.querySelectorAll('[data-pin-answer]').forEach(btn=>btn.addEventListen
 }));
 $('pinReset').addEventListener('click',resetPinLesson);
 $('refreshReviews').addEventListener('click',renderMistakes);
-renderMistakes();showQuestion();
+renderMistakes();renderBestScore();showQuestion();
 })();
 </script>
 </body></html>

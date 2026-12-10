@@ -123,7 +123,7 @@ else parts.push('<strong>Board:</strong> No electronic board selected. You can s
 if(c==='na')parts.push('<strong>Clock:</strong> DGT North American is a standalone timer. Set the same time control on the physical clock and MaxChess; no electronic clock sync is claimed.');
 else if(c==='3000')parts.push('<strong>Clock:</strong> DGT3000 can connect to compatible DGT e-Boards. The MaxChess bridge must support the board clock channel before live clock sync is available.');
 else if(['echo','xl','pi'].includes(c))parts.push('<strong>Clock:</strong> DGT documents this clock as connectable with compatible e-Boards. Model-specific bridge testing is still required.');
-else if(['2010','2500','1500','1001'].includes(c))parts.push('<strong>Clock:</strong> Treat this as a standalone timer unless a model-specific data connection is verified.');
+else if(['2010','2500','1500','1001','1002'].includes(c))parts.push('<strong>Clock:</strong> Treat this as a standalone timer unless a model-specific data connection is verified.');
 else if(c==='1002')parts.push('<strong>Clock:</strong> DGT1002 is a standalone bonus timer; no direct MaxChess data link is confirmed.');
 else parts.push('<strong>Clock:</strong> Check the exact model number before selecting a connection route.');
 parts.push('<strong>Next step:</strong> For multi-board tournaments, use the MaxChess Live Cloud-feed connection. Direct USB/Bluetooth device drivers inside the MaxChess webpage are a separate project and are not claimed as complete.');

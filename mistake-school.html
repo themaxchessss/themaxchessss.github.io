@@ -52,6 +52,27 @@
 </div>
 <p class="muted"><b>Remember:</b> a zwischenzug is not automatically good just because it is a check. Calculate the opponent’s best reply and compare the result with the immediate recapture.</p>
 </section>
+<section class="panel" id="pinLesson" aria-labelledby="pinTitle">
+<div class="tag">TACTICAL LESSON · PIECE RESTRICTION</div>
+<h2 id="pinTitle">📌 Pins: when moving a piece is dangerous</h2>
+<p>A <b>pin</b> happens when a piece is attacked along a line and something valuable is behind it. The pinned piece may be unable—or unwise—to move because doing so exposes the more valuable target.</p>
+<div class="grid">
+ <article class="card"><h3>Absolute pin</h3><p>A piece is in front of its king on the same rank, file, or diagonal. Moving it would expose the king to check, so that move is illegal.</p></article>
+ <article class="card"><h3>Relative pin</h3><p>A piece is in front of a valuable target, such as a queen. It may legally move, but doing so can lose material.</p></article>
+</div>
+<div class="card">
+ <h3>Practice: is the bishop allowed to move?</h3>
+ <p>Imagine a white rook on e1, a black bishop on e7, and the black king on e8. The squares between the rook and bishop are empty. The bishop is the only thing stopping the rook from attacking the king.</p>
+ <p><b>Can the black bishop legally move away from the e-file?</b></p>
+ <div id="pinChoices">
+  <button class="answer" type="button" data-pin-answer="0">Yes. Any attacked piece can move.</button>
+  <button class="answer" type="button" data-pin-answer="1">No. It is absolutely pinned to its king.</button>
+ </div>
+ <p id="pinFeedback" class="feedback" role="status" aria-live="polite">Choose an answer.</p>
+ <button class="secondary" id="pinReset" type="button">Try again</button>
+</div>
+<p class="muted"><b>Practical habit:</b> before moving a piece, look behind it. Is your king, queen, or another valuable piece on the same line as an enemy rook, bishop, or queen?</p>
+</section>
 <footer class="muted">MaxChess is free. Nothing here changes your rating or affects game results.</footer>
 </main>
 <script>
@@ -137,6 +158,19 @@ zChoices.querySelectorAll('[data-z-answer]').forEach(btn=>btn.addEventListener('
   :'Not quite. Do not play automatically: first calculate forcing moves and your opponent’s best response.';
 }));
 $('zwischenzugReset').addEventListener('click',resetZwischenzug);
+const pinChoices=$('pinChoices');
+function resetPinLesson(){
+ pinChoices.querySelectorAll('[data-pin-answer]').forEach(btn=>{btn.disabled=false;btn.setAttribute('aria-pressed','false');});
+ $('pinFeedback').textContent='Choose an answer.';
+}
+pinChoices.querySelectorAll('[data-pin-answer]').forEach(btn=>btn.addEventListener('click',()=>{
+ const correct=btn.dataset.pinAnswer==='1';
+ pinChoices.querySelectorAll('[data-pin-answer]').forEach(option=>{option.disabled=true;option.setAttribute('aria-pressed',option===btn?'true':'false');});
+ $('pinFeedback').textContent=correct
+  ?'Correct. Moving the bishop would uncover the rook’s attack on the king, so that move is illegal.'
+  :'Not quite. A piece pinned to its king cannot move if doing so exposes the king to check.';
+}));
+$('pinReset').addEventListener('click',resetPinLesson);
 $('refreshReviews').addEventListener('click',renderMistakes);
 renderMistakes();showQuestion();
 })();

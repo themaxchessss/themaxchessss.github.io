@@ -158,7 +158,7 @@ const questions=[
  {q:'What is stalemate?',a:['A player is in checkmate','A player has no legal move but is not in check','A queen is trapped'],correct:1,why:'Stalemate is a draw: the side to move is not in check but has no legal move.'},
  {q:'What is a discovered attack?',a:['A piece moves and uncovers an attack from a piece behind it','A pawn moves two squares','A king moves out of check'],correct:0,why:'Moving a blocking piece reveals an attack by a rook, bishop, or queen.'}
 ];
-let index=0,score=0,answered=false;
+let index=0,score=0,answered=false,missedQuestions=[];
 function showQuestion(){
  const q=questions[index];answered=false;
  $('questionNumber').textContent='QUESTION '+(index+1)+' OF '+questions.length;
@@ -170,7 +170,7 @@ function showQuestion(){
  $('choices').innerHTML=q.a.map((answer,i)=>'<button class="answer" type="button" data-answer="'+i+'" aria-pressed="false">'+safe(answer)+'</button>').join('');
  $('choices').querySelectorAll('[data-answer]').forEach(btn=>btn.addEventListener('click',()=>{
   if(answered)return;answered=true;
-  const correct=Number(btn.dataset.answer)===q.correct;if(correct)score++;
+  const correct=Number(btn.dataset.answer)===q.correct;if(correct)score++;else missedQuestions.push({question:q,chosen:Number(btn.dataset.answer)});
   $('choices').querySelectorAll('[data-answer]').forEach(option=>{option.disabled=true;option.setAttribute('aria-pressed',option===btn?'true':'false');});
   $('quizFeedback').textContent=(correct?'Correct! ':'Good try. ')+q.why;
   $('nextQuestion').disabled=false;
@@ -201,11 +201,12 @@ function finish(){
  const band=score>=7?'Strong chess foundations':score>=5?'Good progress':score>=3?'Building your chess knowledge':'A great place to start';
  $('quizFeedback').textContent='';
  $('quizResult').hidden=false;
- $('quizResult').innerHTML='<div class="metric">'+score+' / '+questions.length+'</div><h3>'+band+'</h3><p class="muted">This is a practice score, not an official IQ result or chess rating. Review the explanations and try again whenever you like.</p>';
+ const review=missedQuestions.length?'<h3>Review these questions</h3>'+missedQuestions.map(item=>'<article class="mistake"><b>'+safe(item.question.q)+'</b><p class="muted">Your answer: '+safe(item.question.a[item.chosen])+'</p><p><b>Correct answer:</b> '+safe(item.question.a[item.question.correct])+'</p><p>'+safe(item.question.why)+'</p></article>').join(''):'<p>Perfect score! You answered every question correctly.</p>';
+ $('quizResult').innerHTML='<div class="metric">'+score+' / '+questions.length+'</div><h3>'+band+'</h3><p class="muted">This is a practice score, not an official IQ result or chess rating. Review the explanations and try again whenever you like.</p>'+review;
  $('nextQuestion').disabled=true;
 }
 $('nextQuestion').addEventListener('click',()=>{if(index===questions.length-1)finish();else{index++;showQuestion();}});
-$('restartQuiz').addEventListener('click',()=>{index=0;score=0;$('quizResult').hidden=true;showQuestion();});
+$('restartQuiz').addEventListener('click',()=>{index=0;score=0;missedQuestions=[];$('quizResult').hidden=true;showQuestion();});
 const zChoices=$('zwischenzugChoices');
 function resetZwischenzug(){
  zChoices.querySelectorAll('[data-z-answer]').forEach(btn=>{btn.disabled=false;btn.setAttribute('aria-pressed','false');});

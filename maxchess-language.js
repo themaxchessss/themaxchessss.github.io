@@ -1,103 +1,42 @@
-/* MaxChess language support: English and Spanish. Add translations here as pages are localized. */
+/* MaxChess full-site language selector. Translation is provided by Google Translate's website translation service. */
 (() => {
-  const es = {
-    "Home & Play":"Inicio y jugar","Universe":"Universo","Community Hub":"Centro de comunidad","World Hub":"Centro mundial",
-    "PLAY · FRIENDS · SCHOOLS":"JUGAR · AMIGOS · ESCUELAS","Play Together":"Jugar juntos",
-    "Invite friends to games, request rematches and manage school chess groups. MaxChess remains free.":"Invita a tus amigos a jugar, solicita revancha y administra grupos escolares de ajedrez. MaxChess sigue siendo gratis.",
-    "Sign in with your normal MaxChess account. Friend invitations and rematches use MaxChess's existing secure database functions. School rosters show each student's MaxChess game count; they do not expose private contact details.":"Inicia sesión con tu cuenta habitual de MaxChess. Las invitaciones y revanchas usan las funciones seguras de MaxChess. Las listas escolares muestran las partidas jugadas, no datos de contacto privados.",
-    "👥 Find players & add friends":"👥 Buscar jugadores y agregar amigos","Search by MaxChess username. Only send requests to people you know.":"Busca por nombre de usuario de MaxChess. Envía solicitudes solo a personas que conoces.",
-    "Player username":"Nombre de usuario","Search":"Buscar","Search for a player to begin.":"Busca un jugador para comenzar.",
-    "✉️ Friend requests":"✉️ Solicitudes de amistad","Review requests sent to you and see requests you have sent.":"Revisa las solicitudes que recibiste y las que has enviado.",
-    "Loading friend requests…":"Cargando solicitudes de amistad…","Your friends":"Tus amigos","Loading friends…":"Cargando amigos…",
-    "♟ Challenge a friend":"♟ Desafiar a un amigo","Only accepted friends can receive a game invitation.":"Solo los amigos que aceptaste pueden recibir una invitación de partida.",
-    "Friend":"Amigo","Time control":"Control de tiempo","Send game invitation":"Enviar invitación de partida","Game invitations":"Invitaciones de partida","Loading invitations…":"Cargando invitaciones…",
-    "🔁 Rematches":"🔁 Revanchas","Send a rematch request from one of your completed games, or answer an invitation.":"Envía una solicitud de revancha de una partida terminada o responde a una invitación.",
-    "Loading completed games…":"Cargando partidas terminadas…","Incoming rematch requests":"Solicitudes de revancha recibidas","Loading rematches…":"Cargando revanchas…",
-    "🏫 School chess groups":"🏫 Grupos escolares de ajedrez","Teachers can create a class and share its join code. Students can join with that code. Teachers can view the roster and the MaxChess games-played totals that students' accounts share with the class.":"Los docentes pueden crear una clase y compartir su código. Los estudiantes pueden unirse con ese código. Los docentes pueden ver la lista y el total de partidas que los estudiantes comparten con la clase.",
-    "For inter-class fixtures and league standings, visit":"Para encuentros entre clases y posiciones de la liga, visita",
-    "Create a class":"Crear una clase","Class or school group name":"Nombre de la clase o grupo escolar","Create class":"Crear clase",
-    "Join a class":"Unirse a una clase","Teacher's join code":"Código de acceso del docente","Join class":"Unirse a la clase",
-    "Your classes":"Tus clases","Loading your classes…":"Cargando tus clases…",
-    "MaxChess · Free chess for everyone · Keep public usernames and chats appropriate · Never share passwords, home addresses or private contact details.":"MaxChess · Ajedrez gratis para todos · Usa nombres y chats apropiados · Nunca compartas contraseñas, domicilios ni datos privados.",
-    "← Workbench":"← Área de trabajo","Play MaxChess":"Jugar MaxChess","MAXCHESS · OFFICIAL GAME TOOLS":"MAXCHESS · HERRAMIENTAS OFICIALES",
-    "Tournament Chess Clock":"Reloj de ajedrez para torneos","A two-sided digital game timer with a physical tournament-clock look, clear active-player display, and move buttons.":"Un reloj digital de dos lados con aspecto de reloj de torneo, indicador del jugador activo y botones de movimiento.",
-    "TOURNAMENT TIMER":"RELOJ DE TORNEO","2 PLAYER":"2 JUGADORES","Minutes":"Minutos","Increment seconds":"Segundos de incremento",
-    "White":"Blancas","Black":"Negras","Player 1":"Jugador 1","Player 2":"Jugador 2","Ready":"Listo",
-    "WHITE · PRESS AFTER MOVE":"BLANCAS · PULSA TRAS MOVER","BLACK · PRESS AFTER MOVE":"NEGRAS · PULSA TRAS MOVER",
-    "Start":"Iniciar","Pause":"Pausar","Reset":"Reiniciar",
-    "Choose a time control and press Start. White moves first.":"Elige un control de tiempo y pulsa Iniciar. Las blancas mueven primero.",
-    "Press the matching player's move button after they move. Their clock stops, their increment is added, and the opponent's clock starts. When opened beside a supported MaxChess game, legal moves can switch the clock automatically.":"Pulsa el botón del jugador correspondiente después de mover. Su reloj se detiene, se añade el incremento y comienza el reloj del oponente. En una partida compatible de MaxChess, los movimientos legales pueden cambiar el reloj automáticamente.",
-    "MaxChess Player Count":"Cantidad de jugadores de MaxChess","Players online":"Jugadores conectados","Refresh":"Actualizar",
-    "Player count updated.":"Cantidad de jugadores actualizada.","Player count is temporarily unavailable. Please try again.":"La cantidad de jugadores no está disponible temporalmente. Inténtalo de nuevo."
-    "Players registered on MaxChess":"Jugadores registrados en MaxChess","Loading player count…":"Cargando cantidad de jugadores…","Refresh count":"Actualizar cantidad","Back to MaxChess":"Volver a MaxChess","This counts registered accounts, not people currently online. Updates automatically every 60 seconds.":"Esto cuenta cuentas registradas, no personas conectadas ahora. Se actualiza automáticamente cada 60 segundos.",
-    "Player Universe":"Universo de jugadores","Community":"Comunidad","YOUR CHESS JOURNEY":"TU CAMINO EN EL AJEDREZ","Achievements":"Logros",
-    "A collection of milestones earned by playing, making friends, joining tournaments and contributing to MaxChess. No purchases are needed.":"Una colección de metas que consigues al jugar, hacer amigos, participar en torneos y contribuir a MaxChess. No necesitas comprar nada.",
-    "Completed games":"Partidas terminadas","Victories":"Victorias","Friends":"Amigos","Tournaments":"Torneos","Your collection":"Tu colección","Refresh progress":"Actualizar progreso","Sign in to load your achievements.":"Inicia sesión para cargar tus logros.",
-    "MaxChess · Every milestone is earned by playing and participating. MaxChess remains free.":"MaxChess · Cada logro se consigue jugando y participando. MaxChess sigue siendo gratis.",
-    "Home":"Inicio","Challenge Lab":"Laboratorio de desafíos","Practice, test your chess knowledge and sharpen your calculation. Free, with progress saved privately in this browser.":"Practica, pon a prueba tus conocimientos de ajedrez y mejora tu cálculo. Gratis, con el progreso guardado de forma privada en este navegador.",
-    "Explore MaxChess features":"Explora las funciones de MaxChess","These existing MaxChess areas already cover several of the ideas: friends and rematches, player community, school groups, puzzles, tournaments and live broadcasts.":"Estas secciones de MaxChess ya incluyen varias ideas: amigos y revanchas, comunidad, grupos escolares, problemas, torneos y transmisiones en vivo.",
-    "Monthly Boss Battles":"Batallas mensuales contra jefes","Monthly themed rivals, a final boss and free participation badges.":"Rivales temáticos cada mes, un jefe final y distintivos gratuitos por participar.",
-    "Friends & Rematches":"Amigos y revanchas","Find players, send challenges, rematch and join school groups.":"Encuentra jugadores, envía desafíos, juega revanchas y únete a grupos escolares.",
-    "Online players, community puzzles, spectator chat, events and awards.":"Jugadores conectados, problemas de la comunidad, chat de espectadores, eventos y premios.",
-    "Create events, manage rounds and follow live standings.":"Crea eventos, administra rondas y sigue las clasificaciones en vivo.",
-    "Watch tournament games and follow the boards.":"Mira partidas de torneos y sigue los tableros.",
-    "Daily puzzles, lessons, opening explorer and study board.":"Problemas diarios, lecciones, explorador de aperturas y tablero de estudio.",
-    "Stockfish review, move practice and Mistake Museum.":"Análisis con Stockfish, práctica de movimientos y Museo de errores.",
-    "Chess IQ Test":"Prueba de inteligencia ajedrecística","Ten questions about chess rules, tactics and strategy. This is a learning score, not a chess rating.":"Diez preguntas sobre reglas, táctica y estrategia. Es una puntuación de aprendizaje, no una clasificación de ajedrez.",
-    "Question 1 of 10":"Pregunta 1 de 10","Next question":"Siguiente pregunta","Restart test":"Reiniciar prueba","Best result on this device: not yet recorded.":"Mejor resultado en este dispositivo: todavía no hay ninguno.",
-    "Opening Trainer":"Entrenador de aperturas","Practice the first moves of the Italian Game. Enter the next move in algebraic notation, such as":"Practica los primeros movimientos de la Apertura Italiana. Escribe el siguiente movimiento en notación algebraica, como",
-    "Your next move":"Tu siguiente movimiento","Enter SAN, e.g. e4":"Escribe la notación, por ejemplo e4","Check move":"Comprobar movimiento","Restart line":"Reiniciar secuencia",
-    "Blindfold Memory":"Memoria a ciegas","Study the starting chessboard, hide it, then recall where a piece begins. This is a visual-memory exercise, not a speed test.":"Estudia el tablero inicial, escóndelo y recuerda dónde empieza una pieza. Es un ejercicio de memoria visual, no una prueba de velocidad.",
-    "Press Start to study the board.":"Pulsa Iniciar para estudiar el tablero.","Start 8-second study":"Iniciar estudio de 8 segundos","Which square?":"¿Qué casilla?","Example: e1":"Ejemplo: e1","Check answer":"Comprobar respuesta",
-    "Endgame Academy":"Academia de finales","Find checkmate in one with a king and queen. Enter the move in algebraic notation. The board position is shown for this challenge.":"Encuentra jaque mate en una jugada con rey y dama. Escribe el movimiento en notación algebraica. La posición aparece en el tablero.",
-    "Find the checkmating move.":"Encuentra el movimiento de jaque mate.","Your move":"Tu movimiento","Example: Qg7":"Ejemplo: Dg7","New position":"Nueva posición",
-    "Mate-in-One Streak":"Racha de mate en una","Solve consecutive mate-in-one positions. A wrong answer resets the current streak. Your best streak is stored on this device.":"Resuelve posiciones consecutivas de mate en una. Una respuesta incorrecta reinicia la racha actual. Tu mejor racha se guarda en este dispositivo.",
-    "Best streak: 0":"Mejor racha: 0","Checkmating move":"Movimiento de jaque mate","Submit move":"Enviar movimiento","New puzzle":"Nuevo problema",
-    "Post-Game Interview":"Entrevista después de la partida","A private reflection after a game. Your answers stay in this browser and are not published.":"Una reflexión privada después de una partida. Tus respuestas permanecen en este navegador y no se publican.",
-    "What was your plan during the game?":"¿Cuál era tu plan durante la partida?","My plan was…":"Mi plan era…","Which moment changed the game?":"¿Qué momento cambió la partida?","The turning point was…":"El momento decisivo fue…","What will you try differently next time?":"¿Qué intentarás hacer diferente la próxima vez?","Next time I will…":"La próxima vez…","Save reflection":"Guardar reflexión","No reflections saved yet.":"Todavía no hay reflexiones guardadas.",
-    "All scores and practice progress on this page are stored in your browser only. They do not change your MaxChess rating or upload your answers.":"Todas las puntuaciones y el progreso de esta página se guardan solo en tu navegador. No cambian tu clasificación de MaxChess ni suben tus respuestas."
-  };
-  const originalText = new WeakMap(), originalAttrs = new WeakMap();
+  if (document.getElementById("maxchess-global-language")) return;
+  const languages = [["af","Afrikaans"],["sq","Albanian"],["am","Amharic"],["ar","Arabic"],["hy","Armenian"],["as","Assamese"],["ay","Aymara"],["az","Azerbaijani"],["bm","Bambara"],["eu","Basque"],["be","Belarusian"],["bn","Bengali"],["bho","Bhojpuri"],["bs","Bosnian"],["bg","Bulgarian"],["ca","Catalan"],["ceb","Cebuano"],["zh-CN","Chinese (Simplified)"],["zh-TW","Chinese (Traditional)"],["co","Corsican"],["hr","Croatian"],["cs","Czech"],["da","Danish"],["dv","Dhivehi"],["doi","Dogri"],["nl","Dutch"],["en","English"],["eo","Esperanto"],["et","Estonian"],["ee","Ewe"],["tl","Filipino"],["fi","Finnish"],["fr","French"],["fy","Frisian"],["gl","Galician"],["ka","Georgian"],["de","German"],["el","Greek"],["gn","Guarani"],["gu","Gujarati"],["ht","Haitian Creole"],["ha","Hausa"],["haw","Hawaiian"],["he","Hebrew"],["hi","Hindi"],["hmn","Hmong"],["hu","Hungarian"],["is","Icelandic"],["ig","Igbo"],["ilo","Ilocano"],["id","Indonesian"],["ga","Irish"],["it","Italian"],["ja","Japanese"],["jw","Javanese"],["kn","Kannada"],["kk","Kazakh"],["km","Khmer"],["rw","Kinyarwanda"],["gom","Konkani"],["ko","Korean"],["kri","Krio"],["ku","Kurdish"],["ky","Kyrgyz"],["lo","Lao"],["la","Latin"],["lv","Latvian"],["ln","Lingala"],["lt","Lithuanian"],["lg","Luganda"],["lb","Luxembourgish"],["mk","Macedonian"],["mai","Maithili"],["mg","Malagasy"],["ms","Malay"],["ml","Malayalam"],["mt","Maltese"],["mi","Maori"],["mr","Marathi"],["mni-Mtei","Meiteilon (Manipuri)"],["lus","Mizo"],["mn","Mongolian"],["my","Myanmar (Burmese)"],["ne","Nepali"],["no","Norwegian"],["ny","Nyanja"],["or","Odia"],["om","Oromo"],["ps","Pashto"],["fa","Persian"],["pl","Polish"],["pt","Portuguese"],["pa","Punjabi"],["qu","Quechua"],["ro","Romanian"],["ru","Russian"],["sm","Samoan"],["sa","Sanskrit"],["gd","Scots Gaelic"],["nso","Sepedi"],["sr","Serbian"],["st","Sesotho"],["sn","Shona"],["sd","Sindhi"],["si","Sinhala"],["sk","Slovak"],["sl","Slovenian"],["so","Somali"],["es","Spanish"],["su","Sundanese"],["sw","Swahili"],["sv","Swedish"],["tg","Tajik"],["ta","Tamil"],["tt","Tatar"],["te","Telugu"],["th","Thai"],["ti","Tigrinya"],["ts","Tsonga"],["tr","Turkish"],["tk","Turkmen"],["ak","Twi"],["uk","Ukrainian"],["ur","Urdu"],["ug","Uyghur"],["uz","Uzbek"],["vi","Vietnamese"],["cy","Welsh"],["xh","Xhosa"],["yi","Yiddish"],["yo","Yoruba"],["zu","Zulu"]];
   const bar = document.createElement("div");
-  bar.id = "maxchess-language-bar";
-  bar.innerHTML = '<label for="maxchess-language-select">Language / Idioma</label><select id="maxchess-language-select"><option value="en">English</option><option value="es">Español</option></select>';
+  bar.id = "maxchess-global-language";
+  bar.innerHTML = '<span class="mc-language-label">🌐 MaxChess language</span><select aria-label="Choose website language" id="mc-language-select"><option value="af">Afrikaans</option><option value="sq">Albanian</option><option value="am">Amharic</option><option value="ar">Arabic</option><option value="hy">Armenian</option><option value="as">Assamese</option><option value="ay">Aymara</option><option value="az">Azerbaijani</option><option value="bm">Bambara</option><option value="eu">Basque</option><option value="be">Belarusian</option><option value="bn">Bengali</option><option value="bho">Bhojpuri</option><option value="bs">Bosnian</option><option value="bg">Bulgarian</option><option value="ca">Catalan</option><option value="ceb">Cebuano</option><option value="zh-CN">Chinese (Simplified)</option><option value="zh-TW">Chinese (Traditional)</option><option value="co">Corsican</option><option value="hr">Croatian</option><option value="cs">Czech</option><option value="da">Danish</option><option value="dv">Dhivehi</option><option value="doi">Dogri</option><option value="nl">Dutch</option><option value="en">English</option><option value="eo">Esperanto</option><option value="et">Estonian</option><option value="ee">Ewe</option><option value="tl">Filipino</option><option value="fi">Finnish</option><option value="fr">French</option><option value="fy">Frisian</option><option value="gl">Galician</option><option value="ka">Georgian</option><option value="de">German</option><option value="el">Greek</option><option value="gn">Guarani</option><option value="gu">Gujarati</option><option value="ht">Haitian Creole</option><option value="ha">Hausa</option><option value="haw">Hawaiian</option><option value="he">Hebrew</option><option value="hi">Hindi</option><option value="hmn">Hmong</option><option value="hu">Hungarian</option><option value="is">Icelandic</option><option value="ig">Igbo</option><option value="ilo">Ilocano</option><option value="id">Indonesian</option><option value="ga">Irish</option><option value="it">Italian</option><option value="ja">Japanese</option><option value="jw">Javanese</option><option value="kn">Kannada</option><option value="kk">Kazakh</option><option value="km">Khmer</option><option value="rw">Kinyarwanda</option><option value="gom">Konkani</option><option value="ko">Korean</option><option value="kri">Krio</option><option value="ku">Kurdish</option><option value="ky">Kyrgyz</option><option value="lo">Lao</option><option value="la">Latin</option><option value="lv">Latvian</option><option value="ln">Lingala</option><option value="lt">Lithuanian</option><option value="lg">Luganda</option><option value="lb">Luxembourgish</option><option value="mk">Macedonian</option><option value="mai">Maithili</option><option value="mg">Malagasy</option><option value="ms">Malay</option><option value="ml">Malayalam</option><option value="mt">Maltese</option><option value="mi">Maori</option><option value="mr">Marathi</option><option value="mni-Mtei">Meiteilon (Manipuri)</option><option value="lus">Mizo</option><option value="mn">Mongolian</option><option value="my">Myanmar (Burmese)</option><option value="ne">Nepali</option><option value="no">Norwegian</option><option value="ny">Nyanja</option><option value="or">Odia</option><option value="om">Oromo</option><option value="ps">Pashto</option><option value="fa">Persian</option><option value="pl">Polish</option><option value="pt">Portuguese</option><option value="pa">Punjabi</option><option value="qu">Quechua</option><option value="ro">Romanian</option><option value="ru">Russian</option><option value="sm">Samoan</option><option value="sa">Sanskrit</option><option value="gd">Scots Gaelic</option><option value="nso">Sepedi</option><option value="sr">Serbian</option><option value="st">Sesotho</option><option value="sn">Shona</option><option value="sd">Sindhi</option><option value="si">Sinhala</option><option value="sk">Slovak</option><option value="sl">Slovenian</option><option value="so">Somali</option><option value="es">Spanish</option><option value="su">Sundanese</option><option value="sw">Swahili</option><option value="sv">Swedish</option><option value="tg">Tajik</option><option value="ta">Tamil</option><option value="tt">Tatar</option><option value="te">Telugu</option><option value="th">Thai</option><option value="ti">Tigrinya</option><option value="ts">Tsonga</option><option value="tr">Turkish</option><option value="tk">Turkmen</option><option value="ak">Twi</option><option value="uk">Ukrainian</option><option value="ur">Urdu</option><option value="ug">Uyghur</option><option value="uz">Uzbek</option><option value="vi">Vietnamese</option><option value="cy">Welsh</option><option value="xh">Xhosa</option><option value="yi">Yiddish</option><option value="yo">Yoruba</option><option value="zu">Zulu</option></select>';
   const style = document.createElement("style");
-  style.textContent = "#maxchess-language-bar{display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:8px 0;font:600 13px system-ui;color:inherit}#maxchess-language-bar select{font:inherit;padding:7px 10px;border-radius:8px;background:#172536;color:inherit;border:1px solid #8c713b}";
+  style.textContent = '#maxchess-global-language{box-sizing:border-box;position:sticky;top:0;z-index:2147483000;display:flex;justify-content:flex-end;align-items:center;gap:9px;flex-wrap:wrap;padding:7px max(12px,env(safe-area-inset-right)) 7px max(12px,env(safe-area-inset-left));background:#091321;color:#f5f7fb;border-bottom:1px solid #53647a;font:600 13px/1.35 system-ui,-apple-system,sans-serif}#maxchess-global-language .mc-language-label{letter-spacing:.02em}#maxchess-global-language select{max-width:min(65vw,260px);min-width:145px;padding:7px 10px;border:1px solid #b58a35;border-radius:8px;background:#172536;color:#fff;font:inherit}#maxchess-global-language select:focus-visible{outline:3px solid #75bfff;outline-offset:2px}';
   document.head.appendChild(style);
-  const root = document.querySelector("main") || document.body;
-  root.insertBefore(bar, root.firstChild);
-  const select = bar.querySelector("select");
-  let lang = "en";
-  try { lang = localStorage.getItem("maxchess_language") || "en"; } catch (_) {}
-  function translate() {
-    document.documentElement.lang = lang;
-    document.title = lang === "es" ? (es[document.title] || document.title) : document.title;
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-    let node;
-    while ((node = walker.nextNode())) {
-      if (bar.contains(node.parentElement)) continue;
-      if (!originalText.has(node)) originalText.set(node, node.nodeValue);
-      const source = originalText.get(node);
-      const trimmed = source.trim();
-      if (!trimmed) continue;
-      const translated = lang === "es" ? (es[trimmed] || source) : source;
-      if (node.nodeValue !== translated) node.nodeValue = translated;
+  const originalUrl = () => {
+    const url = new URL(window.location.href);
+    if (url.hostname.endsWith(".translate.goog")) {
+      url.hostname = "themaxchessss.github.io";
+      url.protocol = "https:";
+      ["_x_tr_sl","_x_tr_tl","_x_tr_hl","_x_tr_pto","_x_tr_pt"].forEach(k => url.searchParams.delete(k));
+      return url.toString();
     }
-    root.querySelectorAll("input,textarea,button,[aria-label],label").forEach(el => {
-      ["placeholder","aria-label","title"].forEach(attr => {
-        if (!el.hasAttribute(attr)) return;
-        let saved = originalAttrs.get(el); if (!saved) { saved = {}; originalAttrs.set(el,saved); }
-        if (!(attr in saved)) saved[attr] = el.getAttribute(attr);
-        const value = saved[attr]; el.setAttribute(attr, lang === "es" ? (es[value] || value) : value);
-      });
-    });
-  }
-  select.value = lang;
+    if (url.hostname === "translate.google.com" && url.pathname.startsWith("/translate")) {
+      const u = url.searchParams.get("u");
+      if (u) return u;
+    }
+    return url.toString();
+  };
+  const select = bar.querySelector("select");
+  const current = new URL(window.location.href);
+  let chosen = current.searchParams.get("_x_tr_tl") || "";
+  if (!chosen && current.hostname.endsWith(".translate.goog")) chosen = "en";
+  if (!chosen) { try { chosen = localStorage.getItem("maxchess_site_language") || "en"; } catch (_) { chosen = "en"; } }
+  if (!languages.some(([code]) => code === chosen)) chosen = "en";
+  select.value = chosen;
   select.addEventListener("change", () => {
-    lang = select.value;
-    try { localStorage.setItem("maxchess_language", lang); } catch (_) {}
-    translate();
+    const target = select.value;
+    try { localStorage.setItem("maxchess_site_language", target); } catch (_) {}
+    const source = originalUrl();
+    if (target === "en") { window.location.href = source; return; }
+    const translateUrl = "https://translate.google.com/translate?sl=auto&tl=" + encodeURIComponent(target) + "&u=" + encodeURIComponent(source);
+    window.location.href = translateUrl;
   });
-  translate();
-  new MutationObserver(() => translate()).observe(root,{childList:true,subtree:true,characterData:true});
+  const anchor = document.body.firstElementChild;
+  if (anchor) document.body.insertBefore(bar, anchor); else document.body.appendChild(bar);
 })();

@@ -205,4 +205,5 @@ finishOwnerVerification().then(refresh).catch(e=>{console.error(e);status('owner
 poller=setInterval(()=>{if(document.visibilityState==='visible'&&selectedGame)renderSpectatorChat()},7000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')loadPublicGames()});
 })();
-</script></body></html>
+</script><script src="/maxchess-language.js"></script>
+</body></html>

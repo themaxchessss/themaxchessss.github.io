@@ -100,4 +100,5 @@ db.auth.onAuthStateChange(()=>setTimeout(()=>load().catch(()=>{}),0));
 load().catch(e=>{$('accountState').textContent=e?.message||'Could not connect to MaxChess.'});
 })();
 </script>
+<script src="./maxchess-language.js"></script>
 </body></html>

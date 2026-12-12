@@ -141,6 +141,9 @@
     translateTree(document.body);
     const selector = document.getElementById("mc-language-select");
     if (selector && selector.value !== currentLanguage) selector.value = currentLanguage;
+    const pickerLabel = document.querySelector("#maxchess-global-language .mc-language-label");
+    if (pickerLabel) pickerLabel.textContent = "🌐 " + (currentLanguage === "en" ? "MaxChess language" : (MESSAGES[currentLanguage] || {})["MaxChess language"] || "MaxChess language");
+    if (selector) selector.setAttribute("aria-label", currentLanguage === "es-MX" ? "Elige un idioma" : currentLanguage === "fr" ? "Choisir une langue" : "Choose a language");
     try { localStorage.setItem("maxchess_site_language", currentLanguage); } catch (_) {}
     window.dispatchEvent(new CustomEvent("maxchess:languagechange", { detail: { language: currentLanguage } }));
   }

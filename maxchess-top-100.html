@@ -116,4 +116,5 @@ if(fen.length>=5&&(!/^\d+$/.test(fen[4])||Number(fen[4])<0))errors.push('Halfmov
 if(fen.length>=6&&(!/^\d+$/.test(fen[5])||Number(fen[5])<1))errors.push('Fullmove number must be a positive integer.');
 $('fenResult').textContent=errors.length?'Check these issues: '+errors.join(' '):'Basic FEN structure looks valid. This checker does not verify full chess legality.'};
 })();
-</script></body></html>
+</script><script src="/maxchess-language.js"></script>
+</body></html>

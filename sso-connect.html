@@ -14,4 +14,5 @@ window.opener.postMessage({type:'MAXCHESS_SSO_SESSION',state:PARENT_STATE,access
 }catch(e){status.textContent=e.message||'Could not finish sign-in.';button.disabled=false}}
 button.addEventListener('click',async()=>{button.disabled=true;status.textContent='Opening Lichess…';try{const verifier=random(48),state=random(24),challenge=await digest(verifier);sessionStorage.setItem('ib_mc_verifier',verifier);sessionStorage.setItem('ib_mc_state',state);const u=new window.URL('https://lichess.org/oauth');u.search=new URLSearchParams({response_type:'code',client_id:SITE,redirect_uri:REDIRECT,code_challenge_method:'S256',code_challenge:challenge,state,scope:'preference:read'}).toString();location.assign(u.toString())}catch(e){status.textContent='Could not start sign-in. Try again.';button.disabled=false}});
 await finish()})();
-</script></body></html>
+</script><script src="/maxchess-language.js"></script>
+</body></html>

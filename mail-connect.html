@@ -9,4 +9,5 @@ async function send(){status.textContent='Checking your MaxChess account…';con
 retry.addEventListener('click',()=>send().catch(e=>status.textContent=e.message||'Could not check sign-in.'));
 send().catch(e=>{status.textContent=e.message||'Could not connect.';retry.hidden=false;});
 })();
-</script></body></html>
+</script><script src="/maxchess-language.js"></script>
+</body></html>

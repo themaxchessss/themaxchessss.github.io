@@ -29,7 +29,6 @@
     "Press the matching player's move button after they move. Their clock stops, their increment is added, and the opponent's clock starts. When opened beside a supported MaxChess game, legal moves can switch the clock automatically.":"Pulsa el botón del jugador correspondiente después de mover. Su reloj se detiene, se añade el incremento y comienza el reloj del oponente. En una partida compatible de MaxChess, los movimientos legales pueden cambiar el reloj automáticamente.",
     "MaxChess Player Count":"Cantidad de jugadores de MaxChess","Players online":"Jugadores conectados","Refresh":"Actualizar",
     "Player count updated.":"Cantidad de jugadores actualizada.","Player count is temporarily unavailable. Please try again.":"La cantidad de jugadores no está disponible temporalmente. Inténtalo de nuevo."
-  };
     "Players registered on MaxChess":"Jugadores registrados en MaxChess","Loading player count…":"Cargando cantidad de jugadores…","Refresh count":"Actualizar cantidad","Back to MaxChess":"Volver a MaxChess","This counts registered accounts, not people currently online. Updates automatically every 60 seconds.":"Esto cuenta cuentas registradas, no personas conectadas ahora. Se actualiza automáticamente cada 60 segundos.",
     "Player Universe":"Universo de jugadores","Community":"Comunidad","YOUR CHESS JOURNEY":"TU CAMINO EN EL AJEDREZ","Achievements":"Logros",
     "A collection of milestones earned by playing, making friends, joining tournaments and contributing to MaxChess. No purchases are needed.":"Una colección de metas que consigues al jugar, hacer amigos, participar en torneos y contribuir a MaxChess. No necesitas comprar nada.",
@@ -57,6 +56,7 @@
     "Post-Game Interview":"Entrevista después de la partida","A private reflection after a game. Your answers stay in this browser and are not published.":"Una reflexión privada después de una partida. Tus respuestas permanecen en este navegador y no se publican.",
     "What was your plan during the game?":"¿Cuál era tu plan durante la partida?","My plan was…":"Mi plan era…","Which moment changed the game?":"¿Qué momento cambió la partida?","The turning point was…":"El momento decisivo fue…","What will you try differently next time?":"¿Qué intentarás hacer diferente la próxima vez?","Next time I will…":"La próxima vez…","Save reflection":"Guardar reflexión","No reflections saved yet.":"Todavía no hay reflexiones guardadas.",
     "All scores and practice progress on this page are stored in your browser only. They do not change your MaxChess rating or upload your answers.":"Todas las puntuaciones y el progreso de esta página se guardan solo en tu navegador. No cambian tu clasificación de MaxChess ni suben tus respuestas."
+  };
   const originalText = new WeakMap(), originalAttrs = new WeakMap();
   const bar = document.createElement("div");
   bar.id = "maxchess-language-bar";

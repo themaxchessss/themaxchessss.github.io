@@ -1,4 +1,4 @@
-const CACHE_NAME = "maxchess-shell-v53";
+const CACHE_NAME = "maxchess-shell-v54";
 const SHELL = [
   "./",
   "./index.html",
@@ -37,6 +37,7 @@ const SHELL = [
   "./privacy.html",
   "./terms.html",
   "./maxchess-clock-bridge.js",
+  "./maxchess-language.js",
   "./owner-newsletter-booklet.js"
 ];
 self.addEventListener("install", event => {

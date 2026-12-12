@@ -116,7 +116,30 @@
 </div>
 <p class="muted"><b>Remember:</b> opposition is a tool, not an automatic win. Before advancing a pawn, calculate whether your king can reach the key squares.</p>
 </section>
-<footer class="muted">MaxChess is free. Nothing here changes your rating or affects game results.</footer>
+<footer class="muted">MaxChess is free. Nothing here changes your rating or affects game results.
+<section class="panel" id="rookEndgameLesson" aria-labelledby="rookEndgameTitle">
+<div class="tag">ENDGAME CHALLENGE TRAINING · ROOK ENDGAMES</div>
+<h2 id="rookEndgameTitle">♜ Rook endgames: get behind the passed pawn</h2>
+<p>A <b>passed pawn</b> has no opposing pawn that can stop it by capturing it or blocking its route. It can become a major threat, but it still needs careful support from your pieces.</p>
+<div class="grid">
+ <article class="card"><h3>Support your passer</h3><p>A useful rook-endgame principle is to place your rook behind your passed pawn. From there, it can help the pawn advance while staying active.</p></article>
+ <article class="card"><h3>Keep your rook active</h3><p>Do not focus only on pushing the pawn. Check whether your rook can give useful checks, attack targets, or stop the opponent's king from helping.</p></article>
+ <article class="card"><h3>Bring your king closer</h3><p>In many endgames, the king becomes a strong piece. Walk it toward the action while checking that your pawn and rook remain safe.</p></article>
+</div>
+<div class="card">
+ <h3>Endgame challenge: where should the rook go?</h3>
+ <p>Your passed pawn is advancing on the e-file. Your rook can move to a useful square on that same file. Which plan is a strong general rule?</p>
+ <div id="rookEndgameChoices">
+  <button class="answer" type="button" data-rook-endgame-answer="0">Place the rook behind the passed pawn.</button>
+  <button class="answer" type="button" data-rook-endgame-answer="1">Put the rook in front of your own pawn and block it.</button>
+  <button class="answer" type="button" data-rook-endgame-answer="2">Move the rook away from the pawn and stop considering it.</button>
+ </div>
+ <p id="rookEndgameFeedback" class="feedback" role="status" aria-live="polite">Choose the strongest general plan.</p>
+ <button class="secondary" id="rookEndgameReset" type="button">Try again</button>
+</div>
+<p class="muted"><b>Remember:</b> “rook behind the passed pawn” is a guiding principle, not a forced move. Calculate checks, captures, king activity, and promotion races before choosing your move.</p>
+</section>
+</footer>
 </main>
 <script>
 (function(){
@@ -259,6 +282,21 @@ oppositionChoices.querySelectorAll('[data-opposition-answer]').forEach(btn=>btn.
   :'Not quite. In direct opposition, the player who is not to move has the opposition. Here that is Black.';
 }));
 $('oppositionReset').addEventListener('click',resetOppositionLesson);
+
+const rookEndgameChoices=$('rookEndgameChoices');
+function resetRookEndgameLesson(){
+ rookEndgameChoices.querySelectorAll('[data-rook-endgame-answer]').forEach(btn=>{btn.disabled=false;btn.setAttribute('aria-pressed','false');});
+ $('rookEndgameFeedback').textContent='Choose the strongest general plan.';
+}
+rookEndgameChoices.querySelectorAll('[data-rook-endgame-answer]').forEach(btn=>btn.addEventListener('click',()=>{
+ const correct=btn.dataset.rookEndgameAnswer==='0';
+ rookEndgameChoices.querySelectorAll('[data-rook-endgame-answer]').forEach(option=>{option.disabled=true;option.setAttribute('aria-pressed',option===btn?'true':'false');});
+ $('rookEndgameFeedback').textContent=correct
+  ?'Correct. A rook behind the passed pawn can support its advance and stay active. Always check the concrete position before committing.'
+  :'Not quite. A rook is often most useful behind the passed pawn, where it can support the advance. Then calculate the opponent’s checks and threats.';
+}));
+$('rookEndgameReset').addEventListener('click',resetRookEndgameLesson);
+
 $('refreshReviews').addEventListener('click',renderMistakes);
 renderMistakes();renderBestScore();showQuestion();
 })();

@@ -10,8 +10,8 @@
 </style>
 </head>
 <body><main>
-<nav><a href="./training-planner.html">← Daily Training Planner</a> · <a href="./">MaxChess</a></nav>
-<header class="panel"><div class="tag">FREE CHESS IMPROVEMENT</div><h1>♟ Mistake School</h1><p class="muted">Turn reviewed games into useful lessons. Then check your chess knowledge with the Chess IQ Test. Your review history and quiz result stay in this browser.</p></header>
+<nav><a id="navPlanner" href="./training-planner.html">← Daily Training Planner</a> · <a href="./">MaxChess</a> · <label for="pageLanguage">Language / Idioma / Langue</label> <select id="pageLanguage" aria-label="Choose page language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option></select></nav>
+<header class="panel"><div class="tag" id="pageTag">FREE CHESS IMPROVEMENT</div><h1 id="pageTitle">♟ Mistake School</h1><p class="muted" id="pageIntro">Turn reviewed games into useful lessons. Then check your chess knowledge with the Chess IQ Test. Your review history and quiz result stay in this browser.</p></header>
 <section class="panel" aria-labelledby="mistakesTitle">
 <h2 id="mistakesTitle">Learn from your mistakes</h2>
 <p class="muted">This reads games already saved by MaxChess Game Review on this device. It does not upload your games.</p>
@@ -143,6 +143,21 @@
 <script>
 (function(){
 'use strict';
+const PAGE_LANGS={
+ en:{navPlanner:'← Daily Training Planner',pageTag:'FREE CHESS IMPROVEMENT',pageTitle:'♟ Mistake School',pageIntro:'Turn reviewed games into useful lessons. Then check your chess knowledge with the Chess IQ Test. Your review history and quiz result stay in this browser.',mistakesTitle:'Learn from your mistakes',mistakesIntro:'This reads games already saved by MaxChess Game Review on this device. It does not upload your games.',savedReviews:'Saved reviews',mistakeCount:'Mistakes and blunders',refresh:'Refresh saved reviews',iqTitle:'♛ Chess IQ Test',iqIntro:'A friendly chess knowledge check—not a psychological IQ test, chess rating, or official assessment. Read each question and choose the best answer. You can take it again anytime.',next:'Next question',seeResult:'See my result',restart:'Restart test',zwischenzugTitle:'⚡ Zwischenzug: the in-between move',pinTitle:'📌 Pins: when moving a piece is dangerous',doubleTitle:'♔ Double check: two attackers at once',oppositionTitle:'♔ The opposition: take the key squares',rookTitle:'♜ Rook endgames: get behind the passed pawn',tryAgain:'Try again'},
+ es:{navPlanner:'← Planificador de entrenamiento diario',pageTag:'MEJORA DE AJEDREZ GRATIS',pageTitle:'♟ Escuela de Errores',pageIntro:'Convierte las partidas revisadas en lecciones útiles. Después, comprueba tus conocimientos con el Test de IQ Ajedrecístico. Tu historial y resultado se guardan en este navegador.',mistakesTitle:'Aprende de tus errores',mistakesIntro:'Aquí aparecen las partidas guardadas por MaxChess Game Review en este dispositivo. Tus partidas no se suben.',savedReviews:'Revisiones guardadas',mistakeCount:'Errores y graves errores',refresh:'Actualizar revisiones',iqTitle:'♛ Test de IQ Ajedrecístico',iqIntro:'Una prueba amistosa de conocimientos de ajedrez; no es una prueba psicológica de IQ, una puntuación ni una evaluación oficial. Lee cada pregunta y elige la mejor respuesta. Puedes repetirla cuando quieras.',next:'Pregunta siguiente',seeResult:'Ver mi resultado',restart:'Reiniciar prueba',zwischenzugTitle:'⚡ Zwischenzug: la jugada intermedia',pinTitle:'📌 Clavadas: cuando mover una pieza es peligroso',doubleTitle:'♔ Jaque doble: dos atacantes a la vez',oppositionTitle:'♔ La oposición: controla las casillas clave',rookTitle:'♜ Finales de torre: coloca la torre detrás del peón pasado',tryAgain:'Intentar de nuevo'},
+ fr:{navPlanner:'← Planificateur d’entraînement quotidien',pageTag:'PROGRESSION AUX ÉCHECS GRATUITE',pageTitle:'♟ École des erreurs',pageIntro:'Transforme les parties analysées en leçons utiles. Teste ensuite tes connaissances avec le test de connaissances aux échecs. Ton historique et ton résultat restent dans ce navigateur.',mistakesTitle:'Apprendre de ses erreurs',mistakesIntro:'Cette page lit les parties déjà enregistrées par MaxChess Game Review sur cet appareil. Tes parties ne sont pas envoyées.',savedReviews:'Analyses enregistrées',mistakeCount:'Erreurs et grosses fautes',refresh:'Actualiser les analyses',iqTitle:'♛ Test de connaissances aux échecs',iqIntro:'Un petit test de connaissances aux échecs, pas un test de QI psychologique, un classement ou une évaluation officielle. Lis chaque question et choisis la meilleure réponse. Tu peux recommencer à tout moment.',next:'Question suivante',seeResult:'Voir mon résultat',restart:'Recommencer le test',zwischenzugTitle:'⚡ Zwischenzug : le coup intermédiaire',pinTitle:'📌 Clouages : quand déplacer une pièce est dangereux',doubleTitle:'♔ Échec double : deux attaquants à la fois',oppositionTitle:'♔ L’opposition : contrôler les cases clés',rookTitle:'♜ Finales de tours : placer la tour derrière le pion passé',tryAgain:'Réessayer'}
+};
+function applyPageLanguage(lang){
+ const t=PAGE_LANGS[lang]||PAGE_LANGS.en;
+ document.documentElement.lang=lang;
+ Object.entries({navPlanner:'navPlanner',pageTag:'pageTag',pageTitle:'pageTitle',pageIntro:'pageIntro',mistakesTitle:'mistakesTitle',mistakesIntro:'mistakesIntro',iqTitle:'iqTitle',iqIntro:'iqIntro',zwischenzugTitle:'zwischenzugTitle',pinTitle:'pinTitle',doubleCheckTitle:'doubleTitle',oppositionTitle:'oppositionTitle',rookEndgameTitle:'rookTitle'}).forEach(([id,key])=>{const el=$(id);if(el)el.textContent=t[key];});
+ const labels={refreshReviews:'refresh',nextQuestion: $('nextQuestion').disabled&&$('questionNumber').textContent==='TEST COMPLETE'?'seeResult':'next',restartQuiz:'restart'};
+ Object.entries(labels).forEach(([id,key])=>{const el=$(id);if(el)el.textContent=t[key];});
+ document.querySelectorAll('.card button.secondary').forEach(el=>{if(el.id.endsWith('Reset'))el.textContent=t.tryAgain;});
+ $('pageLanguage').value=lang;
+ try{localStorage.setItem('maxchess_mistake_school_language',lang);}catch(_){}
+}
 const STORE='maxchess_game_reviews_v1';
 const QUIZ_STORE='maxchess_chess_iq_best_v1';
 const $=id=>document.getElementById(id);
@@ -298,6 +313,9 @@ $('rookEndgameReset').addEventListener('click',resetRookEndgameLesson);
 
 $('refreshReviews').addEventListener('click',renderMistakes);
 renderMistakes();renderBestScore();showQuestion();
+let savedLanguage='en';try{savedLanguage=localStorage.getItem('maxchess_mistake_school_language')||'en';}catch(_){}
+applyPageLanguage(savedLanguage);
+$('pageLanguage').addEventListener('change',event=>applyPageLanguage(event.target.value));
 })();
 </script>
 </body></html>

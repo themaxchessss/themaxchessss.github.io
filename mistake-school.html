@@ -138,6 +138,28 @@
 </div>
 <p class="muted"><b>Remember:</b> “rook behind the passed pawn” is a guiding principle, not a forced move. Calculate checks, captures, king activity, and promotion races before choosing your move.</p>
 </section>
+<section class="panel" id="removeDefenderLesson" aria-labelledby="removeDefenderTitle">
+<div class="tag">TACTICAL LESSON · DEFLECTION</div>
+<h2 id="removeDefenderTitle">🎯 Remove the defender: make one piece do too much</h2>
+<p>A defender protects another piece or an important square. Sometimes one defender has several jobs. A <b>deflection</b> tries to distract or draw that defender away so a second target becomes vulnerable.</p>
+<div class="grid">
+ <article class="card"><h3>1. Find the defender</h3><p>Look for a piece protecting more than one target. Do not assume it is overloaded until you check every line and capture.</p></article>
+ <article class="card"><h3>2. Look for a forcing move</h3><p>A check, capture, or direct threat may force the defender to leave one of its duties.</p></article>
+ <article class="card"><h3>3. Calculate the reply</h3><p>After the defender moves, verify that the target really is loose. Your opponent may have another defender or a counter-threat.</p></article>
+</div>
+<div class="card">
+ <h3>Practice: what should you examine?</h3>
+ <p>A queen protects a rook and also guards a back-rank checkmate square. You notice a forcing check that might pull the queen away. What is the best next step?</p>
+ <div id="removeDefenderChoices">
+  <button class="answer" type="button" data-defender-answer="0">Play the check without calculating because checks are always best.</button>
+  <button class="answer" type="button" data-defender-answer="1">Calculate the king's legal replies, then see whether the queen must abandon one duty and whether the rook is actually safe to take.</button>
+  <button class="answer" type="button" data-defender-answer="2">Assume the queen cannot protect two things at once.</button>
+ </div>
+ <p id="removeDefenderFeedback" class="feedback" role="status" aria-live="polite">Choose the most accurate plan.</p>
+ <button class="secondary" id="removeDefenderReset" type="button">Try again</button>
+</div>
+<p class="muted"><b>Remember:</b> a tactical idea is only sound if the full line works. Count defenders, attackers, checks, and your opponent's strongest reply.</p>
+</section>
 <footer class="muted">MaxChess is free. Nothing here changes your rating or affects game results.</footer>
 </main>
 <script>
@@ -310,6 +332,20 @@ rookEndgameChoices.querySelectorAll('[data-rook-endgame-answer]').forEach(btn=>b
   :'Not quite. A rook is often most useful behind the passed pawn, where it can support the advance. Then calculate the opponent’s checks and threats.';
 }));
 $('rookEndgameReset').addEventListener('click',resetRookEndgameLesson);
+
+const defenderChoices=$('removeDefenderChoices');
+function resetRemoveDefenderLesson(){
+ defenderChoices.querySelectorAll('[data-defender-answer]').forEach(btn=>{btn.disabled=false;btn.setAttribute('aria-pressed','false');});
+ $('removeDefenderFeedback').textContent='Choose the most accurate plan.';
+}
+defenderChoices.querySelectorAll('[data-defender-answer]').forEach(btn=>btn.addEventListener('click',()=>{
+ const correct=btn.dataset.defenderAnswer==='1';
+ defenderChoices.querySelectorAll('[data-defender-answer]').forEach(option=>{option.disabled=true;option.setAttribute('aria-pressed',option===btn?'true':'false');});
+ $('removeDefenderFeedback').textContent=correct
+  ?'Correct. Calculate the check first, then verify whether the queen is forced away and whether the rook can safely be won.'
+  :'Not quite. A check is not automatically good, and a queen may have another way to defend. Calculate the replies and recheck the target.';
+}));
+$('removeDefenderReset').addEventListener('click',resetRemoveDefenderLesson);
 
 $('refreshReviews').addEventListener('click',renderMistakes);
 renderMistakes();renderBestScore();showQuestion();

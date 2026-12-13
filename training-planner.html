@@ -368,6 +368,31 @@ main { width:min(980px, calc(100% - 32px)); min-width:0; }
 </div>
 <p class="lesson-feedback" data-quiz-feedback role="status" aria-live="polite"></p>
 </div>
+
+<article class="lesson-card">
+<div class="lesson-kicker">LESSON 13 · SPECIAL PAWN MOVE</div>
+<h3>En passant: the one-move pawn capture</h3>
+<p><b>En passant</b> is a special pawn capture. If an opposing pawn advances two squares from its starting square and finishes beside your pawn, you may capture it as though it had moved only one square.</p>
+<div class="lesson-example"><b>Example:</b> White has a pawn on e5. Black plays ...d7–d5, landing beside it. White may immediately play <b>exd6 e.p.</b>: the white pawn moves from e5 to d6, and the black pawn is removed from d5.</div>
+<div class="lesson-example"><b>Three rules to remember:</b>
+<ol><li>The capturing piece must be a pawn.</li><li>The opposing pawn must just have moved two squares from its starting square and landed beside it.</li><li>The en passant capture must be made immediately on the very next move. If you play something else, the chance is gone.</li></ol>
+<p>As with every chess move, the capture is not legal if it leaves your own king in check.</p></div>
+<div class="lesson-quiz" data-lesson-quiz data-success="Correct! The capture must happen immediately after the opposing pawn's two-square advance. White's pawn moves to d6 and removes the pawn on d5." data-hint="En passant is available only on the move immediately after the opposing pawn advances two squares.">
+<p><b>Try it 1:</b> White has a pawn on e5. Black just played ...d7–d5. What may White do right now?</p>
+<div class="lesson-choices">
+<button class="secondary" type="button" data-quiz-option data-correct="true" aria-pressed="false">Play exd6 en passant, if it does not expose the white king to check</button>
+<button class="secondary" type="button" data-quiz-option data-correct="false" aria-pressed="false">Capture the pawn on d5 with any piece at any later time</button>
+<button class="secondary" type="button" data-quiz-option data-correct="false" aria-pressed="false">Move the white king to d6</button>
+</div><p class="lesson-feedback" data-quiz-feedback role="status" aria-live="polite"></p></div>
+<div class="lesson-quiz" data-lesson-quiz data-success="Exactly. If White makes another move first, the en passant opportunity disappears." data-hint="The special capture is available for one move only.">
+<p><b>Try it 2:</b> After ...d7–d5, White plays 1. Nf3 instead. Can White capture en passant on the following move?</p>
+<div class="lesson-choices">
+<button class="secondary" type="button" data-quiz-option data-correct="false" aria-pressed="false">Yes, any time before the pawn moves again</button>
+<button class="secondary" type="button" data-quiz-option data-correct="true" aria-pressed="false">No. The immediate opportunity has passed</button>
+<button class="secondary" type="button" data-quiz-option data-correct="false" aria-pressed="false">Yes, but only with the king</button>
+</div><p class="lesson-feedback" data-quiz-feedback role="status" aria-live="polite"></p></div>
+</article>
+
 </article>
 </div>
 </section>
@@ -917,7 +942,8 @@ main { width:min(980px, calc(100% - 32px)); min-width:0; }
 </div><button class="secondary" id="export">Download my training summary</button></section>
 <footer class="muted">MaxChess is free. Progress is stored only in this browser unless you choose to download it.</footer>
 </main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script>
 /* Interactive Lesson 14 board: chess.js verifies the double-check line and all free-play moves. */
 (function(){
  const root=document.getElementById('doubleCheckTrainer');if(!root)return;
@@ -1369,4 +1395,5 @@ paint();showTime();
   status.textContent='Verified: 1...Kd8 2. Nxa8 are legal moves, and White’s knight captures the queen.';
  }catch(error){status.textContent='Example check unavailable: '+error.message;}
 })();
+</script>
 <script src="./maxchess-language.js"></script>

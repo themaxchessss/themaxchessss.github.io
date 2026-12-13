@@ -638,6 +638,11 @@ html,body{background:var(--bg)!important;color:var(--text)}
 a{color:#8eb8ed}
 @media(max-width:700px){.topbar{background:#0d1524!important}.mc-desk-board{border-width:3px!important}}
 </style>
+<style id="maxchess-lichess-broadcast-connector">
+.lichess-viewer{margin-top:12px;border:1px solid #40566f;border-radius:6px;overflow:hidden;background:#05080e}
+.lichess-viewer iframe{display:block;width:100%;height:min(78vh,900px);min-height:520px;border:0;background:#05080e}
+@media(max-width:560px){.lichess-viewer iframe{height:72vh;min-height:430px}}
+</style>
 </head>
 <body>
 <div class="goldline"></div>
@@ -729,6 +734,35 @@ a{color:#8eb8ed}
  <div class="broadcast-tools"><label for="cycleSeconds">OBS board rotation<select id="cycleSeconds"><option value="0">Off — selected board only</option><option value="15">Every 15 seconds</option><option value="30" selected>Every 30 seconds</option><option value="60">Every 60 seconds</option></select></label></div>
  <div id="connectionStatus" class="status" role="status" aria-live="polite"></div>
  <p class="hint">MaxChess reads the public JSON feed from LiveChess Cloud. This is a community-observed feed format rather than a published DGT developer API. If DGT changes the feed or blocks browser requests, the connection will show an error instead of pretending to be live.</p>
+</section>
+<section class="setup" id="lichess-connection">
+ <h2>Connect a Lichess broadcast</h2>
+ <p class="hint">Use this for events published on Lichess, including the K-12 Nationals broadcast format. Paste a specific Lichess round link to show its official live board viewer inside MaxChess.</p>
+ <label for="lichessBroadcastLink">Lichess broadcast round URL</label>
+ <input id="lichessBroadcastLink" type="url" inputmode="url" placeholder="https://lichess.org/broadcast/event-name/round-1/ROUND_ID">
+ <div class="controls">
+  <button id="loadLichessBroadcast" type="button">Load Lichess broadcast</button>
+  <button id="openLichessBroadcast" class="secondary" type="button" disabled>Open on Lichess</button>
+  <button id="clearLichessBroadcast" class="ghost" type="button">Clear viewer</button>
+ </div>
+ <div id="lichessConnectionStatus" class="status" role="status" aria-live="polite">Waiting for a Lichess round link.</div>
+ <div id="lichessBroadcastViewer" class="lichess-viewer" hidden>
+  <iframe id="lichessBroadcastFrame" title="Lichess live tournament broadcast" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+ </div>
+ <p class="hint">This displays the published Lichess broadcast; it does not pair with or control the physical board. The tournament organizer still connects the DGT boards or PGN source to its broadcasting software.</p>
+</section>
+<section class="setup" id="dgt-connection-types">
+ <h2>Other DGT board connection types</h2>
+ <div class="steps">
+  <div class="step"><b>USB / USB-C e-Boards</b><span>Connect the board or tournament board network to a computer running DGT LiveChess. Publish the games to LiveChess Cloud, then use the DGT link above.</span></div>
+  <div class="step"><b>Tournament cable network</b><span>Multiple DGT Tournament e-Boards and Smart Boards can be linked with the DGT tournament cable set. The computer running LiveChess reads the connected boards.</span></div>
+  <div class="step"><b>Older serial e-Boards</b><span>Legacy serial boards need the compatible DGT tournament cabling and serial-to-USB adapter to connect to a modern computer.</span></div>
+  <div class="step"><b>Bluetooth e-Boards</b><span>Use a compatible DGT model and DGT-supported software on a computer or device. For reliable multi-board tournament broadcasts, follow DGT's wired tournament setup guidance.</span></div>
+  <div class="step"><b>Lichess Broadcast</b><span>Boards or PGN feeds can be published through the Lichess broadcast workflow. Paste the round link in the Lichess box above to display that round in MaxChess.</span></div>
+  <div class="step"><b>PGN feed / file</b><span>PGN is a common game-record format used between tournament systems. A direct PGN-feed connector is not enabled in this MaxChess page yet; use a supported DGT Cloud or Lichess round link for now.</span></div>
+ </div>
+ <p class="hint">Important: a normal web page on GitHub Pages cannot directly read a USB, serial, or Bluetooth chessboard by itself. A compatible DGT application or bridge must first publish the games.</p>
+ <p class="hint">Reference guides: <a href="https://www.digitalgametechnology.com/faq/tournament-e-boards/how-to-make-a-tournament-set-up" target="_blank" rel="noopener">DGT tournament setup</a> · <a href="https://lichess.org/broadcast/help" target="_blank" rel="noopener">Lichess Broadcast help</a> · <a href="https://lichess.org/developers#broadcast" target="_blank" rel="noopener">Lichess broadcast embeds</a>.</p>
 </section>
 <div class="footer">MAXCHESS · FREE TO PLAY · Independent tournament display. DGT, LiveChess Cloud, FIDE, US Chess and YouTube are respective third-party names and services; MaxChess is not affiliated with or endorsed by them.</div>
 </main>
@@ -1109,6 +1143,47 @@ window.addEventListener('beforeunload',function(){if(demoClockTimer)clearInterva
 #chessBoard .square .piece{display:block;font-size:.76em!important;line-height:1!important;max-width:100%;max-height:100%;white-space:nowrap;transform:scale(.92);transform-origin:center}
 @media(max-width:560px){#chessBoard .square .piece{font-size:.72em!important;transform:scale(.9)}}
 </style>
+<script id="maxchess-lichess-broadcast-connector-script">
+(function(){
+ 'use strict';
+ var input=document.getElementById('lichessBroadcastLink');
+ var load=document.getElementById('loadLichessBroadcast');
+ var open=document.getElementById('openLichessBroadcast');
+ var clear=document.getElementById('clearLichessBroadcast');
+ var status=document.getElementById('lichessConnectionStatus');
+ var viewer=document.getElementById('lichessBroadcastViewer');
+ var frame=document.getElementById('lichessBroadcastFrame');
+ if(!input||!load||!open||!clear||!status||!viewer||!frame)return;
+ var embedUrl='';
+ function parseBroadcastUrl(raw){
+  var url;
+  try{url=new URL(String(raw||'').trim())}catch(e){return''}
+  if(url.protocol!=='https:'||url.hostname!=='lichess.org')return'';
+  var parts=url.pathname.split('/').filter(Boolean);
+  var slug='',roundId='';
+  if(parts[0]==='broadcast'&&parts.length>=4){
+   slug=parts[1];roundId=parts[3];
+  }else if(parts[0]==='embed'&&parts[1]==='broadcast'&&parts.length>=4){
+   slug=parts[2];roundId=parts[3];
+  }
+  if(!slug||!/^[A-Za-z0-9_-]{6,16}$/.test(roundId))return'';
+  return'https://lichess.org/embed/broadcast/'+encodeURIComponent(slug)+'/'+encodeURIComponent(roundId)+'?theme=brown&bg=dark';
+ }
+ function loadBroadcast(){
+  var next=parseBroadcastUrl(input.value);
+  if(!next){
+   status.textContent='Please paste a full Lichess round URL (not just the tournament overview). Example: https://lichess.org/broadcast/event-name/round-1/ROUND_ID';
+   open.disabled=true;viewer.hidden=true;frame.removeAttribute('src');embedUrl='';return;
+  }
+  embedUrl=next;frame.src=next;viewer.hidden=false;open.disabled=false;
+  status.textContent='Lichess round loaded in the MaxChess viewer. The broadcast content is provided by Lichess.';
+ }
+ load.addEventListener('click',loadBroadcast);
+ input.addEventListener('keydown',function(event){if(event.key==='Enter')loadBroadcast()});
+ open.addEventListener('click',function(){if(embedUrl)window.open(embedUrl,'_blank','noopener,noreferrer')});
+ clear.addEventListener('click',function(){frame.removeAttribute('src');viewer.hidden=true;open.disabled=true;embedUrl='';status.textContent='Viewer cleared.'});
+})();
+</script>
 <script src="/maxchess-language.js"></script>
 </body>
 </html>

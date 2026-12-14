@@ -288,6 +288,31 @@
     }
   }
 
+  function translateKeyedElements(root) {
+    const elements = [];
+    if (root.nodeType === 1 && root.hasAttribute("data-mc-i18n")) elements.push(root);
+    if (root.querySelectorAll) elements.push(...root.querySelectorAll("[data-mc-i18n],[data-mc-i18n-placeholder],[data-mc-i18n-title],[data-mc-i18n-aria-label]"));
+    const dictionary = MESSAGES[currentLanguage] || {};
+    for (const el of elements) {
+      if (el.closest && el.closest("#maxchess-global-language")) continue;
+      if (el.hasAttribute("data-mc-i18n") && el.children.length === 0) {
+        if (!originalText.has(el)) originalText.set(el, el.textContent);
+        const key = el.getAttribute("data-mc-i18n") || originalText.get(el).trim();
+        const fallback = originalText.get(el);
+        el.textContent = currentLanguage === "en" ? fallback : dictionary[key] || fallback;
+      }
+      for (const attr of ["placeholder", "title", "aria-label"]) {
+        const key = el.getAttribute("data-mc-i18n-" + attr);
+        if (key && el.hasAttribute(attr)) {
+          let originals = originalAttrs.get(el);
+          if (!originals) { originals = {}; originalAttrs.set(el, originals); }
+          if (!("keyed-" + attr in originals)) originals["keyed-" + attr] = el.getAttribute(attr);
+          el.setAttribute(attr, currentLanguage === "en" ? originals["keyed-" + attr] : dictionary[key] || originals["keyed-" + attr]);
+        }
+      }
+    }
+  }
+
   function translateTree(root) {
     if (!root) return;
     const doc = root.ownerDocument || document;
@@ -295,6 +320,7 @@
     let node;
     while ((node = walker.nextNode())) translateTextNode(node);
     translateAttributes(root);
+    translateKeyedElements(root);
   }
 
   function applyLanguage(code) {

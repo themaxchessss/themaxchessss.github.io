@@ -1160,14 +1160,14 @@ window.addEventListener('beforeunload',function(){if(demoClockTimer)clearInterva
   try{url=new URL(String(raw||'').trim())}catch(e){return''}
   if(url.protocol!=='https:'||url.hostname!=='lichess.org')return'';
   var parts=url.pathname.split('/').filter(Boolean);
-  var slug='',roundId='';
-  if(parts[0]==='broadcast'&&parts.length>=4){
-   slug=parts[1];roundId=parts[3];
-  }else if(parts[0]==='embed'&&parts[1]==='broadcast'&&parts.length>=4){
-   slug=parts[2];roundId=parts[3];
+  var tournamentSlug='',roundSlug='',roundId='';
+  if(parts[0]==='broadcast'&&parts.length===4){
+   tournamentSlug=parts[1];roundSlug=parts[2];roundId=parts[3];
+  }else if(parts[0]==='embed'&&parts[1]==='broadcast'&&parts.length===5){
+   tournamentSlug=parts[2];roundSlug=parts[3];roundId=parts[4];
   }
-  if(!slug||!/^[A-Za-z0-9_-]{6,16}$/.test(roundId))return'';
-  return'https://lichess.org/embed/broadcast/'+encodeURIComponent(slug)+'/'+encodeURIComponent(roundId)+'?theme=brown&bg=dark';
+  if(!tournamentSlug||!roundSlug||!/^[A-Za-z0-9_-]{8}$/.test(roundId))return'';
+  return'https://lichess.org/embed/broadcast/'+encodeURIComponent(tournamentSlug)+'/'+encodeURIComponent(roundSlug)+'/'+encodeURIComponent(roundId)+'?theme=brown&bg=dark';
  }
  function loadBroadcast(){
   var next=parseBroadcastUrl(input.value);

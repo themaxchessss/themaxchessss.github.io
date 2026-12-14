@@ -246,6 +246,63 @@
   }
 
 
+  // Shared chess/UI vocabulary. Exact page phrases take priority; this glossary
+  // fills common single-word gaps in longer page copy without changing code or notation.
+  const WORD_KEYS = ["play","game","clock","start","pause","reset","white","black","player","move","board","puzzle","lesson","daily","training","online","offline","account","profile","settings","help","save","cancel","close","submit","next","previous","loading","search","language","tournament","analysis","friend","computer","message","send","name","choose","select","time","minutes","seconds","rating","review","challenge","learn","watch","community","event","result","back","home"];
+  const WORDS = {
+    "es-MX":["jugar","partida","reloj","iniciar","pausar","reiniciar","blancas","negras","jugador","movimiento","tablero","problema","lección","diario","entrenamiento","en línea","sin conexión","cuenta","perfil","configuración","ayuda","guardar","cancelar","cerrar","enviar","siguiente","anterior","cargando","buscar","idioma","torneo","análisis","amigo","computadora","mensaje","enviar","nombre","elegir","seleccionar","tiempo","minutos","segundos","clasificación","revisión","desafío","aprender","ver","comunidad","evento","resultado","volver","inicio"],
+    "es":["jugar","partida","reloj","iniciar","pausar","reiniciar","blancas","negras","jugador","movimiento","tablero","problema","lección","diario","entrenamiento","en línea","sin conexión","cuenta","perfil","configuración","ayuda","guardar","cancelar","cerrar","enviar","siguiente","anterior","cargando","buscar","idioma","torneo","análisis","amigo","ordenador","mensaje","enviar","nombre","elegir","seleccionar","tiempo","minutos","segundos","clasificación","revisión","reto","aprender","ver","comunidad","evento","resultado","volver","inicio"],
+    "fr":["jouer","partie","pendule","démarrer","pause","réinitialiser","blancs","noirs","joueur","coup","échiquier","problème","leçon","quotidien","entraînement","en ligne","hors ligne","compte","profil","paramètres","aide","enregistrer","annuler","fermer","envoyer","suivant","précédent","chargement","rechercher","langue","tournoi","analyse","ami","ordinateur","message","envoyer","nom","choisir","sélectionner","temps","minutes","secondes","classement","revoir","défi","apprendre","regarder","communauté","événement","résultat","retour","accueil"],
+    "de":["spielen","Partie","Uhr","Start","Pause","Zurücksetzen","Weiß","Schwarz","Spieler","Zug","Brett","Aufgabe","Lektion","täglich","Training","online","offline","Konto","Profil","Einstellungen","Hilfe","Speichern","Abbrechen","Schließen","Senden","Weiter","Zurück","Laden","Suchen","Sprache","Turnier","Analyse","Freund","Computer","Nachricht","Senden","Name","Wählen","Auswählen","Zeit","Minuten","Sekunden","Wertung","Überprüfung","Herausforderung","Lernen","Ansehen","Community","Ereignis","Ergebnis","Zurück","Startseite"],
+    "it":["gioca","partita","orologio","inizia","pausa","azzera","Bianco","Nero","giocatore","mossa","scacchiera","problema","lezione","giornaliero","allenamento","online","offline","account","profilo","impostazioni","aiuto","salva","annulla","chiudi","invia","successivo","precedente","caricamento","cerca","lingua","torneo","analisi","amico","computer","messaggio","invia","nome","scegli","seleziona","tempo","minuti","secondi","punteggio","revisione","sfida","impara","guarda","comunità","evento","risultato","indietro","home"],
+    "pt-BR":["jogar","partida","relógio","iniciar","pausar","reiniciar","brancas","pretas","jogador","lance","tabuleiro","problema","lição","diário","treinamento","online","offline","conta","perfil","configurações","ajuda","salvar","cancelar","fechar","enviar","próximo","anterior","carregando","pesquisar","idioma","torneio","análise","amigo","computador","mensagem","enviar","nome","escolher","selecionar","tempo","minutos","segundos","classificação","revisão","desafio","aprender","assistir","comunidade","evento","resultado","voltar","início"],
+    "pt":["jogar","partida","relógio","iniciar","pausar","reiniciar","brancas","pretas","jogador","jogada","tabuleiro","problema","lição","diário","treino","online","offline","conta","perfil","definições","ajuda","guardar","cancelar","fechar","enviar","seguinte","anterior","a carregar","pesquisar","idioma","torneio","análise","amigo","computador","mensagem","enviar","nome","escolher","selecionar","tempo","minutos","segundos","classificação","revisão","desafio","aprender","ver","comunidade","evento","resultado","voltar","início"],
+    "nl":["spelen","partij","klok","starten","pauzeren","resetten","wit","zwart","speler","zet","bord","puzzel","les","dagelijks","training","online","offline","account","profiel","instellingen","help","opslaan","annuleren","sluiten","verzenden","volgende","vorige","laden","zoeken","taal","toernooi","analyse","vriend","computer","bericht","verzenden","naam","kiezen","selecteren","tijd","minuten","seconden","waardering","review","uitdaging","leren","kijken","community","evenement","resultaat","terug","home"],
+    "ru":["играть","партия","часы","начать","пауза","сбросить","белые","чёрные","игрок","ход","доска","задача","урок","ежедневно","тренировка","в сети","не в сети","аккаунт","профиль","настройки","помощь","сохранить","отмена","закрыть","отправить","далее","назад","загрузка","поиск","язык","турнир","анализ","друг","компьютер","сообщение","отправить","имя","выбрать","выбрать","время","минуты","секунды","рейтинг","обзор","вызов","учиться","смотреть","сообщество","событие","результат","назад","главная"],
+    "uk":["грати","партія","годинник","почати","пауза","скинути","білі","чорні","гравець","хід","дошка","задача","урок","щодня","тренування","у мережі","поза мережею","акаунт","профіль","налаштування","допомога","зберегти","скасувати","закрити","надіслати","далі","назад","завантаження","пошук","мова","турнір","аналіз","друг","комп’ютер","повідомлення","надіслати","ім’я","обрати","вибрати","час","хвилини","секунди","рейтинг","огляд","виклик","навчатися","дивитися","спільнота","подія","результат","назад","головна"],
+    "pl":["graj","partia","zegar","start","pauza","resetuj","białe","czarne","gracz","ruch","szachownica","zadanie","lekcja","codziennie","trening","online","offline","konto","profil","ustawienia","pomoc","zapisz","anuluj","zamknij","wyślij","następny","poprzedni","ładowanie","szukaj","język","turniej","analiza","przyjaciel","komputer","wiadomość","wyślij","nazwa","wybierz","wybierz","czas","minuty","sekundy","ranking","analiza","wyzwanie","ucz się","oglądaj","społeczność","wydarzenie","wynik","wstecz","strona główna"],
+    "tr":["oyna","oyun","saat","başlat","duraklat","sıfırla","Beyaz","Siyah","oyuncu","hamle","tahta","bulmaca","ders","günlük","antrenman","çevrimiçi","çevrimdışı","hesap","profil","ayarlar","yardım","kaydet","iptal","kapat","gönder","sonraki","önceki","yükleniyor","ara","dil","turnuva","analiz","arkadaş","bilgisayar","mesaj","gönder","ad","seç","seç","zaman","dakika","saniye","puan","inceleme","meydan okuma","öğren","izle","topluluk","etkinlik","sonuç","geri","ana sayfa"],
+    "ar":["العب","مباراة","ساعة","ابدأ","إيقاف مؤقت","إعادة ضبط","الأبيض","الأسود","لاعب","نقلة","رقعة","لغز","درس","يومي","تدريب","متصل","غير متصل","حساب","ملف شخصي","إعدادات","مساعدة","حفظ","إلغاء","إغلاق","إرسال","التالي","السابق","جارٍ التحميل","بحث","اللغة","بطولة","تحليل","صديق","كمبيوتر","رسالة","إرسال","الاسم","اختر","حدد","الوقت","دقائق","ثوانٍ","تصنيف","مراجعة","تحدي","تعلّم","شاهد","المجتمع","حدث","نتيجة","رجوع","الرئيسية"],
+    "he":["שחק","משחק","שעון","התחל","השהה","אפס","לבן","שחור","שחקן","מהלך","לוח","חידה","שיעור","יומי","אימון","מחובר","לא מחובר","חשבון","פרופיל","הגדרות","עזרה","שמור","ביטול","סגור","שלח","הבא","הקודם","טוען","חיפוש","שפה","טורניר","ניתוח","חבר","מחשב","הודעה","שלח","שם","בחר","בחר","זמן","דקות","שניות","דירוג","סקירה","אתגר","למד","צפה","קהילה","אירוע","תוצאה","חזרה","דף הבית"],
+    "hi":["खेलें","खेल","घड़ी","शुरू करें","रोकें","रीसेट करें","सफेद","काला","खिलाड़ी","चाल","बोर्ड","पहेली","पाठ","दैनिक","प्रशिक्षण","ऑनलाइन","ऑफ़लाइन","खाता","प्रोफ़ाइल","सेटिंग्स","मदद","सहेजें","रद्द करें","बंद करें","जमा करें","अगला","पिछला","लोड हो रहा है","खोजें","भाषा","टूर्नामेंट","विश्लेषण","मित्र","कंप्यूटर","संदेश","भेजें","नाम","चुनें","चुनें","समय","मिनट","सेकंड","रेटिंग","समीक्षा","चुनौती","सीखें","देखें","समुदाय","कार्यक्रम","परिणाम","वापस","होम"],
+    "bn":["খেলুন","খেলা","ঘড়ি","শুরু","বিরতি","রিসেট","সাদা","কালো","খেলোয়াড়","চাল","বোর্ড","ধাঁধা","পাঠ","দৈনিক","অনুশীলন","অনলাইন","অফলাইন","অ্যাকাউন্ট","প্রোফাইল","সেটিংস","সাহায্য","সংরক্ষণ","বাতিল","বন্ধ","জমা দিন","পরবর্তী","আগের","লোড হচ্ছে","খুঁজুন","ভাষা","টুর্নামেন্ট","বিশ্লেষণ","বন্ধু","কম্পিউটার","বার্তা","পাঠান","নাম","বেছে নিন","নির্বাচন করুন","সময়","মিনিট","সেকেন্ড","রেটিং","পর্যালোচনা","চ্যালেঞ্জ","শিখুন","দেখুন","কমিউনিটি","ইভেন্ট","ফলাফল","ফিরে যান","হোম"],
+    "ja":["プレイ","対局","時計","開始","一時停止","リセット","白","黒","プレイヤー","手","盤","パズル","レッスン","毎日","トレーニング","オンライン","オフライン","アカウント","プロフィール","設定","ヘルプ","保存","キャンセル","閉じる","送信","次へ","前へ","読み込み中","検索","言語","トーナメント","分析","友達","コンピューター","メッセージ","送信","名前","選ぶ","選択","時間","分","秒","レーティング","レビュー","チャレンジ","学ぶ","観戦","コミュニティ","イベント","結果","戻る","ホーム"],
+    "ko":["플레이","대국","시계","시작","일시정지","초기화","백","흑","플레이어","수","보드","퍼즐","레슨","매일","훈련","온라인","오프라인","계정","프로필","설정","도움말","저장","취소","닫기","제출","다음","이전","불러오는 중","검색","언어","토너먼트","분석","친구","컴퓨터","메시지","보내기","이름","고르기","선택","시간","분","초","레이팅","복기","도전","배우기","관전","커뮤니티","이벤트","결과","뒤로","홈"],
+    "zh-CN":["对弈","棋局","棋钟","开始","暂停","重置","白方","黑方","棋手","走棋","棋盘","谜题","课程","每日","训练","在线","离线","账户","个人资料","设置","帮助","保存","取消","关闭","提交","下一步","上一步","加载中","搜索","语言","锦标赛","分析","朋友","电脑","消息","发送","名称","选择","选择","时间","分钟","秒","等级分","复盘","挑战","学习","观战","社区","赛事","结果","返回","首页"],
+    "zh-TW":["對弈","棋局","棋鐘","開始","暫停","重設","白方","黑方","棋手","走棋","棋盤","題目","課程","每日","訓練","線上","離線","帳戶","個人資料","設定","幫助","儲存","取消","關閉","提交","下一步","上一步","載入中","搜尋","語言","錦標賽","分析","朋友","電腦","訊息","傳送","名稱","選擇","選取","時間","分鐘","秒","等級分","覆盤","挑戰","學習","觀戰","社群","賽事","結果","返回","首頁"],
+    "vi":["chơi","ván đấu","đồng hồ","bắt đầu","tạm dừng","đặt lại","Trắng","Đen","người chơi","nước đi","bàn cờ","câu đố","bài học","hằng ngày","luyện tập","trực tuyến","ngoại tuyến","tài khoản","hồ sơ","cài đặt","trợ giúp","lưu","hủy","đóng","gửi","tiếp theo","trước đó","đang tải","tìm kiếm","ngôn ngữ","giải đấu","phân tích","bạn bè","máy tính","tin nhắn","gửi","tên","chọn","lựa chọn","thời gian","phút","giây","xếp hạng","đánh giá","thử thách","học","xem","cộng đồng","sự kiện","kết quả","quay lại","trang chủ"],
+    "th":["เล่น","เกม","นาฬิกา","เริ่ม","หยุดชั่วคราว","รีเซ็ต","ฝ่ายขาว","ฝ่ายดำ","ผู้เล่น","ตาเดิน","กระดาน","ปริศนา","บทเรียน","รายวัน","ฝึกซ้อม","ออนไลน์","ออฟไลน์","บัญชี","โปรไฟล์","การตั้งค่า","ช่วยเหลือ","บันทึก","ยกเลิก","ปิด","ส่ง","ถัดไป","ก่อนหน้า","กำลังโหลด","ค้นหา","ภาษา","ทัวร์นาเมนต์","วิเคราะห์","เพื่อน","คอมพิวเตอร์","ข้อความ","ส่ง","ชื่อ","เลือก","เลือก","เวลา","นาที","วินาที","อันดับ","ทบทวน","ความท้าทาย","เรียนรู้","รับชม","ชุมชน","กิจกรรม","ผลลัพธ์","กลับ","หน้าแรก"],
+    "id":["main","permainan","jam","mulai","jeda","atur ulang","Putih","Hitam","pemain","langkah","papan","teka-teki","pelajaran","harian","latihan","online","offline","akun","profil","pengaturan","bantuan","simpan","batal","tutup","kirim","berikutnya","sebelumnya","memuat","cari","bahasa","turnamen","analisis","teman","komputer","pesan","kirim","nama","pilih","pilih","waktu","menit","detik","peringkat","tinjauan","tantangan","belajar","tonton","komunitas","acara","hasil","kembali","beranda"],
+    "ms":["main","permainan","jam","mula","jeda","tetapkan semula","Putih","Hitam","pemain","langkah","papan","teka-teki","pelajaran","harian","latihan","dalam talian","luar talian","akaun","profil","tetapan","bantuan","simpan","batal","tutup","hantar","seterusnya","sebelumnya","memuatkan","cari","bahasa","kejohanan","analisis","rakan","komputer","mesej","hantar","nama","pilih","pilih","masa","minit","saat","penarafan","semakan","cabaran","belajar","tonton","komuniti","acara","hasil","kembali","laman utama"],
+    "sv":["spela","parti","klocka","starta","pausa","återställ","vit","svart","spelare","drag","bräde","pussel","lektion","daglig","träning","online","offline","konto","profil","inställningar","hjälp","spara","avbryt","stäng","skicka","nästa","föregående","läser in","sök","språk","turnering","analys","vän","dator","meddelande","skicka","namn","välj","välj","tid","minuter","sekunder","ranking","granskning","utmaning","lär","titta","gemenskap","evenemang","resultat","tillbaka","hem"],
+    "no":["spill","parti","klokke","start","pause","tilbakestill","hvit","svart","spiller","trekk","brett","oppgave","leksjon","daglig","trening","pålogget","frakoblet","konto","profil","innstillinger","hjelp","lagre","avbryt","lukk","send","neste","forrige","laster","søk","språk","turnering","analyse","venn","datamaskin","melding","send","navn","velg","velg","tid","minutter","sekunder","rating","gjennomgang","utfordring","lær","se","fellesskap","arrangement","resultat","tilbake","hjem"],
+    "da":["spil","parti","ur","start","pause","nulstil","hvid","sort","spiller","træk","bræt","opgave","lektion","daglig","træning","online","offline","konto","profil","indstillinger","hjælp","gem","annuller","luk","send","næste","forrige","indlæser","søg","sprog","turnering","analyse","ven","computer","besked","send","navn","vælg","vælg","tid","minutter","sekunder","rating","gennemgang","udfordring","lær","se","fællesskab","begivenhed","resultat","tilbage","hjem"],
+    "fi":["pelaa","peli","kello","aloita","tauko","nollaa","valkea","musta","pelaaja","siirto","lauta","tehtävä","oppitunti","päivittäinen","harjoittelu","verkossa","offline","tili","profiili","asetukset","ohje","tallenna","peruuta","sulje","lähetä","seuraava","edellinen","ladataan","haku","kieli","turnaus","analyysi","ystävä","tietokone","viesti","lähetä","nimi","valitse","valitse","aika","minuutit","sekunnit","luokitus","arvio","haaste","opi","katso","yhteisö","tapahtuma","tulos","takaisin","etusivu"],
+    "el":["παίξε","παρτίδα","ρολόι","έναρξη","παύση","επαναφορά","λευκά","μαύρα","παίκτης","κίνηση","σκακιέρα","γρίφος","μάθημα","καθημερινά","προπόνηση","σε σύνδεση","εκτός σύνδεσης","λογαριασμός","προφίλ","ρυθμίσεις","βοήθεια","αποθήκευση","ακύρωση","κλείσιμο","υποβολή","επόμενο","προηγούμενο","φόρτωση","αναζήτηση","γλώσσα","τουρνουά","ανάλυση","φίλος","υπολογιστής","μήνυμα","αποστολή","όνομα","διάλεξε","επίλεξε","χρόνος","λεπτά","δευτερόλεπτα","κατάταξη","ανασκόπηση","πρόκληση","μάθε","παρακολούθησε","κοινότητα","εκδήλωση","αποτέλεσμα","πίσω","αρχική"],
+    "cs":["hraj","partie","hodiny","spustit","pozastavit","resetovat","bílý","černý","hráč","tah","šachovnice","úloha","lekce","denní","trénink","online","offline","účet","profil","nastavení","nápověda","uložit","zrušit","zavřít","odeslat","další","předchozí","načítání","hledat","jazyk","turnaj","analýza","přítel","počítač","zpráva","odeslat","jméno","vybrat","zvolit","čas","minuty","sekundy","hodnocení","revize","výzva","učit se","sledovat","komunita","událost","výsledek","zpět","domů"],
+    "hu":["játssz","játszma","óra","indítás","szünet","visszaállítás","világos","sötét","játékos","lépés","tábla","feladvány","lecke","napi","edzés","online","offline","fiók","profil","beállítások","súgó","mentés","mégse","bezárás","beküldés","következő","előző","betöltés","keresés","nyelv","verseny","elemzés","barát","számítógép","üzenet","küldés","név","válassz","kiválasztás","idő","perc","másodperc","értékelés","áttekintés","kihívás","tanulás","nézés","közösség","esemény","eredmény","vissza","kezdőlap"],
+    "ro":["joacă","partidă","ceas","pornește","pauză","resetează","albele","negrele","jucător","mutare","tablă","problemă","lecție","zilnic","antrenament","online","offline","cont","profil","setări","ajutor","salvează","anulează","închide","trimite","următorul","anterior","se încarcă","caută","limbă","turneu","analiză","prieten","computer","mesaj","trimite","nume","alege","selectează","timp","minute","secunde","rating","revizuire","provocare","învață","urmărește","comunitate","eveniment","rezultat","înapoi","acasă"],
+    "sw":["cheza","mchezo","saa","anza","sitisha","weka upya","nyeupe","nyeusi","mchezaji","hatua","ubao","fumbo","somo","kila siku","mazoezi","mtandaoni","nje ya mtandao","akaunti","wasifu","mipangilio","msaada","hifadhi","ghairi","funga","wasilisha","inayofuata","iliyotangulia","inapakia","tafuta","lugha","mashindano","uchambuzi","rafiki","kompyuta","ujumbe","tuma","jina","chagua","teua","muda","dakika","sekunde","ukadiriaji","hakiki","changamoto","jifunze","tazama","jumuiya","tukio","matokeo","rudi","nyumbani"]
+  };
+  const WORD_DICTIONARIES = {};
+  for (const [code, values] of Object.entries(WORDS)) {
+    WORD_DICTIONARIES[code] = Object.fromEntries(WORD_KEYS.map((key, index) => [key, values[index]]));
+  }
+  function translateString(value) {
+    if (currentLanguage === "en") return value;
+    const dictionary = MESSAGES[currentLanguage] || {};
+    const exact = dictionary[value.trim()];
+    if (exact) return value.replace(value.trim(), exact);
+    const words = WORD_DICTIONARIES[currentLanguage] || {};
+    return value.replace(/[\\p{L}\\p{M}]+(?:['’][\\p{L}\\p{M}]+)*/gu, token => {
+      const translated = words[token.toLocaleLowerCase()];
+      if (!translated) return token;
+      if (token === token.toUpperCase()) return translated.toLocaleUpperCase();
+      if (token[0] === token[0].toLocaleUpperCase()) return translated.charAt(0).toLocaleUpperCase() + translated.slice(1);
+      return translated;
+    });
+  }
+
   const originalText = new WeakMap();
   const originalAttrs = new WeakMap();
   let currentLanguage = "en";
@@ -265,7 +322,7 @@
     const trimmed = source.trim();
     if (!trimmed || trimmed.length > 180) return;
     const dictionary = MESSAGES[currentLanguage] || {};
-    const translated = currentLanguage === "en" ? source : source.replace(trimmed, dictionary[trimmed] || trimmed);
+    const translated = translateString(source);
     if (node.nodeValue !== translated) node.nodeValue = translated;
   }
 
@@ -283,7 +340,7 @@
         if (!(attr in originals)) originals[attr] = el.getAttribute(attr);
         const original = originals[attr];
         const key = original.trim();
-        if (key && key.length <= 180) el.setAttribute(attr, currentLanguage === "en" ? original : dictionary[key] || original);
+        if (key && key.length <= 180) el.setAttribute(attr, translateString(original));
       }
     }
   }
@@ -299,7 +356,7 @@
         if (!originalText.has(el)) originalText.set(el, el.firstChild && el.firstChild.nodeType === 3 ? getOriginal(el.firstChild) : el.textContent);
         const key = el.getAttribute("data-mc-i18n") || originalText.get(el).trim();
         const fallback = originalText.get(el);
-        el.textContent = currentLanguage === "en" ? fallback : dictionary[key] || fallback;
+        el.textContent = currentLanguage === "en" ? fallback : dictionary[key] || translateString(fallback);
       }
       for (const attr of ["placeholder", "title", "aria-label"]) {
         const key = el.getAttribute("data-mc-i18n-" + attr);
@@ -307,7 +364,7 @@
           let originals = originalAttrs.get(el);
           if (!originals) { originals = {}; originalAttrs.set(el, originals); }
           if (!("keyed-" + attr in originals)) originals["keyed-" + attr] = el.getAttribute(attr);
-          el.setAttribute(attr, currentLanguage === "en" ? originals["keyed-" + attr] : dictionary[key] || originals["keyed-" + attr]);
+          el.setAttribute(attr, currentLanguage === "en" ? originals["keyed-" + attr] : dictionary[key] || translateString(originals["keyed-" + attr]));
         }
       }
     }

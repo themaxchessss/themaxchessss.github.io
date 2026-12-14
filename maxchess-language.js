@@ -291,8 +291,14 @@
   function translateString(value) {
     if (currentLanguage === "en") return value;
     const dictionary = MESSAGES[currentLanguage] || {};
-    const exact = dictionary[value.trim()];
-    if (exact) return value.replace(value.trim(), exact);
+    const trimmed = value.trim();
+    const exact = dictionary[trimmed] || Object.entries(dictionary).find(([key]) => key.toLocaleLowerCase() === trimmed.toLocaleLowerCase())?.[1];
+    if (exact) {
+      let translated = exact;
+      if (trimmed === trimmed.toLocaleUpperCase()) translated = exact.toLocaleUpperCase();
+      else if (trimmed[0] === trimmed[0].toLocaleUpperCase()) translated = exact.charAt(0).toLocaleUpperCase() + exact.slice(1);
+      return value.replace(trimmed, translated);
+    }
     const words = WORD_DICTIONARIES[currentLanguage] || {};
     return value.replace(/[\p{L}\p{M}]+(?:['’][\p{L}\p{M}]+)*/gu, token => {
       const translated = words[token.toLocaleLowerCase()];
@@ -317,7 +323,7 @@
   function translateTextNode(node) {
     if (!node || !node.parentElement) return;
     const parent = node.parentElement;
-    if (parent.closest("#maxchess-global-language,script,style,noscript,code,pre,textarea,input,select,option,[contenteditable='true'],[data-no-translate]")) return;
+    if (parent.closest("#maxchess-global-language,script,style,noscript,code,pre,textarea,input,select,[contenteditable='true'],[data-no-translate]")) return;
     const source = getOriginal(node);
     const trimmed = source.trim();
     if (!trimmed) return;
@@ -333,7 +339,9 @@
     const dictionary = MESSAGES[currentLanguage] || {};
     for (const el of elements) {
       if (el.closest && el.closest("#maxchess-global-language")) continue;
-      for (const attr of ["aria-label", "title", "placeholder"]) {
+      const attrs = ["aria-label", "title", "placeholder"];
+      if (el.matches && el.matches('input[type="submit"],input[type="button"],input[type="reset"],button')) attrs.push("value");
+      for (const attr of attrs) {
         if (!el.hasAttribute || !el.hasAttribute(attr)) continue;
         let originals = originalAttrs.get(el);
         if (!originals) { originals = {}; originalAttrs.set(el, originals); }
@@ -427,6 +435,7 @@
       busy = true;
       for (const record of records) {
         if (record.type === "characterData") translateTextNode(record.target);
+        if (record.type === "attributes" && record.target && record.target.nodeType === 1) translateAttributes(record.target);
         for (const added of record.addedNodes || []) {
           if (added.nodeType === 3) translateTextNode(added);
           else if (added.nodeType === 1 && !added.closest("#maxchess-global-language")) translateTree(added);
@@ -434,7 +443,7 @@
       }
       busy = false;
     });
-    observer.observe(document.body, { childList: true, characterData: true, subtree: true });
+    observer.observe(document.body, { childList: true, characterData: true, attributes: true, attributeFilter: ["aria-label", "title", "placeholder", "value"], subtree: true });
   }
 
   window.MaxChessI18n = {

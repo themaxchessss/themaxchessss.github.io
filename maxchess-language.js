@@ -294,7 +294,7 @@
     const exact = dictionary[value.trim()];
     if (exact) return value.replace(value.trim(), exact);
     const words = WORD_DICTIONARIES[currentLanguage] || {};
-    return value.replace(/[\\p{L}\\p{M}]+(?:['’][\\p{L}\\p{M}]+)*/gu, token => {
+    return value.replace(/[\p{L}\p{M}]+(?:['’][\p{L}\p{M}]+)*/gu, token => {
       const translated = words[token.toLocaleLowerCase()];
       if (!translated) return token;
       if (token === token.toUpperCase()) return translated.toLocaleUpperCase();

@@ -296,7 +296,7 @@
     for (const el of elements) {
       if (el.closest && el.closest("#maxchess-global-language")) continue;
       if (el.hasAttribute("data-mc-i18n") && el.children.length === 0) {
-        if (!originalText.has(el)) originalText.set(el, el.textContent);
+        if (!originalText.has(el)) originalText.set(el, el.firstChild && el.firstChild.nodeType === 3 ? getOriginal(el.firstChild) : el.textContent);
         const key = el.getAttribute("data-mc-i18n") || originalText.get(el).trim();
         const fallback = originalText.get(el);
         el.textContent = currentLanguage === "en" ? fallback : dictionary[key] || fallback;

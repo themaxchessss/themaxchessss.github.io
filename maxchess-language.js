@@ -320,7 +320,7 @@
     if (parent.closest("#maxchess-global-language,script,style,noscript,code,pre,textarea,input,select,option,[contenteditable='true'],[data-no-translate]")) return;
     const source = getOriginal(node);
     const trimmed = source.trim();
-    if (!trimmed || trimmed.length > 180) return;
+    if (!trimmed) return;
     const dictionary = MESSAGES[currentLanguage] || {};
     const translated = translateString(source);
     if (node.nodeValue !== translated) node.nodeValue = translated;
@@ -340,7 +340,7 @@
         if (!(attr in originals)) originals[attr] = el.getAttribute(attr);
         const original = originals[attr];
         const key = original.trim();
-        if (key && key.length <= 180) el.setAttribute(attr, translateString(original));
+        if (key) el.setAttribute(attr, translateString(original));
       }
     }
   }

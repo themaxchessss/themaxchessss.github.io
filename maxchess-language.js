@@ -226,6 +226,25 @@
   }
   MESSAGES["es"] = { ...MESSAGES["es-MX"] };
 
+  // Complete the baseline navigation pack for every remaining selectable locale.
+  // All language choices now have translated navigation labels rather than English-only fallbacks.
+  const EXTRA_CORE_TRANSLATIONS = {
+    "he":["דף הבית","שחק","למד","צפה","קהילה","עוד","התחברות","הרשמה","יצירת חשבון","חידות","שיעורים","ניתוח","אימון","טורנירים","טבלת מובילים","שחקנים","פרופיל","הגדרות","עזרה","חזרה","שמירה","ביטול","חיפוש","המשך","הבא","הקודם","מחובר","לא מחובר","שפה"],
+    "bn":["হোম","খেলুন","শিখুন","দেখুন","কমিউনিটি","আরও","সাইন ইন","নিবন্ধন","অ্যাকাউন্ট তৈরি","ধাঁধা","পাঠ","বিশ্লেষণ","অনুশীলন","টুর্নামেন্ট","লিডারবোর্ড","খেলোয়াড়","প্রোফাইল","সেটিংস","সাহায্য","ফিরে যান","সংরক্ষণ","বাতিল","খুঁজুন","চালিয়ে যান","পরবর্তী","আগের","অনলাইন","অফলাইন","ভাষা"],
+    "th":["หน้าแรก","เล่น","เรียนรู้","รับชม","ชุมชน","เพิ่มเติม","เข้าสู่ระบบ","สมัครสมาชิก","สร้างบัญชี","ปริศนา","บทเรียน","วิเคราะห์","ฝึกซ้อม","ทัวร์นาเมนต์","ตารางอันดับ","ผู้เล่น","โปรไฟล์","การตั้งค่า","ช่วยเหลือ","กลับ","บันทึก","ยกเลิก","ค้นหา","ดำเนินการต่อ","ถัดไป","ก่อนหน้า","ออนไลน์","ออฟไลน์","ภาษา"],
+    "ms":["Laman utama","Main","Belajar","Tonton","Komuniti","Lagi","Log masuk","Daftar","Cipta akaun","Teka-teki","Pelajaran","Analisis","Latihan","Kejohanan","Papan pendahulu","Pemain","Profil","Tetapan","Bantuan","Kembali","Simpan","Batal","Cari","Teruskan","Seterusnya","Sebelumnya","Dalam talian","Luar talian","Bahasa"],
+    "no":["Hjem","Spill","Lær","Se","Fellesskap","Mer","Logg inn","Registrer deg","Opprett konto","Oppgaver","Leksjoner","Analyse","Trening","Turneringer","Resultatliste","Spillere","Profil","Innstillinger","Hjelp","Tilbake","Lagre","Avbryt","Søk","Fortsett","Neste","Forrige","Pålogget","Frakoblet","Språk"],
+    "da":["Hjem","Spil","Lær","Se","Fællesskab","Mere","Log ind","Tilmeld dig","Opret konto","Opgaver","Lektioner","Analyse","Træning","Turneringer","Rangliste","Spillere","Profil","Indstillinger","Hjælp","Tilbage","Gem","Annuller","Søg","Fortsæt","Næste","Forrige","Online","Offline","Sprog"],
+    "fi":["Etusivu","Pelaa","Opi","Katso","Yhteisö","Lisää","Kirjaudu sisään","Rekisteröidy","Luo tili","Tehtävät","Oppitunnit","Analyysi","Harjoittelu","Turnaukset","Tulostaulukko","Pelaajat","Profiili","Asetukset","Ohje","Takaisin","Tallenna","Peruuta","Hae","Jatka","Seuraava","Edellinen","Verkossa","Poissa verkosta","Kieli"],
+    "el":["Αρχική","Παίξε","Μάθε","Παρακολούθησε","Κοινότητα","Περισσότερα","Σύνδεση","Εγγραφή","Δημιουργία λογαριασμού","Γρίφοι","Μαθήματα","Ανάλυση","Προπόνηση","Τουρνουά","Κατάταξη","Παίκτες","Προφίλ","Ρυθμίσεις","Βοήθεια","Πίσω","Αποθήκευση","Ακύρωση","Αναζήτηση","Συνέχεια","Επόμενο","Προηγούμενο","Σε σύνδεση","Εκτός σύνδεσης","Γλώσσα"],
+    "hu":["Kezdőlap","Játék","Tanulás","Nézés","Közösség","Tovább","Bejelentkezés","Regisztráció","Fiók létrehozása","Feladványok","Leckék","Elemzés","Edzés","Versenyek","Ranglista","Játékosok","Profil","Beállítások","Súgó","Vissza","Mentés","Mégse","Keresés","Folytatás","Következő","Előző","Online","Offline","Nyelv"],
+    "sw":["Nyumbani","Cheza","Jifunze","Tazama","Jumuiya","Zaidi","Ingia","Jisajili","Fungua akaunti","Mafumbo","Masomo","Uchambuzi","Mazoezi","Mashindano","Orodha ya viwango","Wachezaji","Wasifu","Mipangilio","Msaada","Rudi","Hifadhi","Ghairi","Tafuta","Endelea","Ifuatayo","Iliyotangulia","Mtandaoni","Nje ya mtandao","Lugha"]
+  };
+  for (const [code, values] of Object.entries(EXTRA_CORE_TRANSLATIONS)) {
+    MESSAGES[code] = Object.fromEntries(CORE_KEYS.map((key, index) => [key, values[index]]));
+    MESSAGES[code]["MaxChess language"] = values[values.length - 1];
+  }
+
 
   const originalText = new WeakMap();
   const originalAttrs = new WeakMap();
@@ -281,6 +300,7 @@
   function applyLanguage(code) {
     currentLanguage = LANGUAGES.some(language => language.code === code) ? code : "en";
     document.documentElement.lang = currentLanguage;
+    document.documentElement.dir = (currentLanguage === "ar" || currentLanguage === "he") ? "rtl" : "ltr";
     translateTree(document.body);
     const selector = document.getElementById("mc-language-select");
     if (selector && selector.value !== currentLanguage) selector.value = currentLanguage;

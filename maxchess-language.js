@@ -343,7 +343,20 @@
       return value.replace(trimmed, translated);
     }
     const words = WORD_DICTIONARIES[currentLanguage] || {};
-    return value.replace(/[\p{L}\p{M}]+(?:['’][\p{L}\p{M}]+)*/gu, token => {
+    let phraseTranslated = value;
+    const phraseKeys = Object.keys(dictionary).filter(key => key.includes(" ")).sort((a, b) => b.length - a.length);
+    for (const phrase of phraseKeys) {
+      const escaped = phrase.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\    const words = WORD_DICTIONARIES[currentLanguage] || {};
+    return value.replace(");
+      const pattern = new RegExp(escaped, "gi");
+      phraseTranslated = phraseTranslated.replace(pattern, match => {
+        const replacement = dictionary[phrase];
+        if (match === match.toLocaleUpperCase()) return replacement.toLocaleUpperCase();
+        if (match[0] === match[0].toLocaleUpperCase()) return replacement.charAt(0).toLocaleUpperCase() + replacement.slice(1);
+        return replacement;
+      });
+    }
+    return phraseTranslated.replace(/[\p{L}\p{M}]+(?:['’][\p{L}\p{M}]+)*/gu, token => {
       const translated = words[token.toLocaleLowerCase()];
       if (!translated) return token;
       if (token === token.toUpperCase()) return translated.toLocaleUpperCase();

@@ -978,7 +978,7 @@ async function connect(raw){
  try{
   var tournament=await getJson(apiUrl('tournament.json'));
   if(!tournament||!Array.isArray(tournament.rounds))throw new Error('Tournament details were not returned.');
-  state.tournament=tournament;localStorage.setItem('maxchess-livechess-id',id);
+  state.tournament=tournament;try{localStorage.setItem('maxchess-livechess-id',id)}catch(storageError){/* Remembering the last tournament is optional; keep the live connection working if storage is unavailable. */}
   $('tournamentLink').value='https://view.livechesscloud.com/#'+id;
   setConnected(true);updateHeader();
   var roundRows=tournament.rounds||[];

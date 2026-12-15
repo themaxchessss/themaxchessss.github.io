@@ -354,7 +354,7 @@
         return replacement;
       });
     }
-    return phraseTranslated.replace(/[\\p{L}\\p{M}]+(?:['’][\\p{L}\\p{M}]+)*/gu, token => {
+    return phraseTranslated.replace(/[\p{L}\p{M}]+(?:['’][\p{L}\p{M}]+)*/gu, token => {
       const translated = words[token.toLocaleLowerCase()];
       if (!translated) return token;
       if (token === token.toUpperCase()) return translated.toLocaleUpperCase();

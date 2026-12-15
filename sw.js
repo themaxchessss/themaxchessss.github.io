@@ -1,4 +1,4 @@
-const CACHE_NAME = "maxchess-shell-v60";
+const CACHE_NAME = "maxchess-shell-v61";
 const SHELL = [
   "./",
   "./index.html",

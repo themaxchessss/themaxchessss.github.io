@@ -329,7 +329,46 @@
   for (const [code, values] of Object.entries(COMMON_PHRASES)) {
     MESSAGES[code] = { ...(MESSAGES[code] || {}), ...Object.fromEntries(COMMON_PHRASE_KEYS.map((key, index) => [key, values[index]])) };
   }
-  MESSAGES["es"] = { ...MESSAGES["es-MX"], ...(MESSAGES["es"] || {}) };
+  const COMMUNITY_PHRASE_KEYS = ["Submit for review","Find players","Friend requests","Your friends","Send game invitation","Create a class","Join a class","Save reflection","Check move","Restart line"];
+  const COMMUNITY_PHRASES = {
+    "es-MX":["Enviar para revisión","Buscar jugadores","Solicitudes de amistad","Tus amigos","Enviar invitación de partida","Crear una clase","Unirse a una clase","Guardar reflexión","Comprobar jugada","Reiniciar la secuencia"],
+    "es":["Enviar para revisión","Buscar jugadores","Solicitudes de amistad","Tus amigos","Enviar invitación de partida","Crear una clase","Unirse a una clase","Guardar reflexión","Comprobar jugada","Reiniciar la secuencia"],
+    "fr":["Envoyer pour examen","Trouver des joueurs","Demandes d’amitié","Vos amis","Envoyer une invitation de partie","Créer une classe","Rejoindre une classe","Enregistrer la réflexion","Vérifier le coup","Recommencer la ligne"],
+    "de":["Zur Prüfung einreichen","Spieler finden","Freundschaftsanfragen","Deine Freunde","Spieleinladung senden","Klasse erstellen","Klasse beitreten","Reflexion speichern","Zug überprüfen","Variante neu starten"],
+    "it":["Invia per la revisione","Trova giocatori","Richieste di amicizia","I tuoi amici","Invia invito alla partita","Crea una classe","Unisciti a una classe","Salva riflessione","Verifica la mossa","Ricomincia la sequenza"],
+    "pt-BR":["Enviar para análise","Encontrar jogadores","Solicitações de amizade","Seus amigos","Enviar convite de partida","Criar uma turma","Entrar em uma turma","Salvar reflexão","Verificar lance","Reiniciar a sequência"],
+    "pt":["Enviar para revisão","Encontrar jogadores","Pedidos de amizade","Os teus amigos","Enviar convite para partida","Criar uma turma","Aderir a uma turma","Guardar reflexão","Verificar a jogada","Reiniciar a sequência"],
+    "nl":["Ter beoordeling indienen","Spelers zoeken","Vriendschapsverzoeken","Je vrienden","Speluitnodiging sturen","Een klas maken","Deelnemen aan een klas","Reflectie opslaan","Zet controleren","Lijn opnieuw starten"],
+    "ru":["Отправить на проверку","Найти игроков","Запросы в друзья","Ваши друзья","Отправить приглашение в игру","Создать класс","Вступить в класс","Сохранить заметку","Проверить ход","Начать вариант заново"],
+    "uk":["Надіслати на перевірку","Знайти гравців","Запити в друзі","Ваші друзі","Надіслати запрошення до гри","Створити клас","Приєднатися до класу","Зберегти нотатку","Перевірити хід","Почати лінію знову"],
+    "pl":["Prześlij do sprawdzenia","Znajdź graczy","Zaproszenia do znajomych","Twoi znajomi","Wyślij zaproszenie do gry","Utwórz klasę","Dołącz do klasy","Zapisz refleksję","Sprawdź ruch","Uruchom linię ponownie"],
+    "tr":["İncelemeye gönder","Oyuncu bul","Arkadaşlık istekleri","Arkadaşların","Oyun daveti gönder","Sınıf oluştur","Sınıfa katıl","Değerlendirmeyi kaydet","Hamleyi kontrol et","Varyantı yeniden başlat"],
+    "ar":["إرسال للمراجعة","العثور على لاعبين","طلبات الصداقة","أصدقاؤك","إرسال دعوة للعب","إنشاء فصل","الانضمام إلى فصل","حفظ التأمل","تحقق من النقلة","إعادة بدء التسلسل"],
+    "he":["שלח לבדיקה","מצא שחקנים","בקשות חברות","החברים שלך","שלח הזמנה למשחק","צור כיתה","הצטרף לכיתה","שמור את הסיכום","בדוק מהלך","התחל את הרצף מחדש"],
+    "hi":["समीक्षा के लिए भेजें","खिलाड़ी खोजें","मित्र अनुरोध","आपके मित्र","खेल का निमंत्रण भेजें","कक्षा बनाएँ","कक्षा में शामिल हों","चिंतन सहेजें","चाल जाँचें","चालों की श्रृंखला फिर शुरू करें"],
+    "bn":["পর্যালোচনার জন্য জমা দিন","খেলোয়াড় খুঁজুন","বন্ধুত্বের অনুরোধ","আপনার বন্ধুরা","খেলার আমন্ত্রণ পাঠান","ক্লাস তৈরি করুন","ক্লাসে যোগ দিন","ভাবনা সংরক্ষণ করুন","চাল যাচাই করুন","লাইন আবার শুরু করুন"],
+    "ja":["レビューに送信","プレイヤーを探す","フレンド申請","あなたのフレンド","対局への招待を送る","クラスを作成","クラスに参加","振り返りを保存","指し手を確認","手順をやり直す"],
+    "ko":["검토 요청 보내기","플레이어 찾기","친구 요청","내 친구","대국 초대 보내기","학급 만들기","학급 참여하기","복기 기록 저장","수 확인","진행 순서 다시 시작"],
+    "zh-CN":["提交审核","查找棋手","好友请求","你的好友","发送对局邀请","创建班级","加入班级","保存复盘心得","检查走棋","重新开始变化"],
+    "zh-TW":["提交審核","尋找棋手","好友邀請","你的好友","傳送對局邀請","建立班級","加入班級","儲存心得","檢查走棋","重新開始變化"],
+    "vi":["Gửi để xét duyệt","Tìm người chơi","Lời mời kết bạn","Bạn bè của bạn","Gửi lời mời chơi cờ","Tạo lớp học","Tham gia lớp học","Lưu phần tự đánh giá","Kiểm tra nước đi","Khởi động lại biến"],
+    "th":["ส่งเพื่อตรวจสอบ","ค้นหาผู้เล่น","คำขอเป็นเพื่อน","เพื่อนของคุณ","ส่งคำเชิญเล่นเกม","สร้างชั้นเรียน","เข้าร่วมชั้นเรียน","บันทึกการทบทวน","ตรวจสอบตาเดิน","เริ่มลำดับใหม่"],
+    "id":["Kirim untuk ditinjau","Cari pemain","Permintaan pertemanan","Teman Anda","Kirim undangan permainan","Buat kelas","Gabung ke kelas","Simpan refleksi","Periksa langkah","Mulai ulang variasi"],
+    "ms":["Hantar untuk semakan","Cari pemain","Permintaan rakan","Rakan anda","Hantar jemputan permainan","Cipta kelas","Sertai kelas","Simpan refleksi","Semak langkah","Mulakan semula variasi"],
+    "sv":["Skicka för granskning","Hitta spelare","Vänförfrågningar","Dina vänner","Skicka spelinbjudan","Skapa en klass","Gå med i en klass","Spara reflektion","Kontrollera draget","Starta om varianten"],
+    "no":["Send til gjennomgang","Finn spillere","Venneforespørsler","Vennene dine","Send spillinvitasjon","Opprett en klasse","Bli med i en klasse","Lagre refleksjon","Sjekk trekket","Start linjen på nytt"],
+    "da":["Send til gennemgang","Find spillere","Venneanmodninger","Dine venner","Send spilinvitation","Opret en klasse","Deltag i en klasse","Gem refleksion","Kontrollér trækket","Genstart varianten"],
+    "fi":["Lähetä tarkistettavaksi","Etsi pelaajia","Ystäväpyynnöt","Ystäväsi","Lähetä pelikutsu","Luo luokka","Liity luokkaan","Tallenna pohdinta","Tarkista siirto","Aloita muunnelma uudelleen"],
+    "el":["Υποβολή για έλεγχο","Εύρεση παικτών","Αιτήματα φιλίας","Οι φίλοι σου","Αποστολή πρόσκλησης παιχνιδιού","Δημιουργία τάξης","Συμμετοχή σε τάξη","Αποθήκευση σκέψεων","Έλεγχος κίνησης","Επανεκκίνηση γραμμής"],
+    "cs":["Odeslat ke kontrole","Najít hráče","Žádosti o přátelství","Tvoji přátelé","Poslat pozvánku ke hře","Vytvořit třídu","Připojit se ke třídě","Uložit reflexi","Zkontrolovat tah","Restartovat variantu"],
+    "hu":["Ellenőrzésre küldés","Játékosok keresése","Barátkérelmek","A barátaid","Játékmeghívó küldése","Osztály létrehozása","Csatlakozás egy osztályhoz","Reflexió mentése","Lépés ellenőrzése","Változat újraindítása"],
+    "ro":["Trimite pentru revizuire","Găsește jucători","Cereri de prietenie","Prietenii tăi","Trimite invitație la joc","Creează o clasă","Alătură-te unei clase","Salvează reflecția","Verifică mutarea","Repornește varianta"],
+    "sw":["Wasilisha kwa ukaguzi","Tafuta wachezaji","Maombi ya urafiki","Marafiki zako","Tuma mwaliko wa mchezo","Unda darasa","Jiunge na darasa","Hifadhi tafakari","Kagua hatua","Anzisha mstari upya"]
+  };
+  for (const [code, values] of Object.entries(COMMUNITY_PHRASES)) {
+    MESSAGES[code] = { ...(MESSAGES[code] || {}), ...Object.fromEntries(COMMUNITY_PHRASE_KEYS.map((key, index) => [key, values[index]])) };
+  }
+\n  MESSAGES["es"] = { ...MESSAGES["es-MX"], ...(MESSAGES["es"] || {}) };
 
   function translateString(value) {
     if (currentLanguage === "en") return value;

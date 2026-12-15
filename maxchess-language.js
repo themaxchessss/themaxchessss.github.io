@@ -404,6 +404,8 @@
 
   const originalText = new WeakMap();
   const originalAttrs = new WeakMap();
+  const lastTranslatedText = new WeakMap();
+  const lastTranslatedAttrs = new WeakMap();
   let currentLanguage = "en";
   let observer = null;
   let busy = false;
@@ -417,12 +419,17 @@
     if (!node || !node.parentElement) return;
     const parent = node.parentElement;
     if (parent.closest("#maxchess-global-language,script,style,noscript,code,pre,textarea,input,select,[contenteditable='true'],[data-no-translate]")) return;
+    const liveText = node.nodeValue;
+    const lastRendered = lastTranslatedText.get(node);
+    // Page scripts often reuse a text node for changing status messages.
+    // If its live value no longer matches our previous translation, it is new source text.
+    if (lastRendered !== undefined && liveText !== lastRendered) originalText.set(node, liveText);
     const source = getOriginal(node);
     const trimmed = source.trim();
     if (!trimmed) return;
-    const dictionary = MESSAGES[currentLanguage] || {};
     const translated = translateString(source);
     if (node.nodeValue !== translated) node.nodeValue = translated;
+    lastTranslatedText.set(node, translated);
   }
 
   function translateAttributes(root) {
@@ -438,10 +445,18 @@
         if (!el.hasAttribute || !el.hasAttribute(attr)) continue;
         let originals = originalAttrs.get(el);
         if (!originals) { originals = {}; originalAttrs.set(el, originals); }
-        if (!(attr in originals)) originals[attr] = el.getAttribute(attr);
+        const liveValue = el.getAttribute(attr);
+        let rendered = lastTranslatedAttrs.get(el);
+        if (!rendered) { rendered = {}; lastTranslatedAttrs.set(el, rendered); }
+        if (!(attr in originals)) originals[attr] = liveValue;
+        else if (rendered[attr] !== undefined && liveValue !== rendered[attr]) originals[attr] = liveValue;
         const original = originals[attr];
         const key = original.trim();
-        if (key) el.setAttribute(attr, translateString(original));
+        if (key) {
+          const translated = translateString(original);
+          if (liveValue !== translated) el.setAttribute(attr, translated);
+          rendered[attr] = translated;
+        }
       }
     }
   }
@@ -544,7 +559,7 @@
     getLanguage: () => currentLanguage,
     setLanguage: applyLanguage,
     // Pages can opt into stable translation keys with data-mc-i18n.
-    translate: (key, fallback) => (MESSAGES[currentLanguage] || {})[key] || fallback || key
+    translate: (key, fallback) => (MESSAGES[currentLanguage] || {})[key] || translateString(fallback || key)
   };
 
   function init() {

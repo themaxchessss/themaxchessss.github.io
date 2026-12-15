@@ -288,6 +288,49 @@
   for (const [code, values] of Object.entries(WORDS)) {
     WORD_DICTIONARIES[code] = Object.fromEntries(WORD_KEYS.map((key, index) => [key, values[index]]));
   }
+  // Common multi-word controls used across the training, clock, tournament and community pages.
+  // Every selectable non-English locale receives phrase-level translations for these labels.
+  const COMMON_PHRASE_KEYS = ["Start game","Time control","Custom time control","Choose a time control","Try again","No results found","Next question","Restart test","Check answer","New puzzle"];
+  const COMMON_PHRASES = {
+    "es-MX":["Iniciar partida","Control de tiempo","Control de tiempo personalizado","Elige un control de tiempo","Inténtalo de nuevo","No se encontraron resultados","Siguiente pregunta","Reiniciar prueba","Comprobar respuesta","Nuevo problema"],
+    "es":["Iniciar partida","Control de tiempo","Control de tiempo personalizado","Elige un control de tiempo","Inténtalo de nuevo","No se encontraron resultados","Siguiente pregunta","Reiniciar prueba","Comprobar respuesta","Nuevo problema"],
+    "fr":["Commencer la partie","Cadence de jeu","Cadence personnalisée","Choisir une cadence","Réessayer","Aucun résultat trouvé","Question suivante","Recommencer le test","Vérifier la réponse","Nouveau problème"],
+    "de":["Spiel starten","Bedenkzeit","Eigene Bedenkzeit","Bedenkzeit auswählen","Erneut versuchen","Keine Ergebnisse gefunden","Nächste Frage","Test neu starten","Antwort überprüfen","Neues Schachproblem"],
+    "it":["Inizia la partita","Controllo del tempo","Controllo del tempo personalizzato","Scegli un controllo del tempo","Riprova","Nessun risultato trovato","Domanda successiva","Ricomincia il test","Verifica la risposta","Nuovo problema"],
+    "pt-BR":["Iniciar partida","Controle de tempo","Controle de tempo personalizado","Escolha um controle de tempo","Tente novamente","Nenhum resultado encontrado","Próxima pergunta","Reiniciar teste","Conferir resposta","Novo problema"],
+    "pt":["Iniciar partida","Controlo de tempo","Controlo de tempo personalizado","Escolha um controlo de tempo","Tentar novamente","Não foram encontrados resultados","Pergunta seguinte","Reiniciar teste","Verificar resposta","Novo problema"],
+    "nl":["Partij starten","Tijdcontrole","Aangepaste tijdcontrole","Kies een tijdcontrole","Probeer opnieuw","Geen resultaten gevonden","Volgende vraag","Test opnieuw starten","Antwoord controleren","Nieuwe puzzel"],
+    "ru":["Начать партию","Контроль времени","Настраиваемый контроль времени","Выберите контроль времени","Попробуйте ещё раз","Ничего не найдено","Следующий вопрос","Начать тест заново","Проверить ответ","Новая задача"],
+    "uk":["Почати партію","Контроль часу","Власний контроль часу","Оберіть контроль часу","Спробуйте ще раз","Нічого не знайдено","Наступне запитання","Почати тест знову","Перевірити відповідь","Нова задача"],
+    "pl":["Rozpocznij partię","Tempo gry","Własne tempo gry","Wybierz tempo gry","Spróbuj ponownie","Nie znaleziono wyników","Następne pytanie","Uruchom test ponownie","Sprawdź odpowiedź","Nowa łamigłówka"],
+    "tr":["Oyunu başlat","Zaman kontrolü","Özel zaman kontrolü","Bir zaman kontrolü seç","Tekrar dene","Sonuç bulunamadı","Sonraki soru","Testi yeniden başlat","Yanıtı kontrol et","Yeni bulmaca"],
+    "ar":["ابدأ المباراة","التحكم بالوقت","تحكم مخصص بالوقت","اختر تحكم الوقت","حاول مرة أخرى","لم يتم العثور على نتائج","السؤال التالي","إعادة الاختبار","تحقق من الإجابة","لغز جديد"],
+    "he":["התחל משחק","בקרת זמן","בקרת זמן מותאמת","בחר בקרת זמן","נסה שוב","לא נמצאו תוצאות","השאלה הבאה","הפעל את המבחן מחדש","בדוק תשובה","חידה חדשה"],
+    "hi":["खेल शुरू करें","समय नियंत्रण","कस्टम समय नियंत्रण","समय नियंत्रण चुनें","फिर कोशिश करें","कोई परिणाम नहीं मिला","अगला प्रश्न","परीक्षा फिर शुरू करें","उत्तर जाँचें","नई पहेली"],
+    "bn":["খেলা শুরু করুন","সময় নিয়ন্ত্রণ","কাস্টম সময় নিয়ন্ত্রণ","সময় নিয়ন্ত্রণ বেছে নিন","আবার চেষ্টা করুন","কোনো ফলাফল পাওয়া যায়নি","পরবর্তী প্রশ্ন","পরীক্ষা আবার শুরু করুন","উত্তর যাচাই করুন","নতুন ধাঁধা"],
+    "ja":["対局を開始","持ち時間設定","カスタム持ち時間","持ち時間を選択","もう一度試す","結果が見つかりません","次の質問","テストを再開","答えを確認","新しいパズル"],
+    "ko":["대국 시작","시간 설정","사용자 지정 시간 설정","시간 설정 선택","다시 시도","검색 결과 없음","다음 질문","테스트 다시 시작","정답 확인","새 퍼즐"],
+    "zh-CN":["开始对局","棋钟设置","自定义棋钟设置","选择棋钟设置","重试","未找到结果","下一题","重新开始测试","检查答案","新谜题"],
+    "zh-TW":["開始對局","棋鐘設定","自訂棋鐘設定","選擇棋鐘設定","再試一次","找不到結果","下一題","重新開始測驗","檢查答案","新題目"],
+    "vi":["Bắt đầu ván đấu","Kiểm soát thời gian","Kiểm soát thời gian tùy chỉnh","Chọn kiểm soát thời gian","Thử lại","Không tìm thấy kết quả","Câu hỏi tiếp theo","Làm lại bài kiểm tra","Kiểm tra câu trả lời","Câu đố mới"],
+    "th":["เริ่มเกม","การควบคุมเวลา","กำหนดเวลาเอง","เลือกการควบคุมเวลา","ลองอีกครั้ง","ไม่พบผลลัพธ์","คำถามถัดไป","เริ่มแบบทดสอบใหม่","ตรวจคำตอบ","ปริศนาใหม่"],
+    "id":["Mulai permainan","Kontrol waktu","Kontrol waktu khusus","Pilih kontrol waktu","Coba lagi","Hasil tidak ditemukan","Pertanyaan berikutnya","Ulangi tes","Periksa jawaban","Teka-teki baru"],
+    "ms":["Mula permainan","Kawalan masa","Kawalan masa tersuai","Pilih kawalan masa","Cuba lagi","Tiada hasil ditemui","Soalan seterusnya","Mulakan semula ujian","Semak jawapan","Teka-teki baharu"],
+    "sv":["Starta partiet","Tidskontroll","Anpassad tidskontroll","Välj tidskontroll","Försök igen","Inga resultat hittades","Nästa fråga","Starta om testet","Kontrollera svaret","Nytt pussel"],
+    "no":["Start partiet","Tidskontroll","Egendefinert tidskontroll","Velg tidskontroll","Prøv igjen","Ingen resultater funnet","Neste spørsmål","Start testen på nytt","Sjekk svaret","Nytt problem"],
+    "da":["Start partiet","Tidskontrol","Brugerdefineret tidskontrol","Vælg tidskontrol","Prøv igen","Ingen resultater fundet","Næste spørgsmål","Genstart testen","Kontrollér svaret","Nyt skakproblem"],
+    "fi":["Aloita peli","Aikakontrolli","Mukautettu aikakontrolli","Valitse aikakontrolli","Yritä uudelleen","Tuloksia ei löytynyt","Seuraava kysymys","Aloita testi uudelleen","Tarkista vastaus","Uusi tehtävä"],
+    "el":["Έναρξη παρτίδας","Έλεγχος χρόνου","Προσαρμοσμένος χρόνος","Επιλέξτε έλεγχο χρόνου","Δοκιμάστε ξανά","Δεν βρέθηκαν αποτελέσματα","Επόμενη ερώτηση","Επανεκκίνηση τεστ","Έλεγχος απάντησης","Νέος γρίφος"],
+    "cs":["Zahájit partii","Časová kontrola","Vlastní časová kontrola","Vyberte časovou kontrolu","Zkusit znovu","Nebyly nalezeny žádné výsledky","Další otázka","Restartovat test","Zkontrolovat odpověď","Nová úloha"],
+    "hu":["Játszma indítása","Időkontroll","Egyéni időkontroll","Válassz időkontrollt","Próbáld újra","Nincs találat","Következő kérdés","Teszt újraindítása","Válasz ellenőrzése","Új feladvány"],
+    "ro":["Începe partida","Controlul timpului","Control personalizat al timpului","Alege controlul timpului","Încearcă din nou","Nu s-au găsit rezultate","Următoarea întrebare","Repornește testul","Verifică răspunsul","Problemă nouă"],
+    "sw":["Anza mchezo","Udhibiti wa muda","Udhibiti maalum wa muda","Chagua udhibiti wa muda","Jaribu tena","Hakuna matokeo yaliyopatikana","Swali linalofuata","Anzisha jaribio upya","Angalia jibu","Fumbo jipya"]
+  };
+  for (const [code, values] of Object.entries(COMMON_PHRASES)) {
+    MESSAGES[code] = { ...(MESSAGES[code] || {}), ...Object.fromEntries(COMMON_PHRASE_KEYS.map((key, index) => [key, values[index]])) };
+  }
+  MESSAGES["es"] = { ...MESSAGES["es-MX"], ...(MESSAGES["es"] || {}) };
+
   function translateString(value) {
     if (currentLanguage === "en") return value;
     const dictionary = MESSAGES[currentLanguage] || {};

@@ -1169,6 +1169,11 @@ window.addEventListener('beforeunload',function(){if(demoClockTimer)clearInterva
   if(!tournamentSlug||!roundSlug||!/^[A-Za-z0-9_-]{8}$/.test(roundId))return'';
   return'https://lichess.org/embed/broadcast/'+encodeURIComponent(tournamentSlug)+'/'+encodeURIComponent(roundSlug)+'/'+encodeURIComponent(roundId)+'?theme=brown&bg=dark';
  }
+ frame.addEventListener('load',function(){
+  if(embedUrl&&frame.getAttribute('src')===embedUrl){
+   status.textContent='Lichess broadcast viewer loaded. The broadcast content is provided by Lichess.';
+  }
+ });
  function loadBroadcast(){
   var next=parseBroadcastUrl(input.value);
   if(!next){
@@ -1176,7 +1181,7 @@ window.addEventListener('beforeunload',function(){if(demoClockTimer)clearInterva
    open.disabled=true;viewer.hidden=true;frame.removeAttribute('src');embedUrl='';return;
   }
   embedUrl=next;frame.src=next;viewer.hidden=false;open.disabled=false;
-  status.textContent='Lichess round loaded in the MaxChess viewer. The broadcast content is provided by Lichess.';
+  status.textContent='Opening the Lichess broadcast…';
  }
  load.addEventListener('click',loadBroadcast);
  input.addEventListener('keydown',function(event){if(event.key==='Enter')loadBroadcast()});

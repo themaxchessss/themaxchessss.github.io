@@ -153,7 +153,17 @@
     { "code": "ur", "name": "اردو" },
     { "code": "ta", "name": "தமிழ்" },
     { "code": "te", "name": "తెలుగు" },
-    { "code": "mr", "name": "मराठी" }
+    { "code": "mr", "name": "मराठी" },
+    { "code": "ga", "name": "Gaeilge" },
+    { "code": "cy", "name": "Cymraeg" },
+    { "code": "is", "name": "Íslenska" },
+    { "code": "et", "name": "Eesti" },
+    { "code": "lv", "name": "Latviešu" },
+    { "code": "lt", "name": "Lietuvių" },
+    { "code": "sl", "name": "Slovenščina" },
+    { "code": "sq", "name": "Shqip" },
+    { "code": "az", "name": "Azərbaycanca" },
+    { "code": "kk", "name": "Қазақша" }
 ];
 
   // Exact phrase translations only: chess notation, moves, usernames, numbers,
@@ -241,6 +251,16 @@
   // Complete the baseline navigation pack for every remaining selectable locale.
   // All language choices now have translated navigation labels rather than English-only fallbacks.
   const EXTRA_CORE_TRANSLATIONS = {
+    "ga":["Baile","Imir","Foghlaim","Féach","Pobal","Tuilleadh","Logáil isteach","Cláraigh","Cruthaigh cuntas","Puzail","Ceachtanna","Anailís","Traenáil","Comórtais","Clár ceannairí","Imreoirí","Próifíl","Socruithe","Cabhair","Ar ais","Sábháil","Cealaigh","Cuardaigh","Lean ar aghaidh","Ar aghaidh","Roimhe seo","Ar líne","As líne","Teanga"],
+    "cy":["Cartref","Chwarae","Dysgu","Gwylio","Cymuned","Mwy","Mewngofnodi","Cofrestru","Creu cyfrif","Posau","Gwersi","Dadansoddi","Hyfforddi","Twrnameintiau","Safle","Chwaraewyr","Proffil","Gosodiadau","Help","Nôl","Cadw","Canslo","Chwilio","Parhau","Nesaf","Blaenorol","Ar-lein","All-lein","Iaith"],
+    "is":["Heim","Spila","Læra","Horfa","Samfélag","Meira","Skrá inn","Nýskrá","Búa til reikning","Þrautir","Kennslustundir","Greining","Æfingar","Mót","Stigatafla","Keppendur","Prófíll","Stillingar","Hjálp","Til baka","Vista","Hætta við","Leita","Halda áfram","Næsta","Fyrri","Á netinu","Ónettengdur","Tungumál"],
+    "et":["Avaleht","Mängi","Õpi","Vaata","Kogukond","Veel","Logi sisse","Registreeru","Loo konto","Mõistatused","Õppetunnid","Analüüs","Treening","Turniirid","Edetabel","Mängijad","Profiil","Seaded","Abi","Tagasi","Salvesta","Tühista","Otsi","Jätka","Järgmine","Eelmine","Võrgus","Võrgust väljas","Keel"],
+    "lv":["Sākums","Spēlēt","Mācīties","Skatīties","Kopiena","Vairāk","Pieteikties","Reģistrēties","Izveidot kontu","Uzdevumi","Nodarbības","Analīze","Treniņš","Turnīri","Rangs","Spēlētāji","Profils","Iestatījumi","Palīdzība","Atpakaļ","Saglabāt","Atcelt","Meklēt","Turpināt","Nākamais","Iepriekšējais","Tiešsaistē","Bezsaistē","Valoda"],
+    "lt":["Pradžia","Žaisti","Mokytis","Žiūrėti","Bendruomenė","Daugiau","Prisijungti","Registruotis","Sukurti paskyrą","Užduotys","Pamokos","Analizė","Treniruotė","Turnyrai","Reitingai","Žaidėjai","Profilis","Nustatymai","Pagalba","Atgal","Išsaugoti","Atšaukti","Ieškoti","Tęsti","Kitas","Ankstesnis","Prisijungęs","Atsijungęs","Kalba"],
+    "sl":["Domov","Igraj","Uči se","Glej","Skupnost","Več","Prijava","Registracija","Ustvari račun","Uganke","Lekcije","Analiza","Trening","Turnirji","Lestvica","Igralci","Profil","Nastavitve","Pomoč","Nazaj","Shrani","Prekliči","Išči","Nadaljuj","Naprej","Prejšnji","Na spletu","Brez povezave","Jezik"],
+    "sq":["Kryefaqja","Luaj","Mëso","Shiko","Komuniteti","Më shumë","Hyr","Regjistrohu","Krijo llogari","Gjëegjëza","Mësime","Analizë","Stërvitje","Turne","Renditja","Lojtarët","Profili","Cilësimet","Ndihmë","Prapa","Ruaj","Anulo","Kërko","Vazhdo","Tjetër","I mëparshëm","Në linjë","Jashtë linje","Gjuha"],
+    "az":["Ana səhifə","Oyna","Öyrən","İzlə","İcma","Daha çox","Daxil ol","Qeydiyyatdan keç","Hesab yarat","Tapmacalar","Dərslər","Təhlil","Məşq","Turnirlər","Reytinq cədvəli","Oyunçular","Profil","Parametrlər","Kömək","Geri","Yadda saxla","Ləğv et","Axtar","Davam et","Növbəti","Əvvəlki","Onlayn","Oflayn","Dil"],
+    "kk":["Басты бет","Ойнау","Үйрену","Көру","Қауымдастық","Тағы","Кіру","Тіркелу","Тіркелгі ашу","Есептер","Сабақтар","Талдау","Жаттығу","Турнирлер","Көшбасшылар","Ойыншылар","Профиль","Баптаулар","Көмек","Артқа","Сақтау","Болдырмау","Іздеу","Жалғастыру","Келесі","Алдыңғы","Желіде","Желіде емес","Тіл"],
     "he":["דף הבית","שחק","למד","צפה","קהילה","עוד","התחברות","הרשמה","יצירת חשבון","חידות","שיעורים","ניתוח","אימון","טורנירים","טבלת מובילים","שחקנים","פרופיל","הגדרות","עזרה","חזרה","שמירה","ביטול","חיפוש","המשך","הבא","הקודם","מחובר","לא מחובר","שפה"],
     "bn":["হোম","খেলুন","শিখুন","দেখুন","কমিউনিটি","আরও","সাইন ইন","নিবন্ধন","অ্যাকাউন্ট তৈরি","ধাঁধা","পাঠ","বিশ্লেষণ","অনুশীলন","টুর্নামেন্ট","লিডারবোর্ড","খেলোয়াড়","প্রোফাইল","সেটিংস","সাহায্য","ফিরে যান","সংরক্ষণ","বাতিল","খুঁজুন","চালিয়ে যান","পরবর্তী","আগের","অনলাইন","অফলাইন","ভাষা"],
     "th":["หน้าแรก","เล่น","เรียนรู้","รับชม","ชุมชน","เพิ่มเติม","เข้าสู่ระบบ","สมัครสมาชิก","สร้างบัญชี","ปริศนา","บทเรียน","วิเคราะห์","ฝึกซ้อม","ทัวร์นาเมนต์","ตารางอันดับ","ผู้เล่น","โปรไฟล์","การตั้งค่า","ช่วยเหลือ","กลับ","บันทึก","ยกเลิก","ค้นหา","ดำเนินการต่อ","ถัดไป","ก่อนหน้า","ออนไลน์","ออฟไลน์","ภาษา"],

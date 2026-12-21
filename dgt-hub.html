@@ -60,7 +60,9 @@ footer{margin-top:25px;color:var(--muted);font-size:.88rem}
 </select></div>
 </div>
 <button id="showPath">Show my connection plan</button>
+<button id="copyPath" class="secondary" type="button">Copy connection plan</button>
 <div id="plan" class="notice" aria-live="polite" style="margin-top:14px">Choose your board and clock, then tap “Show my connection plan.”</div>
+<p id="copyStatus" class="status" role="status" aria-live="polite"></p>
 </section>
 
 <section class="panel">
@@ -130,6 +132,17 @@ parts.push('<strong>Next step:</strong> For multi-board tournaments, use the Max
 plan.innerHTML=parts.join('<br><br>');
 }
 document.getElementById('showPath').addEventListener('click',show);
+document.getElementById('copyPath').addEventListener('click',async()=>{
+const status=document.getElementById('copyStatus');
+const text=plan.innerText.trim();
+try{
+if(!navigator.clipboard||!navigator.clipboard.writeText)throw new Error('Clipboard unavailable');
+await navigator.clipboard.writeText(text);
+status.textContent='Connection plan copied. You can paste it into your notes or share it.';
+}catch(_){
+status.textContent='Copy is unavailable in this browser. Select the connection plan text and copy it manually.';
+}
+});
 if(/iPad|iPhone|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1)){
 const n=document.createElement('div');n.className='notice warn';n.style.marginTop='12px';n.textContent='You appear to be using an iPad or iPhone. Direct USB Web Serial connections are not supported in Safari on iPadOS. Pegasus and adapter-based routes need separate app/bridge support.';document.querySelector('header.hero').appendChild(n);
 }

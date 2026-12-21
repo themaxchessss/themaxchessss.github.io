@@ -567,7 +567,19 @@
     candy: { color: "#49214d", image: "radial-gradient(circle at 15% 20%,#ff9acb 0,transparent 30%),radial-gradient(circle at 85% 80%,#8ddcff 0,transparent 35%),linear-gradient(135deg,#49214d,#743e91)" },
     galaxy: { color: "#11112f", image: "radial-gradient(circle at 20% 20%,#a78bfa 0,transparent 24%),radial-gradient(circle at 80% 30%,#60a5fa 0,transparent 28%),linear-gradient(145deg,#11112f,#25134a,#102b50)" },
     emerald: { color: "#073c36", image: "linear-gradient(135deg,#073c36,#087f5b,#70a87f)" },
-    graphite: { color: "#202733", image: "linear-gradient(145deg,#202733,#465366,#18212d)" }
+    graphite: { color: "#202733", image: "linear-gradient(145deg,#202733,#465366,#18212d)" },
+    rose: { color: "#47243b", image: "linear-gradient(145deg,#47243b,#a64f78,#f0a6bd)" },
+    crimson: { color: "#350d20", image: "linear-gradient(145deg,#350d20,#8b1835,#d44b55)" },
+    cobalt: { color: "#071d50", image: "linear-gradient(145deg,#071d50,#174ea6,#4a90e2)" },
+    lavender: { color: "#30234e", image: "linear-gradient(145deg,#30234e,#7561a8,#c3b5e8)" },
+    copper: { color: "#422313", image: "linear-gradient(145deg,#422313,#a65d2e,#e6a15d)" },
+    ice: { color: "#17354a", image: "linear-gradient(145deg,#17354a,#80c8df,#e4f7fb)" },
+    lime: { color: "#20320b", image: "linear-gradient(145deg,#20320b,#70a91b,#d0e95a)" },
+    cherry: { color: "#4b1027", image: "radial-gradient(circle at 80% 20%,#ff9bb5 0,transparent 32%),linear-gradient(145deg,#4b1027,#a51d4a,#ed6682)" },
+    monochrome: { color: "#171717", image: "linear-gradient(145deg,#171717,#555,#b8b8b8)" },
+    rainbow: { color: "#35204e", image: "linear-gradient(120deg,#e85d75,#f6bd60,#70c1b3,#5b8def,#9b72cf)" },
+    volcano: { color: "#30120d", image: "radial-gradient(circle at 70% 15%,#ffb347 0,transparent 28%),linear-gradient(145deg,#30120d,#8c2f16,#d45a25)" },
+    sky: { color: "#17466b", image: "linear-gradient(145deg,#17466b,#72b9e8,#d8f0ff)" }
   };
 
   function applyBackground(name) {
@@ -577,7 +589,33 @@
     document.body.style.backgroundAttachment = "fixed";
     const selector = document.getElementById("mc-background-select");
     if (selector && selector.value !== name) selector.value = name;
-    try { localStorage.setItem("maxchess_site_background", name); } catch (_) {}
+    try {
+      localStorage.setItem("maxchess_site_background", name);
+      localStorage.removeItem("maxchess_site_background_url");
+    } catch (_) {}
+  }
+
+  function applyBackgroundUrl(rawUrl) {
+    let parsed;
+    try { parsed = new URL(String(rawUrl || "").trim()); } catch (_) {
+      alert("Enter a valid direct image URL beginning with https://");
+      return;
+    }
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+      alert("Background links must use http:// or https://");
+      return;
+    }
+    const safeUrl = parsed.href;
+    document.body.style.backgroundColor = "#101827";
+    document.body.style.backgroundImage = "url(" + JSON.stringify(safeUrl) + ")";
+    document.body.style.backgroundSize = "cover";
+    document.body.style.backgroundPosition = "center";
+    document.body.style.backgroundRepeat = "no-repeat";
+    document.body.style.backgroundAttachment = "fixed";
+    try {
+      localStorage.setItem("maxchess_site_background_url", safeUrl);
+      localStorage.setItem("maxchess_site_background", "custom");
+    } catch (_) {}
   }
 
   function addPicker() {
@@ -620,7 +658,19 @@
       ["candy", "🍬 Candy pop"],
       ["galaxy", "🚀 Galaxy quest"],
       ["emerald", "💎 Emerald hall"],
-      ["graphite", "⚡ Graphite tech"]
+      ["graphite", "⚡ Graphite tech"],
+      ["rose", "🌸 Rose garden"],
+      ["crimson", "❤️ Crimson night"],
+      ["cobalt", "🔷 Cobalt blue"],
+      ["lavender", "🪻 Lavender mist"],
+      ["copper", "🟠 Copper glow"],
+      ["ice", "🧊 Arctic ice"],
+      ["lime", "🍋 Electric lime"],
+      ["cherry", "🍒 Cherry pop"],
+      ["monochrome", "⚫ Monochrome"],
+      ["rainbow", "🌈 Rainbow gradient"],
+      ["volcano", "🌋 Volcano"],
+      ["sky", "☁️ Clear sky"]
     ];
     for (const [value, name] of backgrounds) {
       const option = document.createElement("option");
@@ -629,9 +679,21 @@
       backgroundSelect.appendChild(option);
     }
     backgroundSelect.addEventListener("change", () => applyBackground(backgroundSelect.value));
-    bar.append(backgroundLabel, backgroundSelect);
+    const backgroundUrlInput = document.createElement("input");
+    backgroundUrlInput.id = "mc-background-url";
+    backgroundUrlInput.type = "url";
+    backgroundUrlInput.placeholder = "Paste a background image link";
+    backgroundUrlInput.setAttribute("aria-label", "Paste a direct background image URL");
+    const backgroundUrlButton = document.createElement("button");
+    backgroundUrlButton.type = "button";
+    backgroundUrlButton.textContent = "Use image link";
+    backgroundUrlButton.addEventListener("click", () => applyBackgroundUrl(backgroundUrlInput.value));
+    backgroundUrlInput.addEventListener("keydown", event => {
+      if (event.key === "Enter") applyBackgroundUrl(backgroundUrlInput.value);
+    });
+    bar.append(backgroundLabel, backgroundSelect, backgroundUrlInput, backgroundUrlButton);
     const style = document.createElement("style");
-    style.textContent = "#maxchess-global-language{box-sizing:border-box;position:relative;z-index:25;display:flex;justify-content:flex-end;align-items:center;gap:9px;flex-wrap:wrap;padding:7px max(12px,env(safe-area-inset-right)) 7px max(12px,env(safe-area-inset-left));background:#091321;color:#f5f7fb;border-bottom:1px solid #53647a;font:600 13px/1.35 system-ui,-apple-system,sans-serif}#maxchess-global-language .mc-language-label{letter-spacing:.02em}#maxchess-global-language select{max-width:min(65vw,260px);min-width:145px;padding:7px 10px;border:1px solid #b58a35;border-radius:8px;background:#172536;color:#fff;font:inherit}#maxchess-global-language select:focus-visible{outline:3px solid #75bfff;outline-offset:2px}#pageLanguage,label[for=pageLanguage]{display:none!important}";
+    style.textContent = "#maxchess-global-language{box-sizing:border-box;position:relative;z-index:25;display:flex;justify-content:flex-end;align-items:center;gap:9px;flex-wrap:wrap;padding:7px max(12px,env(safe-area-inset-right)) 7px max(12px,env(safe-area-inset-left));background:#091321;color:#f5f7fb;border-bottom:1px solid #53647a;font:600 13px/1.35 system-ui,-apple-system,sans-serif}#maxchess-global-language .mc-language-label{letter-spacing:.02em}#maxchess-global-language select{max-width:min(65vw,260px);min-width:145px;padding:7px 10px;border:1px solid #b58a35;border-radius:8px;background:#172536;color:#fff;font:inherit}#maxchess-global-language select:focus-visible,#maxchess-global-language input:focus-visible,#maxchess-global-language button:focus-visible{outline:3px solid #75bfff;outline-offset:2px}#maxchess-global-language input{box-sizing:border-box;width:min(260px,65vw);min-width:145px;padding:7px 10px;border:1px solid #75bfff;border-radius:8px;background:#172536;color:#fff;font:inherit}#maxchess-global-language button{padding:7px 10px;border:1px solid #b58a35;border-radius:8px;background:#b58a35;color:#101827;font:700 13px/1.35 system-ui,-apple-system,sans-serif;cursor:pointer}#pageLanguage,label[for=pageLanguage]{display:none!important}";
     document.head.appendChild(style);
     document.body.insertBefore(bar, document.body.firstChild);
   }
@@ -668,8 +730,18 @@
     try { saved = localStorage.getItem("maxchess_site_language") || "en"; } catch (_) {}
     applyLanguage(saved);
     let background = "classic";
-    try { background = localStorage.getItem("maxchess_site_background") || "classic"; } catch (_) {}
-    applyBackground(background);
+    let backgroundUrl = "";
+    try {
+      background = localStorage.getItem("maxchess_site_background") || "classic";
+      backgroundUrl = localStorage.getItem("maxchess_site_background_url") || "";
+    } catch (_) {}
+    if (backgroundUrl) {
+      const urlInput = document.getElementById("mc-background-url");
+      if (urlInput) urlInput.value = backgroundUrl;
+      applyBackgroundUrl(backgroundUrl);
+    } else {
+      applyBackground(background);
+    }
     startObserver();
   }
 

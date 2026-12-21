@@ -141,7 +141,19 @@
     {
         "code": "sw",
         "name": "Kiswahili"
-    }
+    },
+    { "code": "af", "name": "Afrikaans" },
+    { "code": "ca", "name": "Català" },
+    { "code": "hr", "name": "Hrvatski" },
+    { "code": "sr", "name": "Српски" },
+    { "code": "sk", "name": "Slovenčina" },
+    { "code": "bg", "name": "Български" },
+    { "code": "fil", "name": "Filipino" },
+    { "code": "fa", "name": "فارسی" },
+    { "code": "ur", "name": "اردو" },
+    { "code": "ta", "name": "தமிழ்" },
+    { "code": "te", "name": "తెలుగు" },
+    { "code": "mr", "name": "मराठी" }
 ];
 
   // Exact phrase translations only: chess notation, moves, usernames, numbers,
@@ -238,7 +250,19 @@
     "fi":["Etusivu","Pelaa","Opi","Katso","Yhteisö","Lisää","Kirjaudu sisään","Rekisteröidy","Luo tili","Tehtävät","Oppitunnit","Analyysi","Harjoittelu","Turnaukset","Tulostaulukko","Pelaajat","Profiili","Asetukset","Ohje","Takaisin","Tallenna","Peruuta","Hae","Jatka","Seuraava","Edellinen","Verkossa","Poissa verkosta","Kieli"],
     "el":["Αρχική","Παίξε","Μάθε","Παρακολούθησε","Κοινότητα","Περισσότερα","Σύνδεση","Εγγραφή","Δημιουργία λογαριασμού","Γρίφοι","Μαθήματα","Ανάλυση","Προπόνηση","Τουρνουά","Κατάταξη","Παίκτες","Προφίλ","Ρυθμίσεις","Βοήθεια","Πίσω","Αποθήκευση","Ακύρωση","Αναζήτηση","Συνέχεια","Επόμενο","Προηγούμενο","Σε σύνδεση","Εκτός σύνδεσης","Γλώσσα"],
     "hu":["Kezdőlap","Játék","Tanulás","Nézés","Közösség","Tovább","Bejelentkezés","Regisztráció","Fiók létrehozása","Feladványok","Leckék","Elemzés","Edzés","Versenyek","Ranglista","Játékosok","Profil","Beállítások","Súgó","Vissza","Mentés","Mégse","Keresés","Folytatás","Következő","Előző","Online","Offline","Nyelv"],
-    "sw":["Nyumbani","Cheza","Jifunze","Tazama","Jumuiya","Zaidi","Ingia","Jisajili","Fungua akaunti","Mafumbo","Masomo","Uchambuzi","Mazoezi","Mashindano","Orodha ya viwango","Wachezaji","Wasifu","Mipangilio","Msaada","Rudi","Hifadhi","Ghairi","Tafuta","Endelea","Ifuatayo","Iliyotangulia","Mtandaoni","Nje ya mtandao","Lugha"]
+    "sw":["Nyumbani","Cheza","Jifunze","Tazama","Jumuiya","Zaidi","Ingia","Jisajili","Fungua akaunti","Mafumbo","Masomo","Uchambuzi","Mazoezi","Mashindano","Orodha ya viwango","Wachezaji","Wasifu","Mipangilio","Msaada","Rudi","Hifadhi","Ghairi","Tafuta","Endelea","Ifuatayo","Iliyotangulia","Mtandaoni","Nje ya mtandao","Lugha"],
+    "af":["Tuisblad","Speel","Leer","Kyk","Gemeenskap","Meer","Teken in","Registreer","Skep rekening","Raaisels","Lesse","Ontleding","Oefening","Toernooie","Ranglys","Spelers","Profiel","Instellings","Hulp","Terug","Stoor","Kanselleer","Soek","Gaan voort","Volgende","Vorige","Aanlyn","Vanlyn","Taal"],
+    "ca":["Inici","Juga","Aprèn","Mira","Comunitat","Més","Inicia sessió","Registra't","Crea un compte","Problemes","Lliçons","Anàlisi","Entrenament","Torneigs","Classificació","Jugadors","Perfil","Configuració","Ajuda","Enrere","Desa","Cancel·la","Cerca","Continua","Següent","Anterior","En línia","Fora de línia","Idioma"],
+    "hr":["Početna","Igraj","Uči","Gledaj","Zajednica","Više","Prijava","Registracija","Izradi račun","Zadaci","Lekcije","Analiza","Trening","Turniri","Poredak","Igrači","Profil","Postavke","Pomoć","Natrag","Spremi","Odustani","Pretraži","Nastavi","Sljedeće","Prethodno","Na mreži","Izvan mreže","Jezik"],
+    "sr":["Почетна","Играј","Учи","Гледај","Заједница","Још","Пријава","Регистрација","Направи налог","Задаци","Лекције","Анализа","Тренинг","Турнири","Ранг-листа","Играчи","Профил","Подешавања","Помоћ","Назад","Сачувај","Откажи","Претрага","Настави","Следеће","Претходно","На мрежи","Ван мреже","Језик"],
+    "sk":["Domov","Hraj","Uč sa","Sleduj","Komunita","Viac","Prihlásiť sa","Registrovať sa","Vytvoriť účet","Úlohy","Lekcie","Analýza","Tréning","Turnaje","Rebríček","Hráči","Profil","Nastavenia","Pomoc","Späť","Uložiť","Zrušiť","Hľadať","Pokračovať","Ďalej","Predchádzajúce","Online","Offline","Jazyk"],
+    "bg":["Начало","Играй","Учи","Гледай","Общност","Още","Вход","Регистрация","Създай акаунт","Задачи","Уроци","Анализ","Тренировка","Турнири","Класиране","Играчи","Профил","Настройки","Помощ","Назад","Запази","Отказ","Търси","Продължи","Следващо","Предишно","На линия","Извън линия","Език"],
+    "fil":["Home","Maglaro","Matuto","Manood","Komunidad","Higit pa","Mag-sign in","Mag-sign up","Gumawa ng account","Mga puzzle","Mga aralin","Pagsusuri","Pagsasanay","Mga torneo","Leaderboard","Mga manlalaro","Profile","Mga setting","Tulong","Bumalik","I-save","Kanselahin","Maghanap","Magpatuloy","Susunod","Nakaraan","Online","Offline","Wika"],
+    "fa":["خانه","بازی","یادگیری","تماشا","انجمن","بیشتر","ورود","ثبت‌نام","ساخت حساب","معماها","درس‌ها","تحلیل","تمرین","مسابقات","جدول رتبه‌بندی","بازیکنان","نمایه","تنظیمات","راهنما","بازگشت","ذخیره","لغو","جستجو","ادامه","بعدی","قبلی","آنلاین","آفلاین","زبان"],
+    "ur":["صفحہ اول","کھیلیں","سیکھیں","دیکھیں","کمیونٹی","مزید","لاگ ان","سائن اپ","اکاؤنٹ بنائیں","پہیلیاں","اسباق","تجزیہ","مشق","ٹورنامنٹس","درجہ بندی","کھلاڑی","پروفائل","ترتیبات","مدد","واپس","محفوظ کریں","منسوخ","تلاش","جاری رکھیں","اگلا","پچھلا","آن لائن","آف لائن","زبان"],
+    "ta":["முகப்பு","விளையாடு","கற்றுக்கொள்","பார்","சமூகம்","மேலும்","உள்நுழை","பதிவு செய்","கணக்கை உருவாக்கு","புதிர்கள்","பாடங்கள்","பகுப்பாய்வு","பயிற்சி","போட்டிகள்","தரவரிசை","வீரர்கள்","சுயவிவரம்","அமைப்புகள்","உதவி","பின்செல்","சேமி","ரத்து செய்","தேடு","தொடர்க","அடுத்து","முந்தையது","இணைப்பு","இணைப்பில்லை","மொழி"],
+    "te":["హోమ్","ఆడు","నేర్చుకో","చూడు","సంఘం","మరిన్ని","సైన్ ఇన్","సైన్ అప్","ఖాతా సృష్టించు","పజిల్స్","పాఠాలు","విశ్లేషణ","శిక్షణ","టోర్నమెంట్లు","ర్యాంకింగ్","ఆటగాళ్లు","ప్రొఫైల్","సెట్టింగ్‌లు","సహాయం","వెనుకకు","భద్రపరచు","రద్దు","వెతుకు","కొనసాగించు","తర్వాత","మునుపటి","ఆన్‌లైన్","ఆఫ్‌లైన్","భాష"],
+    "mr":["मुख्यपृष्ठ","खेळा","शिका","पाहा","समुदाय","अधिक","साइन इन","नोंदणी","खाते तयार करा","कोडी","धडे","विश्लेषण","सराव","स्पर्धा","क्रमवारी","खेळाडू","प्रोफाइल","सेटिंग्ज","मदत","मागे","जतन करा","रद्द करा","शोधा","पुढे चला","पुढील","मागील","ऑनलाइन","ऑफलाइन","भाषा"]
   };
   for (const [code, values] of Object.entries(EXTRA_CORE_TRANSLATIONS)) {
     MESSAGES[code] = Object.fromEntries(CORE_KEYS.map((key, index) => [key, values[index]]));
@@ -511,11 +535,18 @@
   }
 
   const BACKGROUND_STYLES = {
-    classic: { color: "#0b1220", image: "none" },
-    midnight: { color: "#081b35", image: "linear-gradient(145deg,#081b35,#142d50)" },
-    forest: { color: "#10251d", image: "linear-gradient(145deg,#10251d,#214936)" },
-    royal: { color: "#211438", image: "linear-gradient(145deg,#211438,#40245f)" },
-    light: { color: "#f1eadc", image: "linear-gradient(145deg,#f1eadc,#d9e3eb)" }
+    classic: { color: "#0b1220", image: "linear-gradient(145deg,#0b1220,#172536)" },
+    midnight: { color: "#081b35", image: "linear-gradient(145deg,#081b35,#142d50,#263c70)" },
+    forest: { color: "#10251d", image: "linear-gradient(145deg,#10251d,#214936,#426b45)" },
+    royal: { color: "#211438", image: "linear-gradient(145deg,#211438,#40245f,#704080)" },
+    light: { color: "#f1eadc", image: "linear-gradient(145deg,#f1eadc,#d9e3eb)" },
+    sunset: { color: "#391b3d", image: "radial-gradient(circle at 80% 10%,#ffb45e 0,transparent 34%),linear-gradient(135deg,#391b3d,#9d3f65,#ed8754)" },
+    aurora: { color: "#092b35", image: "radial-gradient(ellipse at 15% 15%,#39d6a0 0,transparent 35%),radial-gradient(ellipse at 85% 20%,#6385ff 0,transparent 38%),linear-gradient(145deg,#092b35,#17254c)" },
+    ocean: { color: "#073b55", image: "radial-gradient(circle at 75% 15%,#7ee7e8 0,transparent 30%),linear-gradient(145deg,#073b55,#087e9b,#164b78)" },
+    candy: { color: "#49214d", image: "radial-gradient(circle at 15% 20%,#ff9acb 0,transparent 30%),radial-gradient(circle at 85% 80%,#8ddcff 0,transparent 35%),linear-gradient(135deg,#49214d,#743e91)" },
+    galaxy: { color: "#11112f", image: "radial-gradient(circle at 20% 20%,#a78bfa 0,transparent 24%),radial-gradient(circle at 80% 30%,#60a5fa 0,transparent 28%),linear-gradient(145deg,#11112f,#25134a,#102b50)" },
+    emerald: { color: "#073c36", image: "linear-gradient(135deg,#073c36,#087f5b,#70a87f)" },
+    graphite: { color: "#202733", image: "linear-gradient(145deg,#202733,#465366,#18212d)" }
   };
 
   function applyBackground(name) {
@@ -558,12 +589,25 @@
       const backgroundSelect = document.createElement("select");
       backgroundSelect.id = "mc-background-select";
       backgroundSelect.setAttribute("aria-label", "Choose a background");
+      const backgroundLabel = document.createElement("label");
+      backgroundLabel.htmlFor = "mc-background-select";
+      backgroundLabel.textContent = "🎨 Boardroom vibe";
+      const backgroundSelect = document.createElement("select");
+      backgroundSelect.id = "mc-background-select";
+      backgroundSelect.setAttribute("aria-label", "Choose a MaxChess background");
       const backgrounds = [
-        ["classic", "Classic dark"],
-        ["midnight", "Midnight blue"],
-        ["forest", "Forest green"],
-        ["royal", "Royal purple"],
-        ["light", "Warm light"]
+        ["classic", "♟️ Classic arena"],
+        ["midnight", "🌌 Midnight blue"],
+        ["forest", "🌲 Forest green"],
+        ["royal", "👑 Royal purple"],
+        ["light", "☀️ Warm light"],
+        ["sunset", "🌅 Sunset glow"],
+        ["aurora", "✨ Aurora lights"],
+        ["ocean", "🌊 Ocean wave"],
+        ["candy", "🍬 Candy pop"],
+        ["galaxy", "🚀 Galaxy quest"],
+        ["emerald", "💎 Emerald hall"],
+        ["graphite", "⚡ Graphite tech"]
       ];
       for (const [value, name] of backgrounds) {
         const option = document.createElement("option");

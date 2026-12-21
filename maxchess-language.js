@@ -510,6 +510,24 @@
     window.dispatchEvent(new CustomEvent("maxchess:languagechange", { detail: { language: currentLanguage } }));
   }
 
+  const BACKGROUND_STYLES = {
+    classic: { color: "#0b1220", image: "none" },
+    midnight: { color: "#081b35", image: "linear-gradient(145deg,#081b35,#142d50)" },
+    forest: { color: "#10251d", image: "linear-gradient(145deg,#10251d,#214936)" },
+    royal: { color: "#211438", image: "linear-gradient(145deg,#211438,#40245f)" },
+    light: { color: "#f1eadc", image: "linear-gradient(145deg,#f1eadc,#d9e3eb)" }
+  };
+
+  function applyBackground(name) {
+    const choice = BACKGROUND_STYLES[name] || BACKGROUND_STYLES.classic;
+    document.body.style.backgroundColor = choice.color;
+    document.body.style.backgroundImage = choice.image;
+    document.body.style.backgroundAttachment = "fixed";
+    const selector = document.getElementById("mc-background-select");
+    if (selector && selector.value !== name) selector.value = name;
+    try { localStorage.setItem("maxchess_site_background", name); } catch (_) {}
+  }
+
   function addPicker() {
     if (document.getElementById("maxchess-global-language")) return;
     const bar = document.createElement("div");
@@ -530,6 +548,32 @@
     }
     select.addEventListener("change", () => applyLanguage(select.value));
     bar.append(label, select);
+
+    // Keep the homepage unchanged; offer page-background choices on other pages.
+    const isHomePage = location.pathname === "/" || /\/index\.html$/i.test(location.pathname);
+    if (!isHomePage) {
+      const backgroundLabel = document.createElement("label");
+      backgroundLabel.htmlFor = "mc-background-select";
+      backgroundLabel.textContent = "🎨 Background";
+      const backgroundSelect = document.createElement("select");
+      backgroundSelect.id = "mc-background-select";
+      backgroundSelect.setAttribute("aria-label", "Choose a background");
+      const backgrounds = [
+        ["classic", "Classic dark"],
+        ["midnight", "Midnight blue"],
+        ["forest", "Forest green"],
+        ["royal", "Royal purple"],
+        ["light", "Warm light"]
+      ];
+      for (const [value, name] of backgrounds) {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = name;
+        backgroundSelect.appendChild(option);
+      }
+      backgroundSelect.addEventListener("change", () => applyBackground(backgroundSelect.value));
+      bar.append(backgroundLabel, backgroundSelect);
+    }
     const style = document.createElement("style");
     style.textContent = "#maxchess-global-language{box-sizing:border-box;position:relative;z-index:25;display:flex;justify-content:flex-end;align-items:center;gap:9px;flex-wrap:wrap;padding:7px max(12px,env(safe-area-inset-right)) 7px max(12px,env(safe-area-inset-left));background:#091321;color:#f5f7fb;border-bottom:1px solid #53647a;font:600 13px/1.35 system-ui,-apple-system,sans-serif}#maxchess-global-language .mc-language-label{letter-spacing:.02em}#maxchess-global-language select{max-width:min(65vw,260px);min-width:145px;padding:7px 10px;border:1px solid #b58a35;border-radius:8px;background:#172536;color:#fff;font:inherit}#maxchess-global-language select:focus-visible{outline:3px solid #75bfff;outline-offset:2px}#pageLanguage,label[for=pageLanguage]{display:none!important}";
     document.head.appendChild(style);
@@ -567,6 +611,11 @@
     let saved = "en";
     try { saved = localStorage.getItem("maxchess_site_language") || "en"; } catch (_) {}
     applyLanguage(saved);
+    if (location.pathname !== "/" && !/\/index\.html$/i.test(location.pathname)) {
+      let background = "classic";
+      try { background = localStorage.getItem("maxchess_site_background") || "classic"; } catch (_) {}
+      applyBackground(background);
+    }
     startObserver();
   }
 

@@ -392,7 +392,8 @@
   for (const [code, values] of Object.entries(COMMUNITY_PHRASES)) {
     MESSAGES[code] = { ...(MESSAGES[code] || {}), ...Object.fromEntries(COMMUNITY_PHRASE_KEYS.map((key, index) => [key, values[index]])) };
   }
-\n  MESSAGES["es"] = { ...MESSAGES["es-MX"], ...(MESSAGES["es"] || {}) };
+
+  MESSAGES["es"] = { ...MESSAGES["es-MX"], ...(MESSAGES["es"] || {}) };
 
   function translateString(value) {
     if (currentLanguage === "en") return value;
@@ -583,12 +584,6 @@
     // Keep the homepage unchanged; offer page-background choices on other pages.
     const isHomePage = location.pathname === "/" || /\/index\.html$/i.test(location.pathname);
     if (!isHomePage) {
-      const backgroundLabel = document.createElement("label");
-      backgroundLabel.htmlFor = "mc-background-select";
-      backgroundLabel.textContent = "🎨 Background";
-      const backgroundSelect = document.createElement("select");
-      backgroundSelect.id = "mc-background-select";
-      backgroundSelect.setAttribute("aria-label", "Choose a background");
       const backgroundLabel = document.createElement("label");
       backgroundLabel.htmlFor = "mc-background-select";
       backgroundLabel.textContent = "🎨 Boardroom vibe";

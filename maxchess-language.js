@@ -463,7 +463,7 @@
   function translateTextNode(node) {
     if (!node || !node.parentElement) return;
     const parent = node.parentElement;
-    if (parent.closest("#maxchess-global-language,script,style,noscript,code,pre,textarea,input,select,[contenteditable='true'],[data-no-translate]")) return;
+    if (parent.closest("#maxchess-global-language,script,style,noscript,code,pre,textarea,input,[contenteditable='true'],[data-no-translate]")) return;
     const liveText = node.nodeValue;
     const lastRendered = lastTranslatedText.get(node);
     // Page scripts often reuse a text node for changing status messages.

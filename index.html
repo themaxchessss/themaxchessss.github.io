@@ -1263,6 +1263,7 @@ input[type="number"]{
    <button class="navitem" data-page="computer">Play computer</button>
    <button class="navitem" data-page="mystery-bots">Monthly bot challenge</button>
    <button class="navitem" data-page="bots">🤖 Daily, Weekly &amp; Yearly Bots</button>
+   <a class="navitem" href="./maxchess-private-areas.html">🔒 Private Areas</a>
   </div></div>
   <div class="navgroup"><button type="button" class="navtop navitem" data-page="puzzles">Puzzles</button></div>
   <button type="button" class="navtop navitem" data-page="watch">Watch</button>
@@ -1452,6 +1453,12 @@ input[type="number"]{
 </section>
 <section class="pageview" id="page-play">
  <div class="welcome"><div><h1>Play chess</h1><p>A fresh game is just one move away.</p></div><span class="badge">✦ Free to play</span></div>
+ <section class="puzzlebox" aria-labelledby="privateAreasPlayTitle" style="margin:0 0 14px">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
+   <div><h2 id="privateAreasPlayTitle" style="margin:0 0 4px">🔒 Private Areas</h2><p class="muted" style="margin:0">Create password-protected spaces for your own MaxChess content. Sign in with your normal MaxChess account.</p></div>
+   <a class="greenbtn" href="./maxchess-private-areas.html" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none">Open Private Areas →</a>
+  </div>
+ </section>
  <section class="puzzlebox" id="unfinishedGamePanel" style="margin:0 0 14px;border:1px solid var(--gold,#c9a64a)" hidden aria-live="polite">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><h2 style="margin:0">⏯ Your unfinished game</h2><p class="muted" id="unfinishedGameSummary" style="margin:5px 0 0">Your saved game is ready to continue.</p></div><span class="badge">Saved on this device</span></div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="greenbtn" type="button" id="resumeUnfinishedGame">▶ Resume game</button><button class="toolbtn" type="button" id="discardUnfinishedGame">Discard saved game</button></div>

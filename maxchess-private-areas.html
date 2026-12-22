@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MaxChess Private Area Manager</title>
+<style>
+:root{color-scheme:dark;--bg:#090d17;--panel:#141c2c;--line:#2a3850;--text:#edf3ff;--muted:#a9b8d0;--blue:#48a7ff;--gold:#e4bd55}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#152642,var(--bg) 65%);color:var(--text);font:16px/1.5 system-ui,sans-serif;padding:28px 16px}.wrap{max-width:900px;margin:auto}h1,h2{line-height:1.2}h1{font-size:clamp(1.8rem,5vw,2.6rem)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0}label{display:block;font-weight:650;margin:12px 0 5px}input,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:#0c1422;color:var(--text);font:inherit}textarea{min-height:150px;resize:vertical}button,.linkbtn{display:inline-block;border:0;border-radius:9px;padding:11px 16px;background:var(--blue);color:#07111e;font-weight:750;cursor:pointer;text-decoration:none;margin:8px 8px 0 0}button.secondary{background:#33435c;color:var(--text)}button.danger{background:#8f3c4c;color:white}.muted{color:var(--muted)}.notice{border-left:4px solid var(--gold);padding:10px 14px;background:#2a2416;border-radius:7px}.hidden{display:none!important}.area{border:1px solid var(--line);border-radius:10px;padding:13px;margin:10px 0}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.small{font-size:.9rem}.status{min-height:1.5em;color:#b9d8ff;white-space:pre-wrap}a{color:#91caff}
+</style>
+</head>
+<body><main class="wrap">
+<p><a href="/">← Back to MaxChess</a></p>
+<h1>🔒 Private Areas & Passwords</h1>
+<p class="muted">Manage the site entrance password and create separate password-protected pages.</p>
+<section id="loginPanel" class="panel">
+<h2>Owner sign-in</h2><p class="muted">Sign in with your existing MaxChess account. Only the registered owner account can manage these settings.</p>
+<label for="email">Account email</label><input id="email" type="email" autocomplete="username">
+<label for="password">Account password</label><input id="password" type="password" autocomplete="current-password">
+<button id="loginBtn">Sign in</button><p id="loginStatus" class="status" role="status"></p>
+</section>
+<div id="manager" class="hidden">
+<section class="panel">
+<h2>Whole-site entrance password</h2>
+<p class="notice"><b>Important:</b> GitHub Pages publishes static HTML files publicly. This entrance screen hides the site behind a password during normal browsing, but it does not make existing HTML/source files confidential. Do not put secrets in ordinary MaxChess pages. The separate private-area pages below keep their text in Supabase and release it only after the server verifies the password.</p>
+<label class="row"><span><input id="siteGateEnabled" type="checkbox" style="width:auto;margin-right:8px">Enable the site-wide entrance screen</span></label>
+<label for="siteGatePassword">New site password (leave blank to keep the current one)</label><input id="siteGatePassword" type="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="At least 8 characters">
+<button id="saveSiteGate">Save site entrance</button><p id="siteGateStatus" class="status" role="status"></p>
+</section>
+<section class="panel">
+<h2 id="formTitle">Create a private area</h2>
+<p class="muted">Each area gets its own password and a shareable page link. The text is stored in Supabase, not in the public HTML repository.</p>
+<input id="areaId" type="hidden">
+<label for="areaTitle">Area title</label><input id="areaTitle" maxlength="100" placeholder="Example: Private team room">
+<label for="areaSlug">Short link name</label><input id="areaSlug" maxlength="48" pattern="[a-z0-9-]+" placeholder="private-team-room">
+<label for="areaContent">Private text</label><textarea id="areaContent" maxlength="50000" placeholder="Write the information for this private area."></textarea>
+<label for="areaPassword">Area password</label><input id="areaPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="At least 8 characters (required for a new area)">
+<p class="muted small">When editing, leave the password blank to keep the current password. Passwords are stored as salted PBKDF2 hashes, never as readable text.</p>
+<button id="saveArea">Save private area</button><button id="clearArea" class="secondary">Clear form</button><p id="areaStatus" class="status" role="status"></p>
+</section>
+<section class="panel"><h2>Your private areas</h2><div id="areaList" aria-live="polite">Loading…</div></section>
+<button id="signOut" class="secondary">Sign out</button>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(()=>{
+"use strict";
+const SUPABASE_URL="https://bvukakfhkebpsviehirr.supabase.co";
+const SUPABASE_KEY="sb_publishable_YTyppUkZGBFHmaNOg2ZSMg_xiFJw2rG";
+const OWNER_ID="f686e7f3-45ee-47bd-9279-c835b088744b";
+const $=id=>document.getElementById(id);
+const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+let currentUser=null;
+function status(id,message){$(id).textContent=message||""}
+function showManager(user){currentUser=user;const owner=user?.id===OWNER_ID;$("loginPanel").classList.toggle("hidden",owner);$("manager").classList.toggle("hidden",!owner);if(!owner&&user)status("loginStatus","This signed-in account is not the registered MaxChess owner.");if(owner)loadAreas()}
+async function call(action,payload={}){const {data,error}=await client.functions.invoke("maxchess-private-areas",{body:{action,...payload}});if(error)throw new Error(data?.error||error.message||"The request failed.");if(data?.error)throw new Error(data.error);return data}
+async function loadAreas(){try{const data=await call("list");$("siteGateEnabled").checked=!!data.site_gate_enabled;const host=$("areaList");host.replaceChildren();if(!data.areas?.length){host.textContent="No private areas yet.";return}for(const area of data.areas){const card=document.createElement("article");card.className="area";const title=document.createElement("b");title.textContent=area.title;const detail=document.createElement("p");detail.className="muted small";detail.textContent="/maxchess-private-area.html?area="+area.slug+" · "+(area.enabled?"Enabled":"Disabled");const link=document.createElement("a");link.href="/maxchess-private-area.html?area="+encodeURIComponent(area.slug);link.textContent="Open private page";link.target="_blank";const edit=document.createElement("button");edit.className="secondary";edit.textContent="Edit";edit.addEventListener("click",()=>{ $("areaId").value=area.id;$("areaTitle").value=area.title;$("areaSlug").value=area.slug;$("areaContent").value="";$("areaPassword").value="";$("formTitle").textContent="Edit private area";status("areaStatus","Editing "+area.title+". The current password is not displayed.");window.scrollTo({top:0,behavior:"smooth"});loadAreaContent(area.id)});const del=document.createElement("button");del.className="danger";del.textContent="Delete";del.addEventListener("click",async()=>{if(!confirm("Delete "+area.title+"? Its private page and content will no longer be available."))return;try{await call("delete",{id:area.id});await loadAreas()}catch(e){status("areaStatus",e.message)}});card.append(title,detail,link,edit,del);host.append(card)}}catch(e){status("areaStatus",e.message);$("areaList").textContent="Could not load private areas."}}
+async function loadAreaContent(id){try{const {data,error}=await client.from("maxchess_private_areas").select("content").eq("id",id).single();if(error)throw error;$("areaContent").value=data.content||""}catch(e){status("areaStatus","The content is stored privately. Could not load it directly; create a new area or try again.")}}
+$("loginBtn").addEventListener("click",async()=>{status("loginStatus","Signing in…");const {data,error}=await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error){status("loginStatus",error.message);return}showManager(data.user)});
+$("saveSiteGate").addEventListener("click",async()=>{status("siteGateStatus","Saving…");try{const result=await call("site_gate",{enabled:$("siteGateEnabled").checked,password:$("siteGatePassword").value});$("siteGatePassword").value="";status("siteGateStatus",result.site_gate_enabled?"Site entrance enabled.":"Site entrance disabled.");}catch(e){status("siteGateStatus",e.message)}});
+$("saveArea").addEventListener("click",async()=>{status("areaStatus","Saving…");try{const payload={id:$("areaId").value||undefined,title:$("areaTitle").value,slug:$("areaSlug").value.trim().toLowerCase(),content:$("areaContent").value,password:$("areaPassword").value};await call("save",payload);status("areaStatus","Private area saved.");clearForm();await loadAreas()}catch(e){status("areaStatus",e.message)}});
+function clearForm(){$("areaId").value="";$("areaTitle").value="";$("areaSlug").value="";$("areaContent").value="";$("areaPassword").value="";$("formTitle").textContent="Create a private area"}
+$("clearArea").addEventListener("click",clearForm);
+$("signOut").addEventListener("click",async()=>{await client.auth.signOut();showManager(null);status("loginStatus","Signed out.")});
+client.auth.getSession().then(({data})=>showManager(data.session?.user||null));
+client.auth.onAuthStateChange((_event,session)=>showManager(session?.user||null));
+})();
+</script>
+</body></html>

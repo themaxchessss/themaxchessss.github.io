@@ -33,13 +33,16 @@
 "use strict";
 const URL="https://bvukakfhkebpsviehirr.supabase.co/functions/v1/maxchess-private-areas",KEY="sb_publishable_YTyppUkZGBFHmaNOg2ZSMg_xiFJw2rG",slug=new URLSearchParams(location.search).get("area")||"";
 const $=id=>document.getElementById(id);
-const authClient=window.supabase.createClient("https://bvukakfhkebpsviehirr.supabase.co",KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+let authClient=null;
+try{if(window.supabase?.createClient)authClient=window.supabase.createClient("https://bvukakfhkebpsviehirr.supabase.co",KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})}catch{}
 let unlockedPassword="";
 let currentUser=null;
 const localDateTime=value=>{const d=new Date(value.getTime()-value.getTimezoneOffset()*60000);return d.toISOString().slice(0,16)};
 $("tournamentStart").value=localDateTime(new Date(Date.now()+86400000));
-authClient.auth.getSession().then(({data})=>{currentUser=data.session?.user||null;updateTournamentAuth()});
-authClient.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;updateTournamentAuth()});
+if(authClient){
+  authClient.auth.getSession().then(({data})=>{currentUser=data.session?.user||null;updateTournamentAuth()});
+  authClient.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;updateTournamentAuth()});
+}
 function updateTournamentAuth(){
   $("tournamentSignIn").hidden=!!currentUser;
   $("tournamentCreateNote").textContent=currentUser?"Only the owner of this private area can create tournaments.":"Sign in with MaxChess to create or join tournaments.";
@@ -47,7 +50,7 @@ function updateTournamentAuth(){
   $("tournamentSignInLink").href="/?maxchessAuth=login&returnTo="+encodeURIComponent(returnTo);
 }
 async function tournamentCall(action,extra={}){
-  const session=(await authClient.auth.getSession()).data.session;
+  const session=authClient?(await authClient.auth.getSession()).data.session:null;
   const headers={"Content-Type":"application/json","apikey":KEY};
   if(session?.access_token)headers.Authorization="Bearer "+session.access_token;
   const response=await fetch(URL,{method:"POST",headers,body:JSON.stringify({action,slug,password:unlockedPassword,...extra})});

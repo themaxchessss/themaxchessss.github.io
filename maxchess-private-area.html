@@ -2,8 +2,113 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MaxChess Private Area</title>
 <style>
 :root{color-scheme:dark;--bg:#090d17;--panel:#141c2c;--line:#2a3850;--text:#edf3ff;--muted:#a9b8d0;--blue:#48a7ff}*{box-sizing:border-box}body{margin:0;padding:28px 16px;background:radial-gradient(ellipse at top,#152642,var(--bg) 65%);color:var(--text);font:16px/1.6 system-ui,sans-serif}.wrap{max-width:760px;margin:auto}.panel{margin-top:24px;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:16px}input{width:100%;padding:13px;border-radius:9px;border:1px solid var(--line);background:#0c1422;color:var(--text);font:inherit}button{margin-top:12px;padding:12px 18px;border:0;border-radius:9px;background:var(--blue);font-weight:750;cursor:pointer}#content{white-space:pre-wrap;overflow-wrap:anywhere}a{color:#91caff}.status{min-height:1.5em;color:#b9d8ff}
-</style><script src="/maxchess-site-gate.js"></script>
-</head><body><main class="wrap"><p><a href="/">← MaxChess</a></p><h1 id="title">🔒 Private area</h1><section id="lock" class="panel"><p>This page is password protected. Enter the password provided by the area owner.</p><label for="password">Area password</label><input id="password" type="password" autocomplete="current-password" maxlength="128"><button id="unlock">Unlock private area</button><p id="status" class="status" role="status"></p></section><section id="privateContent" class="panel" hidden><h2 id="contentTitle"></h2><div id="content"></div></section></main>
+#privateTournaments select,#privateTournaments input,#privateTournaments textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:#0c1422;color:var(--text);font:inherit}#privateTournaments label{display:block;margin:12px 0 5px}#privateTournaments .tournament-card{margin:14px 0;padding:16px;border:1px solid var(--line);border-radius:12px;background:#0c1422}#privateTournaments .tournament-card h3{margin:0 0 6px}#privateTournaments .tournament-meta{color:var(--muted);font-size:.92rem}#privateTournaments .tournament-roster{margin:8px 0;padding-left:22px}#privateTournaments .tournament-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}#privateTournaments .status{white-space:pre-wrap}</style><script src="/maxchess-site-gate.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head><body><main class="wrap"><p><a href="/">← MaxChess</a></p><h1 id="title">🔒 Private area</h1><section id="lock" class="panel"><p>This page is password protected. Enter the password provided by the area owner.</p><label for="password">Area password</label><input id="password" type="password" autocomplete="current-password" maxlength="128"><button id="unlock">Unlock private area</button><p id="status" class="status" role="status"></p></section><section id="privateContent" class="panel" hidden><h2 id="contentTitle"></h2><div id="content"></div></section><section id="privateTournaments" class="panel" hidden>
+<h2>🏆 Private tournaments</h2>
+<p>Run chess competitions just for this private area. Members who know this area's password can view events and register with their MaxChess account.</p>
+<div id="tournamentSignIn" hidden><p>Sign in with your normal MaxChess account to register or create a tournament.</p><a id="tournamentSignInLink" href="/">Sign in with MaxChess</a></div>
+<div id="tournamentCreate">
+<h3>Create a tournament</h3>
+<p class="status" id="tournamentCreateNote">Only the owner of this private area can create tournaments.</p>
+<form id="tournamentForm">
+<label for="tournamentName">Tournament name</label><input id="tournamentName" maxlength="70" minlength="3" required placeholder="Friday Night Blitz">
+<label for="tournamentDescription">Description (optional)</label><textarea id="tournamentDescription" maxlength="500" rows="2" placeholder="A short note for players"></textarea>
+<div class="tournament-grid">
+<div><label for="tournamentTimeControl">Time control</label><select id="tournamentTimeControl"><option>3+0</option><option>5+0</option><option selected>10+0</option><option>15+10</option><option>1+0</option><option>0+0</option></select></div>
+<div><label for="tournamentStart">Start date and time</label><input id="tournamentStart" type="datetime-local" required></div>
+<div><label for="tournamentRounds">Rounds</label><input id="tournamentRounds" type="number" min="1" max="10" value="3" required></div>
+<div><label for="tournamentMaxPlayers">Player limit</label><input id="tournamentMaxPlayers" type="number" min="2" max="64" value="32" required></div>
+</div>
+<button id="createTournamentButton" type="submit">Create private tournament</button>
+</form>
+<p id="tournamentCreateStatus" class="status" role="status"></p>
+</div>
+<hr>
+<h3>Upcoming and past tournaments</h3>
+<div id="privateTournamentList" aria-live="polite">Unlock this private area to view tournaments.</div>
+<p id="privateTournamentStatus" class="status" role="status"></p>
+</section></main>
 <script>
-(()=>{"use strict";const URL="https://bvukakfhkebpsviehirr.supabase.co/functions/v1/maxchess-private-areas",KEY="sb_publishable_YTyppUkZGBFHmaNOg2ZSMg_xiFJw2rG",slug=new URLSearchParams(location.search).get("area")||"";const $=id=>document.getElementById(id);$("unlock").addEventListener("click",async()=>{const password=$("password").value;$("status").textContent="Checking password…";$("unlock").disabled=true;try{const response=await fetch(URL,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({action:"unlock",slug,password})});const data=await response.json();if(!response.ok||!data.unlocked)throw new Error(data.error||"Could not unlock this area.");$("lock").hidden=true;$("privateContent").hidden=false;$("title").textContent="🔓 "+data.title;$("contentTitle").textContent=data.title;$("content").textContent=data.content||"";$("password").value=""}catch(e){$("status").textContent=e.message||"Could not unlock this area."}finally{$("unlock").disabled=false}});$("password").addEventListener("keydown",e=>{if(e.key==="Enter")$("unlock").click()});})();
+(()=>{
+"use strict";
+const URL="https://bvukakfhkebpsviehirr.supabase.co/functions/v1/maxchess-private-areas",KEY="sb_publishable_YTyppUkZGBFHmaNOg2ZSMg_xiFJw2rG",slug=new URLSearchParams(location.search).get("area")||"";
+const $=id=>document.getElementById(id);
+const authClient=window.supabase.createClient("https://bvukakfhkebpsviehirr.supabase.co",KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+let unlockedPassword="";
+let currentUser=null;
+const localDateTime=value=>{const d=new Date(value.getTime()-value.getTimezoneOffset()*60000);return d.toISOString().slice(0,16)};
+$("tournamentStart").value=localDateTime(new Date(Date.now()+86400000));
+authClient.auth.getSession().then(({data})=>{currentUser=data.session?.user||null;updateTournamentAuth()});
+authClient.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;updateTournamentAuth()});
+function updateTournamentAuth(){
+  $("tournamentSignIn").hidden=!!currentUser;
+  $("tournamentCreateNote").textContent=currentUser?"Only the owner of this private area can create tournaments.":"Sign in with MaxChess to create or join tournaments.";
+  const returnTo=location.pathname+location.search;
+  $("tournamentSignInLink").href="/?maxchessAuth=login&returnTo="+encodeURIComponent(returnTo);
+}
+async function tournamentCall(action,extra={}){
+  const session=(await authClient.auth.getSession()).data.session;
+  const headers={"Content-Type":"application/json","apikey":KEY};
+  if(session?.access_token)headers.Authorization="Bearer "+session.access_token;
+  const response=await fetch(URL,{method:"POST",headers,body:JSON.stringify({action,slug,password:unlockedPassword,...extra})});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||"Tournament request failed.");
+  return data;
+}
+function element(tag,text,className){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(className)node.className=className;return node}
+async function loadPrivateTournaments(){
+  $("privateTournamentList").textContent="Loading tournaments…";
+  try{
+    const data=await tournamentCall("private_tournament_list");
+    const host=$("privateTournamentList");host.replaceChildren();
+    if(!data.tournaments?.length){host.textContent="No tournaments yet. The area owner can create the first one above.";return}
+    for(const t of data.tournaments){
+      const card=element("article",undefined,"tournament-card");
+      card.append(element("h3",t.name));
+      if(t.description)card.append(element("p",t.description));
+      const start=new Date(t.starts_at);
+      card.append(element("p",start.toLocaleString()+" · "+t.time_control+" · "+t.rounds_total+" rounds","tournament-meta"));
+      card.append(element("p",t.player_count+" / "+t.max_players+" players · "+t.status.replace("_"," "),"tournament-meta"));
+      if(t.players?.length){const roster=element("ul",undefined,"tournament-roster");for(const p of t.players)roster.append(element("li",p.username));card.append(roster)}
+      const joined=!!currentUser&&t.players?.some(p=>p.user_id===currentUser.id);
+      if(t.status==="upcoming"&&start.getTime()>Date.now()){
+        if(currentUser){
+          const actionButton=element("button",joined?"Leave tournament":"Join tournament");
+          actionButton.addEventListener("click",async()=>{actionButton.disabled=true;try{await tournamentCall(joined?"private_tournament_leave":"private_tournament_join",{tournament_id:t.id});await loadPrivateTournaments()}catch(e){$("privateTournamentStatus").textContent=e.message;actionButton.disabled=false}});
+          card.append(actionButton);
+        }else{
+          const login=element("a","Sign in to register");login.href="/?maxchessAuth=login&returnTo="+encodeURIComponent(location.pathname+location.search);card.append(login);
+        }
+      }
+      if(currentUser&&currentUser.id===t.created_by&&t.status==="upcoming"){
+        const cancel=element("button","Cancel tournament");cancel.addEventListener("click",async()=>{if(!confirm("Cancel this private tournament?"))return;cancel.disabled=true;try{await tournamentCall("private_tournament_cancel",{tournament_id:t.id});await loadPrivateTournaments()}catch(e){$("privateTournamentStatus").textContent=e.message;cancel.disabled=false}});card.append(cancel);
+      }
+      host.append(card);
+    }
+  }catch(e){$("privateTournamentList").textContent=e.message}
+}
+$("tournamentForm").addEventListener("submit",async event=>{
+  event.preventDefault();const button=$("createTournamentButton");button.disabled=true;$("tournamentCreateStatus").textContent="Creating tournament…";
+  try{
+    if(!currentUser)throw new Error("Sign in with your normal MaxChess account first.");
+    const start=new Date($("tournamentStart").value);
+    if(!Number.isFinite(start.getTime())||start.getTime()<=Date.now())throw new Error("Choose a future start time.");
+    await tournamentCall("private_tournament_create",{name:$("tournamentName").value,description:$("tournamentDescription").value,time_control:$("tournamentTimeControl").value,starts_at:start.toISOString(),rounds_total:Number($("tournamentRounds").value),max_players:Number($("tournamentMaxPlayers").value)});
+    $("tournamentForm").reset();$("tournamentStart").value=localDateTime(new Date(Date.now()+86400000));$("tournamentRounds").value="3";$("tournamentMaxPlayers").value="32";$("tournamentTimeControl").value="10+0";
+    $("tournamentCreateStatus").textContent="Tournament created.";await loadPrivateTournaments();
+  }catch(e){$("tournamentCreateStatus").textContent=e.message}
+  finally{button.disabled=false}
+});
+$("unlock").addEventListener("click",async()=>{
+  const password=$("password").value;$("status").textContent="Checking password…";$("unlock").disabled=true;
+  try{
+    const response=await fetch(URL,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({action:"unlock",slug,password})});
+    const data=await response.json();if(!response.ok||!data.unlocked)throw new Error(data.error||"Could not unlock this area.");
+    unlockedPassword=password;$("lock").hidden=true;$("privateContent").hidden=false;$("privateTournaments").hidden=false;$("title").textContent="🔓 "+data.title;$("contentTitle").textContent=data.title;$("content").textContent=data.content||"";$("password").value="";
+    updateTournamentAuth();await loadPrivateTournaments();
+  }catch(e){$("status").textContent=e.message}
+  finally{$("unlock").disabled=false}
+});
+$("password").addEventListener("keydown",e=>{if(e.key==="Enter")$("unlock").click()});
+})();
 </script></body></html>

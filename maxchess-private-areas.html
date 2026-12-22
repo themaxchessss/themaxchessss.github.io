@@ -13,14 +13,14 @@
 <h1>🔒 Private Areas & Passwords</h1>
 <p class="muted">Manage the site entrance password and create separate password-protected pages.</p>
 <section id="loginPanel" class="panel">
-<h2>Owner sign-in</h2><p class="muted">Sign in with your existing MaxChess account. Only the registered owner account can manage these settings.</p>
+<h2>Owner sign-in</h2><p class="muted">Sign in with your MaxChess account to create and manage your own password-protected areas.</p>
 <label for="email">Account email</label><input id="email" type="email" autocomplete="username">
 <label for="password">Account password</label><input id="password" type="password" autocomplete="current-password">
 <button id="loginBtn">Sign in</button><p id="loginStatus" class="status" role="status"></p>
 </section>
 <div id="manager" class="hidden">
-<section class="panel">
-<h2>Whole-site entrance password</h2>
+<section id="siteGatePanel" class="panel">
+<h2>Whole-site entrance password (owner only)</h2>
 <p class="notice"><b>Important:</b> GitHub Pages publishes static HTML files publicly. This entrance screen hides the site behind a password during normal browsing, but it does not make existing HTML/source files confidential. Do not put secrets in ordinary MaxChess pages. The separate private-area pages below keep their text in Supabase and release it only after the server verifies the password.</p>
 <label class="row"><span><input id="siteGateEnabled" type="checkbox" style="width:auto;margin-right:8px">Enable the site-wide entrance screen</span></label>
 <label for="siteGatePassword">New site password (leave blank to keep the current one)</label><input id="siteGatePassword" type="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="At least 8 characters">
@@ -52,7 +52,7 @@ const $=id=>document.getElementById(id);
 const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 let currentUser=null;
 function status(id,message){$(id).textContent=message||""}
-function showManager(user){currentUser=user;const owner=user?.id===OWNER_ID;$("loginPanel").classList.toggle("hidden",owner);$("manager").classList.toggle("hidden",!owner);if(!owner&&user)status("loginStatus","This signed-in account is not the registered MaxChess owner.");if(owner)loadAreas()}
+function showManager(user){currentUser=user;const signedIn=!!user;const owner=user?.id===OWNER_ID;$("loginPanel").classList.toggle("hidden",signedIn);$("manager").classList.toggle("hidden",!signedIn);$("siteGatePanel").classList.toggle("hidden",!owner);if(signedIn)loadAreas()}
 async function call(action,payload={}){const {data,error}=await client.functions.invoke("maxchess-private-areas",{body:{action,...payload}});if(error)throw new Error(data?.error||error.message||"The request failed.");if(data?.error)throw new Error(data.error);return data}
 async function loadAreas(){try{const data=await call("list");$("siteGateEnabled").checked=!!data.site_gate_enabled;const host=$("areaList");host.replaceChildren();if(!data.areas?.length){host.textContent="No private areas yet.";return}for(const area of data.areas){const card=document.createElement("article");card.className="area";const title=document.createElement("b");title.textContent=area.title;const detail=document.createElement("p");detail.className="muted small";detail.textContent="/maxchess-private-area.html?area="+area.slug+" · "+(area.enabled?"Enabled":"Disabled");const link=document.createElement("a");link.href="/maxchess-private-area.html?area="+encodeURIComponent(area.slug);link.textContent="Open private page";link.target="_blank";const edit=document.createElement("button");edit.className="secondary";edit.textContent="Edit";edit.addEventListener("click",()=>{ $("areaId").value=area.id;$("areaTitle").value=area.title;$("areaSlug").value=area.slug;$("areaContent").value=area.content||"";$("areaPassword").value="";$("formTitle").textContent="Edit private area";status("areaStatus","Editing "+area.title+". The current password is not displayed.");window.scrollTo({top:0,behavior:"smooth"})});const del=document.createElement("button");del.className="danger";del.textContent="Delete";del.addEventListener("click",async()=>{if(!confirm("Delete "+area.title+"? Its private page and content will no longer be available."))return;try{await call("delete",{id:area.id});await loadAreas()}catch(e){status("areaStatus",e.message)}});card.append(title,detail,link,edit,del);host.append(card)}}catch(e){status("areaStatus",e.message);$("areaList").textContent="Could not load private areas."}}
 $("loginBtn").addEventListener("click",async()=>{status("loginStatus","Signing in…");const {data,error}=await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error){status("loginStatus",error.message);return}showManager(data.user)});

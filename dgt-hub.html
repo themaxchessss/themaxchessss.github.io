@@ -141,7 +141,24 @@ if(!navigator.clipboard||!navigator.clipboard.writeText)throw new Error('Clipboa
 await navigator.clipboard.writeText(text);
 status.textContent='Connection plan copied. You can paste it into your notes or share it.';
 }catch(_){
-status.textContent='Copy is unavailable in this browser. Select the connection plan text and copy it manually.';
+let copied=false;
+const fallback=document.createElement('textarea');
+fallback.value=text;
+fallback.setAttribute('readonly','');
+fallback.style.position='fixed';
+fallback.style.opacity='0';
+fallback.style.pointerEvents='none';
+document.body.appendChild(fallback);
+try{
+fallback.focus();
+fallback.select();
+fallback.setSelectionRange(0,fallback.value.length);
+copied=document.execCommand('copy');
+}catch(_e){}
+fallback.remove();
+status.textContent=copied
+?'Connection plan copied. You can paste it into your notes or share it.'
+:'Copy is unavailable in this browser. Select the connection plan text and copy it manually.';
 }
 });
 if(/iPad|iPhone|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1)){

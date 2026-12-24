@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#080d16">
+<title>MaxChess Owner Command Center</title>
+<style>
+:root{color-scheme:dark;--bg:#080d16;--panel:#111d2c;--panel2:#17283b;--line:#344b63;--gold:#e8bd61;--blue:#75bfff;--muted:#a6b6c9;--green:#79dda9;--red:#ff8d8d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#263e58,#0a111c 55%,#05080e);color:#f5f7fb;font:15px/1.5 system-ui,Arial,sans-serif}a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}main{width:min(1120px,94vw);margin:auto;padding:20px 0 56px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:10px 2px 16px}.brand{font-weight:1000;letter-spacing:3px;color:var(--gold);font-size:23px}.top nav{display:flex;gap:8px;flex-wrap:wrap}.top nav a,button{border:1px solid #8c713b;border-radius:8px;padding:9px 13px;background:#1a2432;color:#fff;font:inherit;font-weight:750;cursor:pointer}.hero{padding:28px 3px 18px}.eyebrow{color:var(--blue);font-size:10px;letter-spacing:2px;font-weight:900}.hero h1{font-size:clamp(34px,6vw,54px);line-height:1.04;margin:6px 0;color:#fff}.muted{color:var(--muted)}.panel{background:linear-gradient(145deg,#17283b,#0c1521);border:1px solid var(--line);border-radius:12px;padding:19px;min-width:0;box-shadow:0 12px 28px #0004}.panel h2{font-size:19px;margin:0 0 6px;color:var(--gold)}.panel p{font-size:13px;color:var(--muted);margin:6px 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.wide{grid-column:1/-1}.tile{display:flex;flex-direction:column;gap:7px;min-height:150px}.tile .symbol{font-size:26px}.tile h3{font-size:17px;margin:0;color:#fff}.tile p{flex:1}.tile a{font-weight:850}.status{min-height:20px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}.good{color:var(--green)}.bad{color:var(--red)}.hidden{display:none!important}.primary{background:linear-gradient(135deg,#ffe69a,#d4a43e);color:#17130a;border:0}.secondary{background:#17283b;border-color:#4b627a}.notice{border-left:4px solid var(--gold);padding:12px 14px;background:#302b20;border-radius:5px}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:3px 8px;color:var(--muted);font-size:11px;font-weight:800}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions>*{flex:0 0 auto}.footer{border-top:1px solid var(--line);margin-top:24px;padding-top:15px;color:var(--muted);font-size:12px}button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}@media(max-width:700px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.panel{padding:15px}.hero{padding-top:20px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body><main>
+<header class="top"><div class="brand">MAXCHESS <span class="pill">OWNER ONLY</span></div><nav><a href="/">Main site</a><a href="/maxchess-community-hub.html">Community Hub</a></nav></header>
+<section class="hero"><div class="eyebrow">SECURITY · OPERATIONS · CONTROL</div><h1>Owner Command Center</h1><p class="muted">The central control room for MaxChess. Owner access is checked by the server; sensitive controls keep their own verification.</p></section>
+<section id="signedOut" class="panel"><h2>Owner sign-in required</h2><p>Sign in with the registered MaxChess owner account. A normal player account cannot open this control center.</p><div class="actions"><a class="primary" style="display:inline-block;border-radius:8px;padding:10px 15px;color:#17130a;font-weight:850" href="/">Go to MaxChess to sign in</a></div><div id="loginStatus" class="status" role="status">Waiting for a MaxChess session.</div></section>
+<section id="denied" class="panel hidden"><h2>Access denied</h2><p>This account is not the registered MaxChess owner. No owner controls have been loaded.</p><div class="actions"><button id="deniedSignOut" class="secondary">Sign out</button><a href="/">Return to MaxChess</a></div></section>
+<div id="commandCenter" class="hidden">
+<section class="panel wide" style="margin-bottom:13px"><div class="actions" style="justify-content:space-between;align-items:center"><div><h2>Owner session confirmed</h2><div id="ownerStatus" class="status good" role="status">Server verification passed.</div></div><button id="signOut" class="secondary">Sign out</button></div><p class="notice"><b>Two-stage protection:</b> this page confirms your MaxChess owner account with the server. Before high-impact community actions, complete the separate Lichess identity check and one-time email code in the Community Hub. Never share that code.</p></section>
+<div class="grid">
+<section class="panel tile"><div class="symbol">🛡️</div><h3>Advanced owner verification</h3><p>Confirm the linked Lichess identity and owner email before using elevated publishing and community controls.</p><a href="/maxchess-community-hub.html">Open verification &amp; elevated controls →</a></section>
+<section class="panel tile"><div class="symbol">⚙️</div><h3>Private area manager</h3><p>Manage private areas and their individual access settings. The whole-site entrance gate is not enabled by this dashboard.</p><a href="/maxchess-private-areas.html">Open private area manager →</a></section>
+<section class="panel tile"><div class="symbol">🏆</div><h3>Tournaments &amp; events</h3><p>Use the existing organizer tools for official monthly and championship events.</p><a href="/maxchess-community-hub.html#eventAdmin">Open event controls →</a></section>
+<section class="panel tile"><div class="symbol">🧩</div><h3>Community review</h3><p>Review player-submitted puzzles and community contributions through the verified owner tools.</p><a href="/maxchess-community-hub.html#puzzleReview">Open community review →</a></section>
+<section class="panel tile"><div class="symbol">👑</div><h3>Awards &amp; recognition</h3><p>Manage official awards and Player of the Month using the existing owner verification flow.</p><a href="/maxchess-community-hub.html#awardAdmin">Open awards desk →</a></section>
+<section class="panel tile"><div class="symbol">📰</div><h3>News &amp; publishing</h3><p>Open the official MaxChess News Desk. Publishing remains restricted to the verified owner.</p><a href="/maxchess-community-hub.html#newsDeskIssue">Open news desk →</a></section>
+<section class="panel tile"><div class="symbol">📦</div><h3>Website source &amp; changes</h3><p>Inspect the MaxChess website repository, review code changes and deployment history.</p><a href="https://github.com/themaxchessss/themaxchessss.github.io">Open GitHub repository →</a></section>
+<section class="panel tile"><div class="symbol">🔎</div><h3>Security review</h3><p>Check backend security findings and project settings. This dashboard does not claim that every security warning is resolved.</p><a href="https://supabase.com/dashboard/project/bvukakfhkebpsviehirr">Open Supabase project →</a></section>
+</div>
+<section class="panel wide" style="margin-top:13px"><h2>Control center safeguards</h2><p>Owner pages are not a substitute for server-side authorization. This dashboard only displays after the owner-session Edge Function confirms the signed-in account. Individual operations must continue to validate permissions on the server.</p><div class="status" id="checkedAt">Owner session checked by server.</div></section>
+</div>
+<footer class="footer">MaxChess is free to play. This owner dashboard does not create paid player advantages. Keep passwords, recovery codes, API keys and one-time verification codes private.</footer>
+</main>
+<script>
+(()=>{"use strict";
+const SUPABASE_URL="https://bvukakfhkebpsviehirr.supabase.co";
+const KEY="sb_publishable_YTyppUkZGBFHmaNOg2ZSMg_xiFJw2rG";
+const OWNER="f686e7f3-45ee-47bd-9279-c835b088744b";
+const $=id=>document.getElementById(id);
+const db=window.supabase.createClient(SUPABASE_URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+let checking=false;
+function show(id,on){$(id).classList.toggle("hidden",!on)}
+async function checkSession(){
+ if(checking)return;checking=true;
+ try{
+  const {data,error}=await db.auth.getSession();
+  const session=data?.session,user=session?.user;
+  if(error||!user){show("signedOut",true);show("denied",false);show("commandCenter",false);$("loginStatus").textContent="Sign in with your MaxChess owner account to continue.";return}
+  if(user.id!==OWNER){show("signedOut",false);show("denied",true);show("commandCenter",false);return}
+  show("signedOut",false);show("denied",false);
+  const response=await fetch(SUPABASE_URL+"/functions/v1/maxchess-owner-session",{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY,"Authorization":"Bearer "+session.access_token},body:"{}"});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok||result.owner!==true){show("commandCenter",false);show("denied",true);return}
+  show("commandCenter",true);
+  $("ownerStatus").textContent="Server confirmed the registered owner account.";
+  $("checkedAt").textContent="Last server check: "+new Date(result.checked_at||Date.now()).toLocaleString();
+ }catch(e){show("commandCenter",false);show("signedOut",true);$("loginStatus").textContent="Could not verify the owner session. Check your connection and try again."}
+ finally{checking=false}
+}
+async function signOut(){await db.auth.signOut();show("commandCenter",false);show("denied",false);show("signedOut",true);$("loginStatus").textContent="Signed out."}
+$("signOut").addEventListener("click",signOut);
+$("deniedSignOut").addEventListener("click",signOut);
+db.auth.onAuthStateChange(()=>setTimeout(checkSession,0));
+checkSession();
+})();
+</script>
+</body></html>

@@ -8,7 +8,7 @@
 <title>MaxChess Owner Command Center</title>
 <style>
 :root{color-scheme:dark;--bg:#080d16;--panel:#111d2c;--panel2:#17283b;--line:#344b63;--gold:#e8bd61;--blue:#75bfff;--muted:#a6b6c9;--green:#79dda9;--red:#ff8d8d}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#263e58,#0a111c 55%,#05080e);color:#f5f7fb;font:15px/1.5 system-ui,Arial,sans-serif}a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}main{width:min(1120px,94vw);margin:auto;padding:20px 0 56px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:10px 2px 16px}.brand{font-weight:1000;letter-spacing:3px;color:var(--gold);font-size:23px}.top nav{display:flex;gap:8px;flex-wrap:wrap}.top nav a,button{border:1px solid #8c713b;border-radius:8px;padding:9px 13px;background:#1a2432;color:#fff;font:inherit;font-weight:750;cursor:pointer}.hero{padding:28px 3px 18px}.eyebrow{color:var(--blue);font-size:10px;letter-spacing:2px;font-weight:900}.hero h1{font-size:clamp(34px,6vw,54px);line-height:1.04;margin:6px 0;color:#fff}.muted{color:var(--muted)}.panel{background:linear-gradient(145deg,#17283b,#0c1521);border:1px solid var(--line);border-radius:12px;padding:19px;min-width:0;box-shadow:0 12px 28px #0004}.panel h2{font-size:19px;margin:0 0 6px;color:var(--gold)}.panel p{font-size:13px;color:var(--muted);margin:6px 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.wide{grid-column:1/-1}.tile{display:flex;flex-direction:column;gap:7px;min-height:150px}.tile .symbol{font-size:26px}.tile h3{font-size:17px;margin:0;color:#fff}.tile p{flex:1}.tile a{font-weight:850}.status{min-height:20px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}.good{color:var(--green)}.bad{color:var(--red)}.hidden{display:none!important}.primary{background:linear-gradient(135deg,#ffe69a,#d4a43e);color:#17130a;border:0}.secondary{background:#17283b;border-color:#4b627a}.notice{border-left:4px solid var(--gold);padding:12px 14px;background:#302b20;border-radius:5px}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:3px 8px;color:var(--muted);font-size:11px;font-weight:800}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions>*{flex:0 0 auto}.footer{border-top:1px solid var(--line);margin-top:24px;padding-top:15px;color:var(--muted);font-size:12px}button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}@media(max-width:700px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.panel{padding:15px}.hero{padding-top:20px}}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#263e58,#0a111c 55%,#05080e);color:#f5f7fb;font:15px/1.5 system-ui,Arial,sans-serif}a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}main{width:min(1120px,94vw);margin:auto;padding:20px 0 56px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:10px 2px 16px}.brand{font-weight:1000;letter-spacing:3px;color:var(--gold);font-size:23px}.top nav{display:flex;gap:8px;flex-wrap:wrap}.top nav a,button{border:1px solid #8c713b;border-radius:8px;padding:9px 13px;background:#1a2432;color:#fff;font:inherit;font-weight:750;cursor:pointer}.hero{padding:28px 3px 18px}.eyebrow{color:var(--blue);font-size:10px;letter-spacing:2px;font-weight:900}.hero h1{font-size:clamp(34px,6vw,54px);line-height:1.04;margin:6px 0;color:#fff}.muted{color:var(--muted)}.panel{background:linear-gradient(145deg,#17283b,#0c1521);border:1px solid var(--line);border-radius:12px;padding:19px;min-width:0;box-shadow:0 12px 28px #0004}.panel h2{font-size:19px;margin:0 0 6px;color:var(--gold)}.panel p{font-size:13px;color:var(--muted);margin:6px 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.wide{grid-column:1/-1}.tile{display:flex;flex-direction:column;gap:7px;min-height:150px}.tile .symbol{font-size:26px}.tile h3{font-size:17px;margin:0;color:#fff}.tile p{flex:1}.tile a{font-weight:850}.status{min-height:20px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}.good{color:var(--green)}.bad{color:var(--red)}.hidden{display:none!important}.primary{background:linear-gradient(135deg,#ffe69a,#d4a43e);color:#17130a;border:0}.secondary{background:#17283b;border-color:#4b627a}.notice{border-left:4px solid var(--gold);padding:12px 14px;background:#302b20;border-radius:5px}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:3px 8px;color:var(--muted);font-size:11px;font-weight:800}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions>*{flex:0 0 auto}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}.metric{background:#081421;border:1px solid #344b63;border-radius:9px;padding:13px;min-width:0}.metric strong{display:block;font-size:28px;line-height:1.2;color:#fff;font-variant-numeric:tabular-nums}.metric span{display:block;color:var(--muted);font-size:12px;margin-top:5px}.metric small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.healthline{padding:8px 0;border-bottom:1px solid #344b63;font-size:12px}.healthline:last-child{border:0}.footer{border-top:1px solid var(--line);margin-top:24px;padding-top:15px;color:var(--muted);font-size:12px}button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}@media(max-width:700px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.panel{padding:15px}.hero{padding-top:20px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -19,6 +19,18 @@
 <section id="denied" class="panel hidden"><h2>Access denied</h2><p>This account is not the registered MaxChess owner. No owner controls have been loaded.</p><div class="actions"><button id="deniedSignOut" class="secondary">Sign out</button><a href="/">Return to MaxChess</a></div></section>
 <div id="commandCenter" class="hidden">
 <section class="panel wide" style="margin-bottom:13px"><div class="actions" style="justify-content:space-between;align-items:center"><div><h2>Owner session confirmed</h2><div id="ownerStatus" class="status good" role="status">Server verification passed.</div></div><button id="signOut" class="secondary">Sign out</button></div><p class="notice"><b>Two-stage protection:</b> this page confirms your MaxChess owner account with the server. Before high-impact community actions, complete the separate Lichess identity check and one-time email code in the Community Hub. Never share that code.</p></section>
+<section class="panel wide" id="liveOverview">
+<div class="actions" style="justify-content:space-between;align-items:center"><div><h2>📊 Owner Operations Overview</h2><p>Live, read-only service totals and basic connection checks. These are operational indicators, not personal player records.</p></div><button id="refreshMetrics" class="secondary" type="button">Refresh overview</button></div>
+<div class="metrics">
+<div class="metric"><strong id="metricPlayers">—</strong><span>Player accounts</span><small id="metricPlayersState">Waiting for owner check</small></div>
+<div class="metric"><strong id="metricGames">—</strong><span>Recorded games</span><small id="metricGamesState">Waiting for owner check</small></div>
+<div class="metric"><strong id="metricEvents">—</strong><span>Active tournaments</span><small id="metricEventsState">Waiting for owner check</small></div>
+<div class="metric"><strong id="metricPuzzles">—</strong><span>Pending puzzle reviews</span><small id="metricPuzzlesState">Waiting for owner check</small></div>
+<div class="metric"><strong id="metricAwards">—</strong><span>Published awards</span><small id="metricAwardsState">Waiting for owner check</small></div>
+<div class="metric"><strong id="metricNews">—</strong><span>Published news editions</span><small id="metricNewsState">Waiting for owner check</small></div>
+</div>
+<div style="margin-top:14px"><b>Service checks</b><div id="serviceChecks" class="status" aria-live="polite"><div class="healthline">Waiting for server-side owner verification…</div></div><div id="metricsUpdated" class="status">No overview refresh yet.</div></div>
+</section>
 <div class="grid">
 <section class="panel tile"><div class="symbol">🛡️</div><h3>Advanced owner verification</h3><p>Confirm the linked Lichess identity and owner email before using elevated publishing and community controls.</p><a href="/maxchess-community-hub.html">Open verification &amp; elevated controls →</a></section>
 <section class="panel tile"><div class="symbol">⚙️</div><h3>Private area manager</h3><p>Manage private areas and their individual access settings. The whole-site entrance gate is not enabled by this dashboard.</p><a href="/maxchess-private-areas.html">Open private area manager →</a></section>
@@ -57,6 +69,32 @@ const $=id=>document.getElementById(id);
 const db=window.supabase.createClient(SUPABASE_URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 let checking=false;
 function show(id,on){$(id).classList.toggle("hidden",!on)}
+const metricSpecs=[
+ ["metricPlayers","metricPlayersState",()=>db.from("profiles").select("id",{count:"exact",head:true})],
+ ["metricGames","metricGamesState",()=>db.from("games").select("id",{count:"exact",head:true})],
+ ["metricEvents","metricEventsState",()=>db.from("tournaments").select("id",{count:"exact",head:true}).eq("status","in_progress")],
+ ["metricPuzzles","metricPuzzlesState",()=>db.from("community_puzzles").select("id",{count:"exact",head:true}).eq("status","pending")],
+ ["metricAwards","metricAwardsState",()=>db.from("tournament_awards").select("id",{count:"exact",head:true})],
+ ["metricNews","metricNewsState",()=>db.from("maxchess_newsletter").select("edition",{count:"exact",head:true})]
+];
+async function loadMetrics(){
+ const checks=$("serviceChecks");checks.innerHTML='<div class="healthline">Checking database read access…</div>';
+ $("refreshMetrics").disabled=true;
+ const results=await Promise.all(metricSpecs.map(async spec=>{
+  try{const q=await spec[2]();return {spec,count:q.count,error:q.error}}
+  catch(e){return {spec,error:e}}
+ }));
+ let available=0;
+ for(const r of results){
+  const [valueId,stateId]=r.spec;
+  if(!r.error&&Number.isFinite(r.count)){ $(valueId).textContent=Number(r.count).toLocaleString();$(stateId).textContent="Read available";available++}
+  else{$(valueId).textContent="—";$(stateId).textContent="Not available to this session"}
+ }
+ const databaseOK=available>0;
+ checks.innerHTML='<div class="healthline '+(databaseOK?'good':'bad')+'">● Database read checks: '+(databaseOK?available+' of 6 metrics available':'No metric queries succeeded')+'</div><div class="healthline good">● Owner session: server verification passed</div><div class="healthline">● Elevated actions: still require their separate Lichess and email verification</div><div class="healthline">● Write actions: not run by this overview</div>';
+ $("metricsUpdated").textContent="Last refreshed: "+new Date().toLocaleString();
+ $("refreshMetrics").disabled=false;
+}
 async function checkSession(){
  if(checking)return;checking=true;
  try{
@@ -71,10 +109,12 @@ async function checkSession(){
   show("commandCenter",true);
   $("ownerStatus").textContent="Server confirmed the registered owner account.";
   $("checkedAt").textContent="Last server check: "+new Date(result.checked_at||Date.now()).toLocaleString();
+  loadMetrics();
  }catch(e){show("commandCenter",false);show("signedOut",true);$("loginStatus").textContent="Could not verify the owner session. Check your connection and try again."}
  finally{checking=false}
 }
 async function signOut(){await db.auth.signOut();show("commandCenter",false);show("denied",false);show("signedOut",true);$("loginStatus").textContent="Signed out."}
+$("refreshMetrics").addEventListener("click",loadMetrics);
 $("signOut").addEventListener("click",signOut);
 $("deniedSignOut").addEventListener("click",signOut);
 db.auth.onAuthStateChange(()=>setTimeout(checkSession,0));

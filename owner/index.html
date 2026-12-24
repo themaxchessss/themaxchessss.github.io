@@ -31,6 +31,11 @@
 </div>
 <div style="margin-top:14px"><b>Service checks</b><div id="serviceChecks" class="status" aria-live="polite"><div class="healthline">Waiting for server-side owner verification…</div></div><div id="metricsUpdated" class="status">No overview refresh yet.</div></div>
 </section>
+<section class="panel wide" id="systemDiagnostics" style="margin:13px 0">
+<div class="actions" style="justify-content:space-between;align-items:center"><div><h2>🧪 System Diagnostics</h2><p>Run a fresh set of non-destructive checks. No passwords, access tokens, or secret keys are displayed or copied.</p></div><div class="actions"><button id="runDiagnostics" class="secondary" type="button">Run diagnostics</button><button id="copyDiagnostics" class="secondary" type="button">Copy safe report</button></div></div>
+<div id="diagnosticResults" aria-live="polite"><div class="healthline">Diagnostics have not been run yet.</div></div>
+<div id="diagnosticSummary" class="status" role="status">Checks are read-only and do not change account or website settings.</div>
+</section>
 <div class="grid">
 <section class="panel tile"><div class="symbol">🛡️</div><h3>Advanced owner verification</h3><p>Confirm the linked Lichess identity and owner email before using elevated publishing and community controls.</p><a href="/maxchess-community-hub.html">Open verification &amp; elevated controls →</a></section>
 <section class="panel tile"><div class="symbol">⚙️</div><h3>Private area manager</h3><p>Manage private areas and their individual access settings. The whole-site entrance gate is not enabled by this dashboard.</p><a href="/maxchess-private-areas.html">Open private area manager →</a></section>
@@ -113,8 +118,41 @@ async function checkSession(){
  }catch(e){show("commandCenter",false);show("signedOut",true);$("loginStatus").textContent="Could not verify the owner session. Check your connection and try again."}
  finally{checking=false}
 }
+let lastDiagnosticReport="";
+async function runDiagnostics(){
+ const box=$("diagnosticResults"),summary=$("diagnosticSummary"),button=$("runDiagnostics");
+ button.disabled=true;box.innerHTML='<div class="healthline">Running safe checks…</div>';
+ const rows=[];const add=(name,ok,detail)=>rows.push({name,ok,detail});
+ try{
+  const {data,error}=await db.auth.getSession();const session=data?.session;
+  add("Supabase client",!!window.supabase&&typeof db.from==="function",window.supabase?"Client library loaded":"Client library unavailable");
+  add("Owner sign-in",!!session?.user,session?.user?"A signed-in session is present":"No active session");
+  add("Owner identity",session?.user?.id===OWNER,session?.user?.id===OWNER?"Signed-in account matches registered owner":"Signed-in account does not match owner");
+  add("Secure browser context",window.isSecureContext===true,window.isSecureContext?"Secure context available":"Browser does not report a secure context");
+  add("Browser features",typeof fetch==="function"&&typeof Promise==="function"&&typeof URL==="function","Fetch, Promise and URL APIs "+(typeof fetch==="function"&&typeof Promise==="function"&&typeof URL==="function"?"available":"not all available"));
+  if(session?.access_token&&session?.user?.id===OWNER){
+   try{
+    const response=await fetch(SUPABASE_URL+"/functions/v1/maxchess-owner-session",{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY,"Authorization":"Bearer "+session.access_token},body:"{}"});
+    const payload=await response.json().catch(()=>({}));
+    add("Owner verification service",response.ok&&payload.owner===true,response.ok&&payload.owner===true?"Server accepted owner verification":"Server verification returned HTTP "+response.status);
+   }catch(e){add("Owner verification service",false,"Could not reach the verification service")}
+  }else add("Owner verification service",false,"Skipped because a verified owner session is not available");
+ }catch(e){add("Diagnostics run",false,"A diagnostic check could not complete")}
+ const passed=rows.filter(x=>x.ok).length;
+ box.innerHTML=rows.map(x=>'<div class="healthline '+(x.ok?'good':'bad')+'">'+(x.ok?'● ':'● ')+x.name+': '+x.detail+'</div>').join("");
+ summary.textContent=passed+" of "+rows.length+" checks passed. Checks are read-only; a failed check is a troubleshooting signal, not proof of a security breach.";
+ lastDiagnosticReport=["MaxChess safe diagnostics", "Checked: "+new Date().toISOString(),...rows.map(x=>(x.ok?"PASS":"CHECK")+ " | "+x.name+" | "+x.detail),"No credentials or tokens included."].join("\n");
+ button.disabled=false;
+}
+async function copyDiagnosticReport(){
+ if(!lastDiagnosticReport){$("diagnosticSummary").textContent="Run diagnostics first to create a report.";return}
+ try{await navigator.clipboard.writeText(lastDiagnosticReport);$("diagnosticSummary").textContent="Safe diagnostic report copied. It contains no passwords or access tokens."}
+ catch(e){$("diagnosticSummary").textContent="Clipboard unavailable in this browser. Run diagnostics and read the results on this page."}
+}
 async function signOut(){await db.auth.signOut();show("commandCenter",false);show("denied",false);show("signedOut",true);$("loginStatus").textContent="Signed out."}
 $("refreshMetrics").addEventListener("click",loadMetrics);
+$("runDiagnostics").addEventListener("click",runDiagnostics);
+$("copyDiagnostics").addEventListener("click",copyDiagnosticReport);
 $("signOut").addEventListener("click",signOut);
 $("deniedSignOut").addEventListener("click",signOut);
 db.auth.onAuthStateChange(()=>setTimeout(checkSession,0));

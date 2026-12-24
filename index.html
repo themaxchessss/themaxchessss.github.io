@@ -4134,8 +4134,8 @@ const movetext=pgn.split(/\r?\n\r?\n/).slice(1).join(' ').replace(/\d+\.(?:\.\.)
  function openAccount(mode){setAuthMode(mode||'signup');accountUsername.value='';accountEmail.value='';accountPassword.value='';$('recoveryCodeInput').value='';if(mode==='signup')prepareRecoveryCode();accountModal.classList.add('open');(mode==='reset'?accountPassword:mode==='login'||mode==='recovery'?accountEmail:accountUsername).focus()}
  function privateAreaReturnTarget(){try{const target=sessionStorage.getItem('maxchess_private_area_return');if(target==='/maxchess-private-areas.html'){sessionStorage.removeItem('maxchess_private_area_return');return target}}catch(_){}return ''}
 
- const LICHESS_OAUTH_CLIENT_ID='https://themaxchessss.github.io';
- const LICHESS_OAUTH_REDIRECT='https://themaxchessss.github.io/';
+ const LICHESS_OAUTH_CLIENT_ID='https://themaxchessss.github.io'; // Stable public Lichess client ID; keep existing authorizations working.
+ const LICHESS_OAUTH_REDIRECT=window.location.origin+'/';
  function oauthBase64Url(bytes){let binary='';for(const b of bytes)binary+=String.fromCharCode(b);return btoa(binary).split('+').join('-').split('/').join('_').replace(/=+$/,'')}
  function oauthRandom(size=48){const bytes=crypto.getRandomValues(new Uint8Array(size));return oauthBase64Url(bytes)}
  async function startLichessLogin(){

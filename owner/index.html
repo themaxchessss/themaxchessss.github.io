@@ -29,6 +29,21 @@
 <section class="panel tile"><div class="symbol">📦</div><h3>Website source &amp; changes</h3><p>Inspect the MaxChess website repository, review code changes and deployment history.</p><a href="https://github.com/themaxchessss/themaxchessss.github.io">Open GitHub repository →</a></section>
 <section class="panel tile"><div class="symbol">🔎</div><h3>Security review</h3><p>Check backend security findings and project settings. This dashboard does not claim that every security warning is resolved.</p><a href="https://supabase.com/dashboard/project/bvukakfhkebpsviehirr">Open Supabase project →</a></section>
 </div>
+<section class="panel wide" style="margin-top:13px" id="ownerCommands">
+<h2>⌘ Owner Commands</h2>
+<p>Quick shortcuts to the existing owner tools. Each command opens its current workflow; sensitive actions still require their own server-side checks and elevated verification.</p>
+<div class="grid">
+<div class="tile"><h3>🔐 Verify owner identity</h3><p>Run the Lichess identity check and email-code verification before elevated actions.</p><a href="/maxchess-community-hub.html#ownerVerifyCard">Run owner verification →</a></div>
+<div class="tile"><h3>🏟️ Create a championship</h3><p>Open the tournament organizer and use the existing monthly or World Championship creation controls.</p><a href="/maxchess-community-hub.html#eventAdmin">Open tournament commands →</a></div>
+<div class="tile"><h3>🧩 Review player submissions</h3><p>Open the puzzle review area and moderate community submissions.</p><a href="/maxchess-community-hub.html#puzzleReview">Open puzzle review →</a></div>
+<div class="tile"><h3>🏅 Publish an award</h3><p>Publish verified tournament awards and Player of the Month recognition.</p><a href="/maxchess-community-hub.html#awardAdmin">Open award commands →</a></div>
+<div class="tile"><h3>📰 Publish MaxChess news</h3><p>Open the official news desk and use the existing owner publishing checks.</p><a href="/maxchess-community-hub.html#newsDeskIssue">Open publishing commands →</a></div>
+<div class="tile"><h3>🔒 Manage private areas</h3><p>Manage each private area without adding a site-wide entrance password.</p><a href="/maxchess-private-areas.html">Open access commands →</a></div>
+<div class="tile"><h3>🧰 Maintain the website</h3><p>Inspect source code, review changes and check the deployment workflow.</p><a href="https://github.com/themaxchessss/themaxchessss.github.io/actions">Open maintenance &amp; deployment →</a></div>
+<div class="tile"><h3>🛡️ Review backend security</h3><p>Inspect Supabase project security settings and Edge Functions. Do not share secret keys.</p><a href="https://supabase.com/dashboard/project/bvukakfhkebpsviehirr">Open backend controls →</a></div>
+</div>
+<p class="notice"><b>Password safety:</b> create or change your MaxChess password through the normal MaxChess account sign-in/recovery flow. Do not send the password in chat, put it in this page, or store it in website code. The owner dashboard uses your signed-in session and server-side owner verification.</p>
+</section>
 <section class="panel wide" style="margin-top:13px"><h2>Control center safeguards</h2><p>Owner pages are not a substitute for server-side authorization. This dashboard only displays after the owner-session Edge Function confirms the signed-in account. Individual operations must continue to validate permissions on the server.</p><div class="status" id="checkedAt">Owner session checked by server.</div></section>
 </div>
 <footer class="footer">MaxChess is free to play. This owner dashboard does not create paid player advantages. Keep passwords, recovery codes, API keys and one-time verification codes private.</footer>

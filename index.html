@@ -4146,7 +4146,11 @@ const movetext=pgn.split(/\r?\n\r?\n/).slice(1).join(' ').replace(/\d+\.(?:\.\.)
   if(btn){btn.disabled=true;btn.textContent='Connecting to Lichess…'}
   status('Preparing secure Lichess sign-in…');
   try{
-   if(!window.crypto?.subtle)throw new Error('Secure sign-in is not supported by this browser. Update Safari and try again.');
+   if(location.protocol==='http:'&&location.hostname!=='localhost'&&location.hostname!=='127.0.0.1'){location.replace('https://'+location.host+location.pathname+location.search+location.hash);return}
+   if(!window.isSecureContext||!window.crypto?.getRandomValues||!window.crypto?.subtle){
+    const where=location.origin;
+    throw new Error('MaxChess needs a secure HTTPS connection for Lichess sign-in. Chrome is supported. Current page: '+where+'. Open https://maxchess.us/ or https://themaxchessss.github.io/ and try again. If this message remains on HTTPS, check Chrome site settings or extensions that block secure cryptography.');
+   }
    const verifier=oauthRandom(64),state=oauthRandom(32);
    const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier));
    const challenge=oauthBase64Url(new Uint8Array(digest));

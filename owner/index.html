@@ -20,7 +20,7 @@
 <div id="commandCenter" class="hidden">
 <section class="panel wide" style="margin-bottom:13px"><div class="actions" style="justify-content:space-between;align-items:center"><div><h2>Owner session confirmed</h2><div id="ownerStatus" class="status good" role="status">Server verification passed.</div></div><button id="signOut" class="secondary">Sign out</button></div><p class="notice"><b>Two-stage protection:</b> this page confirms your MaxChess owner account with the server. Before high-impact community actions, complete the separate Lichess identity check and one-time email code in the Community Hub. Never share that code.</p></section>
 <section class="panel wide" id="liveOverview">
-<div class="actions" style="justify-content:space-between;align-items:center"><div><h2>📊 Owner Operations Overview</h2><p>Live, read-only service totals and basic connection checks. These are operational indicators, not personal player records.</p></div><button id="refreshMetrics" class="secondary" type="button">Refresh overview</button></div>
+<div class="actions" style="justify-content:space-between;align-items:center"><div><h2>📊 Owner Operations Overview</h2><p>Live, read-only service totals and basic connection checks. These are operational indicators, not personal player records.</p></div><button id="refreshMetrics" class="secondary" type="button">Refresh overview</button><button id="exportOperations" class="secondary" type="button">Export safe report</button></div>
 <div class="metrics">
 <div class="metric"><strong id="metricPlayers">—</strong><span>Player accounts</span><small id="metricPlayersState">Waiting for owner check</small></div>
 <div class="metric"><strong id="metricGames">—</strong><span>Recorded games</span><small id="metricGamesState">Waiting for owner check</small></div>
@@ -82,6 +82,19 @@ const metricSpecs=[
  ["metricAwards","metricAwardsState",()=>db.from("tournament_awards").select("id",{count:"exact",head:true})],
  ["metricNews","metricNewsState",()=>db.from("maxchess_newsletter").select("edition",{count:"exact",head:true})]
 ];
+function exportOperationsReport(){
+ const metricNames=[["players","metricPlayers","metricPlayersState"],["games","metricGames","metricGamesState"],["active_tournaments","metricEvents","metricEventsState"],["pending_puzzle_reviews","metricPuzzles","metricPuzzlesState"],["published_awards","metricAwards","metricAwardsState"],["published_news_editions","metricNews","metricNewsState"]];
+ const metrics={};
+ for(const [name,valueId,stateId] of metricNames){
+  const raw=$(valueId).textContent;
+  metrics[name]={count:/^\\d+$/.test(raw)?Number(raw):null,status:$(stateId).textContent};
+ }
+ const report={product:"MaxChess",report_type:"safe_owner_operations_snapshot",generated_at:new Date().toISOString(),metrics,diagnostics:{"summary":$("diagnosticSummary").textContent,"checks":lastDiagnosticReport||"Diagnostics have not been run."},security_note:"Aggregate counts and safe diagnostic statuses only. No player records, account identifiers, passwords, access tokens, or secret keys are included."};
+ const blob=new Blob([JSON.stringify(report,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob),link=document.createElement("a");
+ link.href=url;link.download="maxchess-safe-operations-report.json";document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
+ $("metricsUpdated").textContent="Safe operations report exported: "+new Date().toLocaleString();
+}
 async function loadMetrics(){
  const checks=$("serviceChecks");checks.innerHTML='<div class="healthline">Checking database read access…</div>';
  $("refreshMetrics").disabled=true;
@@ -151,6 +164,7 @@ async function copyDiagnosticReport(){
 }
 async function signOut(){await db.auth.signOut();show("commandCenter",false);show("denied",false);show("signedOut",true);$("loginStatus").textContent="Signed out."}
 $("refreshMetrics").addEventListener("click",loadMetrics);
+$("exportOperations").addEventListener("click",exportOperationsReport);
 $("runDiagnostics").addEventListener("click",runDiagnostics);
 $("copyDiagnostics").addEventListener("click",copyDiagnosticReport);
 $("signOut").addEventListener("click",signOut);

@@ -2339,7 +2339,13 @@ input[type="number"]{
    <div class="account-actions"><button type="button" class="widebtn" id="generateProfileRecoveryCode">Generate code</button><button type="button" class="widebtn" id="saveProfileRecoveryCode">Save code</button></div>
    <p class="account-notice" id="profileRecoveryStatus" aria-live="polite"></p>
   </details>
-  <div class="account-actions"><button class="account-close" type="button" id="closeProfile">Done</button></div>
+    <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
+   <h3 style="margin:0 0 6px;font-size:16px">Lichess connection</h3>
+   <p class="desc">Connect your Lichess identity to this existing MaxChess account. Your MaxChess games, rating and profile stay on this account.</p>
+   <button type="button" class="widebtn" id="profileLichessBtn" style="width:100%">♞ Connect Lichess to this account</button>
+   <p class="account-notice" id="profileLichessStatus" aria-live="polite"></p>
+  </div>
+<div class="account-actions"><button class="account-close" type="button" id="closeProfile">Done</button></div>
  </div>
 </div>
 
@@ -4133,15 +4139,18 @@ const movetext=pgn.split(/\r?\n\r?\n/).slice(1).join(' ').replace(/\d+\.(?:\.\.)
  function oauthBase64Url(bytes){let binary='';for(const b of bytes)binary+=String.fromCharCode(b);return btoa(binary).split('+').join('-').split('/').join('_').replace(/=+$/,'')}
  function oauthRandom(size=48){const bytes=crypto.getRandomValues(new Uint8Array(size));return oauthBase64Url(bytes)}
  async function startLichessLogin(){
-  const btn=$('lichessLoginBtn');
+  const linkingExisting=!!authUser;
+  const btn=$(linkingExisting?'profileLichessBtn':'lichessLoginBtn');
+  const statusEl=$(linkingExisting?'profileLichessStatus':'authStatus');
+  const status=message=>{if(statusEl)statusEl.textContent=message};
   if(btn){btn.disabled=true;btn.textContent='Connecting to Lichess…'}
-  setAuthStatus('Preparing secure Lichess sign-in…');
+  status('Preparing secure Lichess sign-in…');
   try{
    if(!window.crypto?.subtle)throw new Error('Secure sign-in is not supported by this browser. Update Safari and try again.');
    const verifier=oauthRandom(64),state=oauthRandom(32);
    const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier));
    const challenge=oauthBase64Url(new Uint8Array(digest));
-   sessionStorage.setItem('maxchess_lichess_oauth',JSON.stringify({verifier,state,redirectUri:LICHESS_OAUTH_REDIRECT}));
+   sessionStorage.setItem('maxchess_lichess_oauth',JSON.stringify({verifier,state,redirectUri:LICHESS_OAUTH_REDIRECT,linkingExisting}));
    const url=new URL('https://lichess.org/oauth');
    url.searchParams.set('response_type','code');
    url.searchParams.set('client_id',LICHESS_OAUTH_CLIENT_ID);
@@ -4149,26 +4158,33 @@ const movetext=pgn.split(/\r?\n\r?\n/).slice(1).join(' ').replace(/\d+\.(?:\.\.)
    url.searchParams.set('code_challenge_method','S256');
    url.searchParams.set('code_challenge',challenge);
    url.searchParams.set('state',state);
-   setAuthStatus('Opening Lichess. Approve MaxChess, and you will return here automatically…');
+   status('Opening Lichess. Approve MaxChess, and you will return here automatically…');
    window.location.href=url.toString();
   }catch(err){
-   if(btn){btn.disabled=false;btn.textContent='♞ Sign in with Lichess'}
-   setAuthStatus(err?.message||'Could not start Lichess sign-in. Please try again.');
+   if(btn){btn.disabled=false;btn.textContent=linkingExisting?'♞ Connect Lichess to this account':'♞ Sign in with Lichess'}
+   status(err?.message||'Could not start Lichess sign-in. Please try again.');
   }
  }
  async function finishLichessLogin(){
   const params=new URLSearchParams(location.search),code=params.get('code'),returnedState=params.get('state'),oauthError=params.get('error');
   if(!code&&!oauthError)return;
   history.replaceState(null,'',location.pathname+location.hash);
-  accountModal.classList.add('open');setAuthMode('login');
-  if(oauthError){setAuthStatus(oauthError==='access_denied'?'You cancelled Lichess authorization. You can try again.':'Lichess authorization did not finish. Please try again.');return}
   let saved=null;try{saved=JSON.parse(sessionStorage.getItem('maxchess_lichess_oauth')||'null');sessionStorage.removeItem('maxchess_lichess_oauth')}catch(_){}
+  const linkingExisting=!!saved?.linkingExisting;
+  const statusEl=linkingExisting?$('profileLichessStatus'):$('authStatus');
+  const status=message=>{if(statusEl)statusEl.textContent=message};
+  if(linkingExisting&&authUser)profileModal.classList.add('open');
+  else {accountModal.classList.add('open');setAuthMode('login')}
+  if(oauthError){status(oauthError==='access_denied'?'You cancelled Lichess authorization. You can try again.':'Lichess authorization did not finish. Please try again.');return}
   if(!code||!saved?.verifier||!returnedState||returnedState!==saved.state||saved.redirectUri!==LICHESS_OAUTH_REDIRECT){
-   setAuthStatus('The Lichess sign-in expired or its security check did not match. Please tap Sign in with Lichess again.');return;
+   status('The Lichess sign-in expired or its security check did not match. Please tap the Lichess button again.');return;
   }
-  if(!authClient){setAuthStatus('MaxChess account service is still connecting. Refresh this page and try again.');return}
-  const btn=$('lichessLoginBtn');if(btn)btn.disabled=true;
-  setAuthStatus('Lichess approved your sign-in. Finishing your MaxChess login…');
+  if(linkingExisting&&!authUser){
+   status('Your MaxChess session expired while connecting. Sign in to your existing MaxChess account, then connect Lichess again.');return;
+  }
+  if(!authClient){status('MaxChess account service is still connecting. Refresh this page and try again.');return}
+  const btn=$(linkingExisting?'profileLichessBtn':'lichessLoginBtn');if(btn)btn.disabled=true;
+  status(linkingExisting?'Lichess approved the connection. Linking it to your current MaxChess account…':'Lichess approved your sign-in. Finishing your MaxChess login…');
   try{
    const {data,error}=await authClient.functions.invoke('maxchess-lichess-auth',{body:{code,code_verifier:saved.verifier,redirect_uri:saved.redirectUri}});
    if(error||data?.error)throw new Error(data?.error||error?.message||'Could not verify your Lichess account.');
@@ -4181,16 +4197,24 @@ const movetext=pgn.split(/\r?\n\r?\n/).slice(1).join(' ').replace(/\d+\.(?:\.\.)
     if(currentError)throw currentError;
     authUser=current?.user||null;
    }else throw new Error('MaxChess did not receive a secure sign-in confirmation. Please try again.');
-   if(!authUser)throw new Error('MaxChess did not create or restore a signed-in session. Please sign in to MaxChess and try again.');
-   accountModal.classList.remove('open');paintProfile();
-   note(data?.linked?'Lichess connected to your existing MaxChess account.':'Welcome to MaxChess, '+(data.lichess_username||'Lichess player')+'!');
-  }catch(err){setAuthStatus(err?.message||'Lichess sign-in failed. Please try again.')}
+   if(!authUser)throw new Error('MaxChess did not confirm a signed-in account. Please sign in and try again.');
+   if(data?.linked){
+    accountModal.classList.remove('open');
+    profileModal.classList.add('open');
+    status('Connected successfully to Lichess as '+(data.lichess_username||'your Lichess account')+'.');
+    note('Lichess connected to your existing MaxChess account.');
+   }else{
+    accountModal.classList.remove('open');paintProfile();
+    note('Welcome to MaxChess, '+(data.lichess_username||'Lichess player')+'!');
+   }
+  }catch(err){status(err?.message||'Lichess sign-in failed. Please try again.')}
   finally{if(btn)btn.disabled=false}
  }
  const profileModal=$('profileModal');
  function openProfile(){$('profileInfo').textContent='Signed in as '+(authUser.user_metadata?.username||'player')+(authUser.email?' ('+authUser.email+')':'')+'.';$('closeConfirm').value='';$('closeRecoveryCode').value='';$('closeStatus').textContent='';profileModal.querySelector('details').open=false;profileModal.classList.add('open')}
  $('loginBtn').onclick=()=>{if(authUser){openProfile();return}openAccount('login')};
  $('lichessLoginBtn').onclick=startLichessLogin;
+ $('profileLichessBtn').onclick=()=>startLichessLogin();
  $('closeProfile').onclick=()=>profileModal.classList.remove('open');
  profileModal.addEventListener('click',e=>{if(e.target===profileModal)profileModal.classList.remove('open')});
  $('closeAccountBtn').onclick=async()=>{

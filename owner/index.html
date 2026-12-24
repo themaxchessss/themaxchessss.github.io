@@ -86,8 +86,8 @@ function exportOperationsReport(){
  const metricNames=[["players","metricPlayers","metricPlayersState"],["games","metricGames","metricGamesState"],["active_tournaments","metricEvents","metricEventsState"],["pending_puzzle_reviews","metricPuzzles","metricPuzzlesState"],["published_awards","metricAwards","metricAwardsState"],["published_news_editions","metricNews","metricNewsState"]];
  const metrics={};
  for(const [name,valueId,stateId] of metricNames){
-  const raw=$(valueId).textContent;
-  metrics[name]={count:/^\\d+$/.test(raw)?Number(raw):null,status:$(stateId).textContent};
+  const raw=$(valueId).textContent.replace(/,/g,"");
+  metrics[name]={count:/^\d+$/.test(raw)?Number(raw):null,status:$(stateId).textContent};
  }
  const report={product:"MaxChess",report_type:"safe_owner_operations_snapshot",generated_at:new Date().toISOString(),metrics,diagnostics:{"summary":$("diagnosticSummary").textContent,"checks":lastDiagnosticReport||"Diagnostics have not been run."},security_note:"Aggregate counts and safe diagnostic statuses only. No player records, account identifiers, passwords, access tokens, or secret keys are included."};
  const blob=new Blob([JSON.stringify(report,null,2)],{type:"application/json"});

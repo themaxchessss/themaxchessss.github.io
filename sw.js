@@ -25,7 +25,6 @@ const SHELL = [
   "./dgt-hub.html",
   "./players.html",
   "./maxchess-top-100.html",
-  "./maxchess-world.html",
   "./tournament-broadcast.html",
   "./tournament-desk.html",
   "./notation-sheet-session.html",

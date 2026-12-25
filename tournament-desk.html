@@ -23,6 +23,18 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
 @media(max-width:420px){.clock-grid{gap:7px}.clock-side{padding:10px 6px}.clock-side strong{font-size:clamp(2rem,10vw,3rem)}.clock-side button{font-size:.8rem;padding:9px 4px}}
 @media(max-width:560px){.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.metric{padding:9px}.metric b{font-size:1.35rem}.pairing{gap:5px;padding:9px}.pairing button{padding:7px 8px;font-size:.78rem}th,td{padding:8px 5px;font-size:.9rem}}
 @media print{body{background:white;color:#111}.hero,.panel,.metric,.pairing{background:white;color:#111;box-shadow:none;border:1px solid #aaa}h1,th,.metric b{color:#111}.muted,small{color:#444}button,.no-print{display:none!important}main{width:100%;padding:0}.pairing{break-inside:avoid}}
+
+/* Extra festive treatment for the Christmas tournament panel only. */
+#christmasSpecial{position:relative;overflow:hidden;border:2px solid #c69b3c;background:radial-gradient(ellipse at 90% 0%,rgba(190,35,48,.22),transparent 48%),linear-gradient(135deg,#102d25 0%,#101b25 55%,#32171d 100%);box-shadow:0 0 0 3px rgba(198,155,60,.12),0 12px 32px rgba(0,0,0,.24)}
+#christmasSpecial:after{content:"";position:absolute;inset:auto 0 0;height:5px;background:linear-gradient(90deg,#c52d3b 0 25%,#e6c15b 25% 50%,#278653 50% 75%,#c52d3b 75%);opacity:.95}
+#christmasSpecial h2{color:#f3d477;text-shadow:0 2px 14px rgba(243,212,119,.2)}
+#christmasSpecial .christmas-lights{letter-spacing:.28em;font-size:1.05rem;text-align:center;padding:2px 0 10px;border-bottom:1px dashed rgba(243,212,119,.42)}
+#christmasSpecial .christmas-decor{text-align:center;font-size:clamp(1.15rem,3vw,1.7rem);letter-spacing:.08em;margin:8px 0 14px}
+#christmasSpecial button{border-color:#d9b65c}
+@media(prefers-reduced-motion:no-preference){#christmasSpecial .christmas-lights{animation:christmasGlow 3.5s ease-in-out infinite alternate}}
+@keyframes christmasGlow{from{filter:brightness(.86)}to{filter:brightness(1.18)}}
+@media(prefers-reduced-motion:reduce){#christmasSpecial .christmas-lights{animation:none}}
+
 </style>
 <script src="/maxchess-site-gate.js"></script>
 </head>
@@ -35,8 +47,10 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
 <div class="notice">This is an offline organizer, not an official US Chess or FIDE pairing/rating system. Data stays in this browser on this device. Export a backup before clearing browser data.</div>
 <div class="notice" style="margin-top:10px">Broadcasting physical DGT boards? <a href="tournament-broadcast.html">Open MaxChess Live</a>. Enter tournament pairings in DGT LiveChess separately; this offline desk does not automatically sync pairings to DGT.</div>
 </header>
-<section class="panel">
+<section class="panel" id="christmasSpecial">
+<div class="christmas-lights" aria-hidden="true">🔴 🟡 🟢 🔴 🟡 🟢 🔴 🟡 🟢</div>
 <h2>🎄 MaxChess Christmas Special</h2>
+<p class="christmas-decor" aria-hidden="true">❄️　🎁　♟️　⭐　🎄　⭐　♟️　🎁　❄️</p>
 <p class="muted">Celebrate Christmas with a friendly five-round blitz event. Add your players below, then make pairings and record each result. This is a local practice event, not an official rated tournament.</p>
 <button id="christmasPreset" class="secondary" type="button">🎁 Use Christmas Blitz preset</button>
 <span id="christmasStatus" class="muted" role="status" aria-live="polite"></span>

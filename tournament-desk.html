@@ -36,6 +36,12 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
 <div class="notice" style="margin-top:10px">Broadcasting physical DGT boards? <a href="tournament-broadcast.html">Open MaxChess Live</a>. Enter tournament pairings in DGT LiveChess separately; this offline desk does not automatically sync pairings to DGT.</div>
 </header>
 <section class="panel">
+<h2>🎄 MaxChess Christmas Special</h2>
+<p class="muted">Celebrate Christmas with a friendly five-round blitz event. Add your players below, then make pairings and record each result. This is a local practice event, not an official rated tournament.</p>
+<button id="christmasPreset" class="secondary" type="button">🎁 Use Christmas Blitz preset</button>
+<span id="christmasStatus" class="muted" role="status" aria-live="polite"></span>
+</section>
+<section class="panel">
 <h2>1. Event setup</h2><div class="grid">
 <div><label for="eventName">Tournament name</label><input id="eventName" maxlength="70" placeholder="Saturday MaxChess Open"></div>
 <div><label for="timeControl">Time control</label><select id="timeControl"><option>10 + 0 Rapid</option><option>15 + 10 Rapid</option><option>5 + 0 Blitz</option><option>3 + 2 Blitz</option><option>30 + 0 Classical</option><option>Custom / over-the-board</option></select></div>
@@ -113,6 +119,7 @@ const pairs=[];while(pool.length){const a=pool.shift();let idx=pool.findIndex(b=
 data.rounds.push({pairs,bye:bye?.id||null});save();paint();
 }
 $('saveSettings').onclick=()=>{data.name=$('eventName').value.trim()||'MaxChess Tournament';data.time=$('timeControl').value;data.roundLimit=Number($('roundLimit').value);save();$('settingsStatus').textContent='Event settings saved.';paint()};
+$('christmasPreset').onclick=()=>{if(data.rounds.length){$('christmasStatus').textContent='This event has already started. Your current tournament was left unchanged.';return}$('eventName').value='MaxChess Christmas Special 2026';$('timeControl').value='5 + 0 Blitz';$('roundLimit').value='5';$('christmasStatus').textContent='Preset filled in. Select “Save event settings” to apply it; your player list is preserved.'};
 $('addPlayer').onclick=()=>{const name=$('playerName').value.trim(),rating=Number($('playerRating').value)||0;if(!name){$('playerName').focus();return}if(data.players.some(p=>p.name.toLowerCase()===name.toLowerCase())){$('settingsStatus').textContent='That player is already on the list.';return}if(data.rounds.length){$('settingsStatus').textContent='Check-in is closed after round one. Reset the event to change the player list.';return}data.players.push({id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,rating:Math.max(0,Math.min(4000,rating))});$('playerName').value='';$('playerRating').value='';save();paint()};
 $('playersList').onclick=e=>{const b=e.target.closest('[data-remove]');if(!b||data.rounds.length)return;data.players=data.players.filter(p=>p.id!==b.dataset.remove);save();paint()};
 $('makeRound').onclick=()=>{if(data.players.length<2)return;if(data.rounds.length>=Number(data.roundLimit))return;if(data.rounds.some(r=>r.pairs.some(p=>!p.result))){$('settingsStatus').textContent='Enter every result before making the next round.';return}pairRound()};

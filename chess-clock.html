@@ -97,16 +97,17 @@ $('whitePress').style.opacity=$('whitePress').disabled?'.55':'1';$('blackPress')
 }
 function stop(){running=false;if(raf)cancelAnimationFrame(raf);raf=0;draw()}
 function tick(now){if(!running)return;if(!last)last=now;const delta=(now-last)/1000;last=now;remaining[active]=Math.max(0,remaining[active]-delta);if(remaining[active]<=0){flagged=active;stop();$('clockStatus').textContent=(active===0?'White':'Black')+' ran out of time. '+(active===0?'Black':'White')+' wins on time.';return}draw();raf=requestAnimationFrame(tick)}
+function pauseClock(){if(!running)return;tick(performance.now());if(running){stop();$('clockStatus').textContent='Clock paused.'}}
 function press(side){if(!running||active!==side)return;remaining[side]+=increment;active=1-side;last=performance.now();$('clockStatus').textContent=(active===0?'White':'Black')+' to move.';draw()}
 $('start').onclick=()=>{if(running||flagged!==-1||remaining.some(t=>t<=0))return;if(active<0)active=0;running=true;last=performance.now();$('clockStatus').textContent=(active===0?'White':'Black')+' to move.';draw();raf=requestAnimationFrame(tick)};
-$('pause').onclick=()=>{if(running){stop();$('clockStatus').textContent='Clock paused.'}};
+$('pause').onclick=pauseClock;
 function selectedTimeControl(){if($('preset').value!=='custom'){const p=$('preset').value.split('|').map(Number);return {seconds:p[0],bonus:p[1]}}const minutes=Math.max(1,Math.min(180,Number($('customMinutes').value)||10));const bonus=Math.max(0,Math.min(120,Number($('customIncrement').value)||0));$('customMinutes').value=minutes;$('customIncrement').value=bonus;return {seconds:minutes*60,bonus}}
 $('reset').onclick=()=>{stop();const p=selectedTimeControl();base=p.seconds;increment=p.bonus;remaining=[base,base];active=-1;flagged=-1;last=0;$('clockStatus').textContent='Clock reset. White moves first.';draw()};
 $('preset').onchange=()=>{$('customTimeControls').hidden=$('preset').value!=='custom';$('customTimeControls').style.display=$('preset').value==='custom'?'flex':'none';$('reset').click()};
 ['customMinutes','customIncrement'].forEach(id=>$(id).addEventListener('change',()=>{if(!running)$('reset').click()}));
 $('whitePress').onclick=()=>press(0);$('blackPress').onclick=()=>press(1);
 increment=0;$('customTimeControls').hidden=true;$('customTimeControls').style.display='none';draw();
-document.addEventListener('keydown',event=>{if(event.altKey||event.ctrlKey||event.metaKey)return;const tag=event.target&&event.target.tagName;if(['INPUT','SELECT','TEXTAREA','BUTTON'].includes(tag))return;if(event.code==='Space'){event.preventDefault();if(running){stop();$('clockStatus').textContent='Clock paused.'}else $('start').click()}else if(event.key.toLowerCase()==='r')$('reset').click()});
+document.addEventListener('keydown',event=>{if(event.altKey||event.ctrlKey||event.metaKey)return;const tag=event.target&&event.target.tagName;if(['INPUT','SELECT','TEXTAREA','BUTTON'].includes(tag))return;if(event.code==='Space'){event.preventDefault();if(running)pauseClock();else $('start').click()}else if(event.key.toLowerCase()==='r')$('reset').click()});
 let lastSignal=0;
 function receiveClockSignal(data){
  if(!data||flagged!==-1||!data.type)return;

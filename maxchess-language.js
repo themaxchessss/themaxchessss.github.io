@@ -373,6 +373,36 @@
   for (const [code, values] of Object.entries(COMMON_PHRASES)) {
     MESSAGES[code] = { ...(MESSAGES[code] || {}), ...Object.fromEntries(COMMON_PHRASE_KEYS.map((key, index) => [key, values[index]])) };
   }
+
+  // Complete the shared practice-control phrases for the remaining selectable locales.
+  // These are exact UI phrases, so chess notation and player-entered text remain untouched.
+  const ADDITIONAL_COMMON_PHRASES = {
+    "af":["Begin die wedstryd","Tydbeheer","Pasgemaakte tydbeheer","Kies 'n tydbeheer","Probeer weer","Geen resultate gevind nie","Volgende vraag","Herbegin die toets","Kontroleer die antwoord","Nuwe skaakprobleem"],
+    "ca":["Comença la partida","Control del temps","Control del temps personalitzat","Tria un control de temps","Torna-ho a provar","No s'han trobat resultats","Pregunta següent","Reinicia la prova","Comprova la resposta","Nou trencaclosques"],
+    "hr":["Započni partiju","Vremenska kontrola","Prilagođena vremenska kontrola","Odaberi vremensku kontrolu","Pokušaj ponovno","Nema rezultata","Sljedeće pitanje","Ponovno pokreni test","Provjeri odgovor","Novi zadatak"],
+    "sr":["Почни партију","Контрола времена","Прилагођена контрола времена","Изабери контролу времена","Покушај поново","Нема резултата","Следеће питање","Поново покрени тест","Провери одговор","Нови задатак"],
+    "sk":["Začať partiu","Časová kontrola","Vlastná časová kontrola","Vyberte časovú kontrolu","Skúsiť znova","Nenašli sa žiadne výsledky","Ďalšia otázka","Reštartovať test","Skontrolovať odpoveď","Nová úloha"],
+    "bg":["Започни партията","Контрол на времето","Персонален контрол на времето","Избери контрол на времето","Опитай отново","Няма намерени резултати","Следващ въпрос","Рестартирай теста","Провери отговора","Нова задача"],
+    "fil":["Simulan ang laro","Kontrol sa oras","Pasadyang kontrol sa oras","Pumili ng kontrol sa oras","Subukang muli","Walang nahanap na resulta","Susunod na tanong","I-restart ang pagsusulit","Suriin ang sagot","Bagong palaisipan"],
+    "fa":["شروع بازی","کنترل زمان","کنترل زمان سفارشی","یک کنترل زمان انتخاب کنید","دوباره تلاش کنید","نتیجه‌ای پیدا نشد","پرسش بعدی","آزمون را از نو شروع کنید","پاسخ را بررسی کنید","معمای جدید"],
+    "ur":["کھیل شروع کریں","وقت کا کنٹرول","حسبِ ضرورت وقت کا کنٹرول","وقت کا کنٹرول منتخب کریں","دوبارہ کوشش کریں","کوئی نتیجہ نہیں ملا","اگلا سوال","ٹیسٹ دوبارہ شروع کریں","جواب چیک کریں","نئی پہیلی"],
+    "ta":["ஆட்டத்தைத் தொடங்கு","நேரக் கட்டுப்பாடு","தனிப்பயன் நேரக் கட்டுப்பாடு","நேரக் கட்டுப்பாட்டைத் தேர்ந்தெடு","மீண்டும் முயற்சி செய்","முடிவுகள் எதுவும் இல்லை","அடுத்த கேள்வி","சோதனையை மீண்டும் தொடங்கு","பதிலைச் சரிபார்","புதிய புதிர்"],
+    "te":["ఆట ప్రారంభించండి","సమయ నియంత్రణ","అనుకూల సమయ నియంత్రణ","సమయ నియంత్రణను ఎంచుకోండి","మళ్లీ ప్రయత్నించండి","ఫలితాలు కనబడలేదు","తదుపరి ప్రశ్న","పరీక్షను మళ్లీ ప్రారంభించండి","సమాధానాన్ని తనిఖీ చేయండి","కొత్త పజిల్"],
+    "mr":["खेळ सुरू करा","वेळ नियंत्रण","सानुकूल वेळ नियंत्रण","वेळ नियंत्रण निवडा","पुन्हा प्रयत्न करा","कोणतेही परिणाम आढळले नाहीत","पुढील प्रश्न","चाचणी पुन्हा सुरू करा","उत्तर तपासा","नवीन कोडे"],
+    "ga":["Tosaigh an cluiche","Rialú ama","Rialú ama saincheaptha","Roghnaigh rialú ama","Bain triail eile as","Níor aimsíodh torthaí","An chéad cheist eile","Atosaigh an triail","Seiceáil an freagra","Puzal nua"],
+    "cy":["Dechrau'r gêm","Rheoli amser","Rheoli amser personol","Dewiswch reolaeth amser","Rhowch gynnig arall arni","Heb ganfod canlyniadau","Cwestiwn nesaf","Ailddechrau'r prawf","Gwirio'r ateb","Pos newydd"],
+    "is":["Hefja skák","Tímastýring","Sérsniðin tímastýring","Veldu tímastýringu","Reyndu aftur","Engar niðurstöður fundust","Næsta spurning","Endurræsa próf","Athuga svar","Ný þraut"],
+    "et":["Alusta partiid","Ajakontroll","Kohandatud ajakontroll","Vali ajakontroll","Proovi uuesti","Tulemusi ei leitud","Järgmine küsimus","Taaskäivita test","Kontrolli vastust","Uus ülesanne"],
+    "lv":["Sākt partiju","Laika kontrole","Pielāgota laika kontrole","Izvēlies laika kontroli","Mēģini vēlreiz","Rezultāti nav atrasti","Nākamais jautājums","Sākt testu no jauna","Pārbaudīt atbildi","Jauns uzdevums"],
+    "lt":["Pradėti partiją","Laiko kontrolė","Pasirinktinė laiko kontrolė","Pasirinkite laiko kontrolę","Bandykite dar kartą","Rezultatų nerasta","Kitas klausimas","Paleisti testą iš naujo","Patikrinti atsakymą","Nauja užduotis"],
+    "sl":["Začni partijo","Časovna kontrola","Prilagojena časovna kontrola","Izberi časovno kontrolo","Poskusi znova","Ni rezultatov","Naslednje vprašanje","Znova zaženi preizkus","Preveri odgovor","Nova uganka"],
+    "sq":["Fillo lojën","Kontrolli i kohës","Kontroll i personalizuar i kohës","Zgjidh kontrollin e kohës","Provo përsëri","Nuk u gjetën rezultate","Pyetja tjetër","Rinis testin","Kontrollo përgjigjen","Problemë e re"],
+    "az":["Oyuna başla","Vaxt nəzarəti","Fərdi vaxt nəzarəti","Vaxt nəzarətini seç","Yenidən cəhd et","Nəticə tapılmadı","Növbəti sual","Testi yenidən başlat","Cavabı yoxla","Yeni tapmaca"],
+    "kk":["Партияны бастау","Уақыт бақылауы","Реттелетін уақыт бақылауы","Уақыт бақылауын таңдаңыз","Қайталап көріңіз","Нәтиже табылмады","Келесі сұрақ","Тестті қайта бастау","Жауапты тексеру","Жаңа есеп"]
+  };
+  for (const [code, values] of Object.entries(ADDITIONAL_COMMON_PHRASES)) {
+    MESSAGES[code] = { ...(MESSAGES[code] || {}), ...Object.fromEntries(COMMON_PHRASE_KEYS.map((key, index) => [key, values[index]])) };
+  }
   const COMMUNITY_PHRASE_KEYS = ["Submit for review","Find players","Friend requests","Your friends","Send game invitation","Create a class","Join a class","Save reflection","Check move","Restart line"];
   const COMMUNITY_PHRASES = {
     "es-MX":["Enviar para revisión","Buscar jugadores","Solicitudes de amistad","Tus amigos","Enviar invitación de partida","Crear una clase","Unirse a una clase","Guardar reflexión","Comprobar jugada","Reiniciar la secuencia"],

@@ -3187,6 +3187,564 @@
 
   MESSAGES["es"] = { ...MESSAGES["es-MX"], ...(MESSAGES["es"] || {}) };
 
+  // Shared exact phrases used across the public site and interactive tools.
+  const GLOBAL_SHARED_PHRASE_KEYS = ["Free chess for everyone","MaxChess remains free.","Back to MaxChess","Sign in with MaxChess","Choose a language","Loading…","Your move","Submit move"];
+  const GLOBAL_SHARED_PHRASES = {
+  "es-MX": [
+    "Ajedrez gratis para todos",
+    "MaxChess sigue siendo gratis.",
+    "Volver a MaxChess",
+    "Iniciar sesión con MaxChess",
+    "Elige un idioma",
+    "Cargando…",
+    "Tu turno",
+    "Enviar jugada"
+  ],
+  "es": [
+    "Ajedrez gratis para todos",
+    "MaxChess sigue siendo gratis.",
+    "Volver a MaxChess",
+    "Iniciar sesión con MaxChess",
+    "Elige un idioma",
+    "Cargando…",
+    "Tu turno",
+    "Enviar jugada"
+  ],
+  "fr": [
+    "Des échecs gratuits pour tous",
+    "MaxChess reste gratuit.",
+    "Retour à MaxChess",
+    "Se connecter avec MaxChess",
+    "Choisir une langue",
+    "Chargement…",
+    "À vous de jouer",
+    "Envoyer le coup"
+  ],
+  "de": [
+    "Kostenloses Schach für alle",
+    "MaxChess bleibt kostenlos.",
+    "Zurück zu MaxChess",
+    "Mit MaxChess anmelden",
+    "Sprache auswählen",
+    "Wird geladen…",
+    "Du bist am Zug",
+    "Zug senden"
+  ],
+  "it": [
+    "Scacchi gratuiti per tutti",
+    "MaxChess resta gratuito.",
+    "Torna a MaxChess",
+    "Accedi con MaxChess",
+    "Scegli una lingua",
+    "Caricamento…",
+    "Tocca a te",
+    "Invia mossa"
+  ],
+  "pt-BR": [
+    "Xadrez grátis para todos",
+    "O MaxChess continua gratuito.",
+    "Voltar ao MaxChess",
+    "Entrar com o MaxChess",
+    "Escolha um idioma",
+    "Carregando…",
+    "Sua vez",
+    "Enviar lance"
+  ],
+  "pt": [
+    "Xadrez gratuito para todos",
+    "O MaxChess continua gratuito.",
+    "Voltar ao MaxChess",
+    "Iniciar sessão com o MaxChess",
+    "Escolha um idioma",
+    "A carregar…",
+    "É a tua vez",
+    "Enviar jogada"
+  ],
+  "nl": [
+    "Gratis schaken voor iedereen",
+    "MaxChess blijft gratis.",
+    "Terug naar MaxChess",
+    "Inloggen met MaxChess",
+    "Kies een taal",
+    "Laden…",
+    "Jij bent aan zet",
+    "Zet verzenden"
+  ],
+  "ru": [
+    "Бесплатные шахматы для всех",
+    "MaxChess остаётся бесплатным.",
+    "Вернуться в MaxChess",
+    "Войти через MaxChess",
+    "Выберите язык",
+    "Загрузка…",
+    "Ваш ход",
+    "Отправить ход"
+  ],
+  "uk": [
+    "Безкоштовні шахи для всіх",
+    "MaxChess залишається безкоштовним.",
+    "Повернутися до MaxChess",
+    "Увійти через MaxChess",
+    "Оберіть мову",
+    "Завантаження…",
+    "Ваш хід",
+    "Надіслати хід"
+  ],
+  "pl": [
+    "Darmowe szachy dla wszystkich",
+    "MaxChess pozostaje bezpłatny.",
+    "Wróć do MaxChess",
+    "Zaloguj się przez MaxChess",
+    "Wybierz język",
+    "Ładowanie…",
+    "Twój ruch",
+    "Wyślij ruch"
+  ],
+  "tr": [
+    "Herkes için ücretsiz satranç",
+    "MaxChess ücretsiz kalır.",
+    "MaxChess'e geri dön",
+    "MaxChess ile giriş yap",
+    "Bir dil seçin",
+    "Yükleniyor…",
+    "Sıra sende",
+    "Hamleyi gönder"
+  ],
+  "ar": [
+    "شطرنج مجاني للجميع",
+    "يظل MaxChess مجانيًا.",
+    "العودة إلى MaxChess",
+    "تسجيل الدخول باستخدام MaxChess",
+    "اختر لغة",
+    "جارٍ التحميل…",
+    "دورك",
+    "إرسال النقلة"
+  ],
+  "he": [
+    "שחמט בחינם לכולם",
+    "MaxChess נשאר חינמי.",
+    "חזרה אל MaxChess",
+    "התחברות עם MaxChess",
+    "בחר שפה",
+    "בטעינה…",
+    "תורך",
+    "שלח מהלך"
+  ],
+  "hi": [
+    "सभी के लिए मुफ़्त शतरंज",
+    "MaxChess मुफ़्त बना रहता है।",
+    "MaxChess पर वापस जाएँ",
+    "MaxChess से साइन इन करें",
+    "एक भाषा चुनें",
+    "लोड हो रहा है…",
+    "आपकी चाल",
+    "चाल जमा करें"
+  ],
+  "bn": [
+    "সবার জন্য বিনামূল্যের দাবা",
+    "MaxChess বিনামূল্যেই থাকবে।",
+    "MaxChess-এ ফিরে যান",
+    "MaxChess দিয়ে সাইন ইন করুন",
+    "একটি ভাষা বেছে নিন",
+    "লোড হচ্ছে…",
+    "আপনার চাল",
+    "চাল জমা দিন"
+  ],
+  "ja": [
+    "みんなのための無料チェス",
+    "MaxChessは無料のままです。",
+    "MaxChessに戻る",
+    "MaxChessでログイン",
+    "言語を選択",
+    "読み込み中…",
+    "あなたの手番です",
+    "着手を送信"
+  ],
+  "ko": [
+    "모두를 위한 무료 체스",
+    "MaxChess는 계속 무료입니다.",
+    "MaxChess로 돌아가기",
+    "MaxChess로 로그인",
+    "언어 선택",
+    "불러오는 중…",
+    "당신의 차례입니다",
+    "수 제출"
+  ],
+  "zh-CN": [
+    "人人都能免费下棋",
+    "MaxChess 始终免费。",
+    "返回 MaxChess",
+    "使用 MaxChess 登录",
+    "选择语言",
+    "正在加载…",
+    "轮到你走棋",
+    "提交走棋"
+  ],
+  "zh-TW": [
+    "人人都能免費下棋",
+    "MaxChess 始終免費。",
+    "返回 MaxChess",
+    "使用 MaxChess 登入",
+    "選擇語言",
+    "載入中…",
+    "輪到你走棋",
+    "提交棋步"
+  ],
+  "vi": [
+    "Cờ vua miễn phí cho tất cả mọi người",
+    "MaxChess vẫn miễn phí.",
+    "Quay lại MaxChess",
+    "Đăng nhập bằng MaxChess",
+    "Chọn ngôn ngữ",
+    "Đang tải…",
+    "Đến lượt bạn",
+    "Gửi nước đi"
+  ],
+  "th": [
+    "หมากรุกฟรีสำหรับทุกคน",
+    "MaxChess ยังคงใช้ฟรี",
+    "กลับไปที่ MaxChess",
+    "เข้าสู่ระบบด้วย MaxChess",
+    "เลือกภาษา",
+    "กำลังโหลด…",
+    "ตาคุณเดิน",
+    "ส่งตาเดิน"
+  ],
+  "id": [
+    "Catur gratis untuk semua orang",
+    "MaxChess tetap gratis.",
+    "Kembali ke MaxChess",
+    "Masuk dengan MaxChess",
+    "Pilih bahasa",
+    "Memuat…",
+    "Giliran Anda",
+    "Kirim langkah"
+  ],
+  "ms": [
+    "Catur percuma untuk semua",
+    "MaxChess kekal percuma.",
+    "Kembali ke MaxChess",
+    "Log masuk dengan MaxChess",
+    "Pilih bahasa",
+    "Memuatkan…",
+    "Giliran anda",
+    "Hantar langkah"
+  ],
+  "sv": [
+    "Gratis schack för alla",
+    "MaxChess förblir gratis.",
+    "Tillbaka till MaxChess",
+    "Logga in med MaxChess",
+    "Välj ett språk",
+    "Laddar…",
+    "Din tur",
+    "Skicka drag"
+  ],
+  "no": [
+    "Gratis sjakk for alle",
+    "MaxChess forblir gratis.",
+    "Tilbake til MaxChess",
+    "Logg inn med MaxChess",
+    "Velg et språk",
+    "Laster…",
+    "Din tur",
+    "Send trekk"
+  ],
+  "da": [
+    "Gratis skak for alle",
+    "MaxChess forbliver gratis.",
+    "Tilbage til MaxChess",
+    "Log ind med MaxChess",
+    "Vælg et sprog",
+    "Indlæser…",
+    "Din tur",
+    "Send træk"
+  ],
+  "fi": [
+    "Ilmaista shakkia kaikille",
+    "MaxChess pysyy maksuttomana.",
+    "Takaisin MaxChessiin",
+    "Kirjaudu MaxChessillä",
+    "Valitse kieli",
+    "Ladataan…",
+    "Sinun vuorosi",
+    "Lähetä siirto"
+  ],
+  "el": [
+    "Δωρεάν σκάκι για όλους",
+    "Το MaxChess παραμένει δωρεάν.",
+    "Επιστροφή στο MaxChess",
+    "Σύνδεση με MaxChess",
+    "Επιλέξτε γλώσσα",
+    "Φόρτωση…",
+    "Η σειρά σου",
+    "Υποβολή κίνησης"
+  ],
+  "cs": [
+    "Šachy zdarma pro všechny",
+    "MaxChess zůstává zdarma.",
+    "Zpět na MaxChess",
+    "Přihlásit se přes MaxChess",
+    "Vyberte jazyk",
+    "Načítání…",
+    "Jsi na tahu",
+    "Odeslat tah"
+  ],
+  "hu": [
+    "Ingyenes sakk mindenkinek",
+    "A MaxChess továbbra is ingyenes.",
+    "Vissza a MaxChesshez",
+    "Bejelentkezés MaxChess-fiókkal",
+    "Válassz nyelvet",
+    "Betöltés…",
+    "Te következel",
+    "Lépés beküldése"
+  ],
+  "ro": [
+    "Șah gratuit pentru toți",
+    "MaxChess rămâne gratuit.",
+    "Înapoi la MaxChess",
+    "Autentificare cu MaxChess",
+    "Alege o limbă",
+    "Se încarcă…",
+    "Este rândul tău",
+    "Trimite mutarea"
+  ],
+  "sw": [
+    "Mchezo wa chess bila malipo kwa wote",
+    "MaxChess inabaki bila malipo.",
+    "Rudi MaxChess",
+    "Ingia kwa kutumia MaxChess",
+    "Chagua lugha",
+    "Inapakia…",
+    "Zamu yako",
+    "Wasilisha hatua"
+  ],
+  "af": [
+    "Gratis skaak vir almal",
+    "MaxChess bly gratis.",
+    "Terug na MaxChess",
+    "Meld aan met MaxChess",
+    "Kies 'n taal",
+    "Laai tans…",
+    "Jou skuif",
+    "Dien skuif in"
+  ],
+  "ca": [
+    "Escacs gratuïts per a tothom",
+    "MaxChess continua sent gratuït.",
+    "Torna a MaxChess",
+    "Inicia sessió amb MaxChess",
+    "Tria una llengua",
+    "S'està carregant…",
+    "Et toca moure",
+    "Envia la jugada"
+  ],
+  "hr": [
+    "Besplatan šah za sve",
+    "MaxChess ostaje besplatan.",
+    "Natrag na MaxChess",
+    "Prijavi se putem MaxChessa",
+    "Odaberi jezik",
+    "Učitavanje…",
+    "Tvoj potez",
+    "Pošalji potez"
+  ],
+  "sr": [
+    "Бесплатан шах за све",
+    "MaxChess остаје бесплатан.",
+    "Назад на MaxChess",
+    "Пријави се преко MaxChess-а",
+    "Изабери језик",
+    "Учитавање…",
+    "Твој потез",
+    "Пошаљи потез"
+  ],
+  "sk": [
+    "Šach zadarmo pre všetkých",
+    "MaxChess zostáva zadarmo.",
+    "Späť na MaxChess",
+    "Prihlásiť sa cez MaxChess",
+    "Vyberte jazyk",
+    "Načítava sa…",
+    "Si na ťahu",
+    "Odoslať ťah"
+  ],
+  "bg": [
+    "Безплатен шах за всички",
+    "MaxChess остава безплатен.",
+    "Обратно към MaxChess",
+    "Вход чрез MaxChess",
+    "Изберете език",
+    "Зареждане…",
+    "Ти си на ход",
+    "Изпрати ход"
+  ],
+  "fil": [
+    "Libreng chess para sa lahat",
+    "Nananatiling libre ang MaxChess.",
+    "Bumalik sa MaxChess",
+    "Mag-sign in gamit ang MaxChess",
+    "Pumili ng wika",
+    "Naglo-load…",
+    "Ikaw ang gagalaw",
+    "Isumite ang galaw"
+  ],
+  "fa": [
+    "شطرنج رایگان برای همه",
+    "MaxChess رایگان می‌ماند.",
+    "بازگشت به MaxChess",
+    "ورود با MaxChess",
+    "یک زبان انتخاب کنید",
+    "در حال بارگذاری…",
+    "نوبت شماست",
+    "ارسال حرکت"
+  ],
+  "ur": [
+    "سب کے لیے مفت شطرنج",
+    "MaxChess مفت رہے گا۔",
+    "MaxChess پر واپس جائیں",
+    "MaxChess کے ساتھ لاگ اِن کریں",
+    "زبان منتخب کریں",
+    "لوڈ ہو رہا ہے…",
+    "آپ کی باری ہے",
+    "چال جمع کریں"
+  ],
+  "ta": [
+    "அனைவருக்கும் இலவச சதுரங்கம்",
+    "MaxChess இலவசமாகவே இருக்கும்.",
+    "MaxChess-க்கு திரும்பு",
+    "MaxChess மூலம் உள்நுழை",
+    "ஒரு மொழியைத் தேர்ந்தெடு",
+    "ஏற்றுகிறது…",
+    "உங்கள் முறை",
+    "நகர்வைச் சமர்ப்பி"
+  ],
+  "te": [
+    "అందరికీ ఉచిత చదరంగం",
+    "MaxChess ఉచితంగానే ఉంటుంది.",
+    "MaxChess‌కు తిరిగి వెళ్లు",
+    "MaxChess‌తో సైన్ ఇన్ చేయండి",
+    "భాషను ఎంచుకోండి",
+    "లోడ్ అవుతోంది…",
+    "మీ వంతు",
+    "ఎత్తును సమర్పించండి"
+  ],
+  "mr": [
+    "सर्वांसाठी मोफत बुद्धिबळ",
+    "MaxChess विनामूल्यच राहील.",
+    "MaxChess वर परत जा",
+    "MaxChess सह साइन इन करा",
+    "भाषा निवडा",
+    "लोड होत आहे…",
+    "तुमची चाल",
+    "चाल सबमिट करा"
+  ],
+  "ga": [
+    "Ficheall saor in aisce do chách",
+    "Fanann MaxChess saor in aisce.",
+    "Fill ar MaxChess",
+    "Logáil isteach le MaxChess",
+    "Roghnaigh teanga",
+    "Á lódáil…",
+    "Do sheal",
+    "Cuir an t-aistriú isteach"
+  ],
+  "cy": [
+    "Gwyddbwyll am ddim i bawb",
+    "Mae MaxChess yn parhau am ddim.",
+    "Yn ôl i MaxChess",
+    "Mewngofnodi gyda MaxChess",
+    "Dewiswch iaith",
+    "Wrthi'n llwytho…",
+    "Eich tro chi",
+    "Cyflwyno symudiad"
+  ],
+  "is": [
+    "Ókeypis skák fyrir alla",
+    "MaxChess er áfram ókeypis.",
+    "Til baka í MaxChess",
+    "Skrá inn með MaxChess",
+    "Veldu tungumál",
+    "Hleður…",
+    "Þinn leikur",
+    "Senda leik"
+  ],
+  "et": [
+    "Tasuta male kõigile",
+    "MaxChess jääb tasuta.",
+    "Tagasi MaxChessi",
+    "Logi sisse MaxChessiga",
+    "Vali keel",
+    "Laadimine…",
+    "Sinu käik",
+    "Esita käik"
+  ],
+  "lv": [
+    "Bezmaksas šahs ikvienam",
+    "MaxChess joprojām ir bez maksas.",
+    "Atpakaļ uz MaxChess",
+    "Pieteikties ar MaxChess",
+    "Izvēlies valodu",
+    "Ielādē…",
+    "Tavs gājiens",
+    "Iesniegt gājienu"
+  ],
+  "lt": [
+    "Nemokami šachmatai visiems",
+    "MaxChess išlieka nemokamas.",
+    "Grįžti į MaxChess",
+    "Prisijungti su MaxChess",
+    "Pasirinkite kalbą",
+    "Įkeliama…",
+    "Tavo ėjimas",
+    "Pateikti ėjimą"
+  ],
+  "sl": [
+    "Brezplačni šah za vse",
+    "MaxChess ostaja brezplačen.",
+    "Nazaj na MaxChess",
+    "Prijava z MaxChess",
+    "Izberi jezik",
+    "Nalaganje…",
+    "Na potezi si",
+    "Pošlji potezo"
+  ],
+  "sq": [
+    "Shah falas për të gjithë",
+    "MaxChess mbetet falas.",
+    "Kthehu te MaxChess",
+    "Hyr me MaxChess",
+    "Zgjidh një gjuhë",
+    "Duke u ngarkuar…",
+    "Radha jote",
+    "Dërgo lëvizjen"
+  ],
+  "az": [
+    "Hamı üçün pulsuz şahmat",
+    "MaxChess pulsuz qalır.",
+    "MaxChess-ə qayıt",
+    "MaxChess ilə daxil ol",
+    "Dil seçin",
+    "Yüklənir…",
+    "Sənin gedişindir",
+    "Gedişi göndər"
+  ],
+  "kk": [
+    "Барлығына арналған тегін шахмат",
+    "MaxChess тегін болып қалады.",
+    "MaxChess-ке оралу",
+    "MaxChess арқылы кіру",
+    "Тілді таңдаңыз",
+    "Жүктелуде…",
+    "Сіздің жүрісіңіз",
+    "Жүрісті жіберу"
+  ]
+};
+  for (const [code, values] of Object.entries(GLOBAL_SHARED_PHRASES)) {
+    MESSAGES[code] = { ...(MESSAGES[code] || {}), ...Object.fromEntries(GLOBAL_SHARED_PHRASE_KEYS.map((key, index) => [key, values[index]])) };
+  }
+
   function translateString(value) {
     if (currentLanguage === "en") return value;
     const dictionary = MESSAGES[currentLanguage] || {};

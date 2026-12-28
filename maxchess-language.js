@@ -248,6 +248,36 @@
   }
   MESSAGES["es"] = { ...MESSAGES["es-MX"] };
 
+  // Translate the existing global background controls as part of the language picker.
+  const PREFERENCE_PHRASE_KEYS = ["Boardroom vibe","Paste a background image link","Paste a direct background image URL","Use image link","Choose a MaxChess background"];
+  const PREFERENCE_PHRASES = {
+    "es-MX":["Estilo de fondo","Pega un enlace a una imagen de fondo","Pega la URL directa de una imagen de fondo","Usar enlace de imagen","Elige un fondo de MaxChess"],
+    "fr":["Style d’arrière-plan","Collez un lien vers une image d’arrière-plan","Collez l’URL directe d’une image d’arrière-plan","Utiliser le lien de l’image","Choisir un arrière-plan MaxChess"],
+    "de":["Hintergrundstil","Link zu einem Hintergrundbild einfügen","Direkte URL eines Hintergrundbilds einfügen","Bildlink verwenden","MaxChess-Hintergrund auswählen"],
+    "it":["Stile dello sfondo","Incolla un link a un'immagine di sfondo","Incolla l'URL diretto di un'immagine di sfondo","Usa link immagine","Scegli uno sfondo MaxChess"],
+    "pt-BR":["Estilo do plano de fundo","Cole um link de imagem de fundo","Cole o URL direto de uma imagem de fundo","Usar link da imagem","Escolha um plano de fundo do MaxChess"],
+    "pt":["Estilo do fundo","Cole um link de imagem de fundo","Cole o URL direto de uma imagem de fundo","Usar ligação da imagem","Escolha um fundo do MaxChess"],
+    "nl":["Achtergrondstijl","Plak een link naar een achtergrondafbeelding","Plak de directe URL van een achtergrondafbeelding","Afbeeldingslink gebruiken","Kies een MaxChess-achtergrond"],
+    "ru":["Стиль фона","Вставьте ссылку на фоновое изображение","Вставьте прямой URL фонового изображения","Использовать ссылку на изображение","Выбрать фон MaxChess"],
+    "uk":["Стиль тла","Вставте посилання на фонове зображення","Вставте пряму URL-адресу фонового зображення","Використати посилання на зображення","Вибрати тло MaxChess"],
+    "pl":["Styl tła","Wklej link do obrazu tła","Wklej bezpośredni adres URL obrazu tła","Użyj linku do obrazu","Wybierz tło MaxChess"],
+    "tr":["Arka plan stili","Bir arka plan resmi bağlantısı yapıştırın","Arka plan resminin doğrudan URL'sini yapıştırın","Resim bağlantısını kullan","MaxChess arka planı seçin"],
+    "ar":["نمط الخلفية","الصق رابط صورة للخلفية","الصق الرابط المباشر لصورة الخلفية","استخدام رابط الصورة","اختر خلفية MaxChess"],
+    "hi":["पृष्ठभूमि शैली","पृष्ठभूमि छवि का लिंक चिपकाएँ","पृष्ठभूमि छवि का सीधा URL चिपकाएँ","छवि लिंक इस्तेमाल करें","MaxChess पृष्ठभूमि चुनें"],
+    "ja":["背景スタイル","背景画像のリンクを貼り付け","背景画像の直接URLを貼り付け","画像リンクを使用","MaxChessの背景を選択"],
+    "ko":["배경 스타일","배경 이미지 링크 붙여넣기","배경 이미지의 직접 URL 붙여넣기","이미지 링크 사용","MaxChess 배경 선택"],
+    "zh-CN":["背景风格","粘贴背景图片链接","粘贴背景图片的直接网址","使用图片链接","选择 MaxChess 背景"],
+    "zh-TW":["背景風格","貼上背景圖片連結","貼上背景圖片的直接網址","使用圖片連結","選擇 MaxChess 背景"],
+    "vi":["Kiểu nền","Dán liên kết hình nền","Dán URL trực tiếp của hình nền","Dùng liên kết hình ảnh","Chọn hình nền MaxChess"],
+    "id":["Gaya latar belakang","Tempel tautan gambar latar belakang","Tempel URL langsung gambar latar belakang","Gunakan tautan gambar","Pilih latar belakang MaxChess"],
+    "sv":["Bakgrundsstil","Klistra in en länk till en bakgrundsbild","Klistra in den direkta webbadressen till en bakgrundsbild","Använd bildlänk","Välj MaxChess-bakgrund"],
+    "cs":["Styl pozadí","Vložte odkaz na obrázek pozadí","Vložte přímou adresu URL obrázku pozadí","Použít odkaz na obrázek","Vybrat pozadí MaxChess"],
+    "ro":["Stil de fundal","Lipește un link către o imagine de fundal","Lipește adresa URL directă a unei imagini de fundal","Folosește linkul imaginii","Alege un fundal MaxChess"]
+  };
+  for (const [code, values] of Object.entries(PREFERENCE_PHRASES)) {
+    MESSAGES[code] = { ...(MESSAGES[code] || {}), ...Object.fromEntries(PREFERENCE_PHRASE_KEYS.map((key, index) => [key, values[index]])) };
+  }
+
   // Complete the baseline navigation pack for every remaining selectable locale.
   // All language choices now have translated navigation labels rather than English-only fallbacks.
   const EXTRA_CORE_TRANSLATIONS = {
@@ -580,7 +610,19 @@
     if (selector && selector.value !== currentLanguage) selector.value = currentLanguage;
     const pickerLabel = document.querySelector("#maxchess-global-language .mc-language-label");
     if (pickerLabel) pickerLabel.textContent = "🌐 " + (currentLanguage === "en" ? "MaxChess language" : (MESSAGES[currentLanguage] || {})["MaxChess language"] || "MaxChess language");
-    if (selector) selector.setAttribute("aria-label", currentLanguage === "es-MX" ? "Elige un idioma" : currentLanguage === "fr" ? "Choisir une langue" : "Choose a language");
+    if (selector) selector.setAttribute("aria-label", (MESSAGES[currentLanguage] || {})["Choose a language"] || "Choose a language");
+    const dictionary = MESSAGES[currentLanguage] || {};
+    const backgroundLabel = document.querySelector("#maxchess-global-language label[for='mc-background-select']");
+    const backgroundSelect = document.getElementById("mc-background-select");
+    const backgroundUrlInput = document.getElementById("mc-background-url");
+    const backgroundUrlButton = document.querySelector("#maxchess-global-language button");
+    if (backgroundLabel) backgroundLabel.textContent = "🎨 " + (dictionary["Boardroom vibe"] || "Boardroom vibe");
+    if (backgroundSelect) backgroundSelect.setAttribute("aria-label", dictionary["Choose a MaxChess background"] || "Choose a MaxChess background");
+    if (backgroundUrlInput) {
+      backgroundUrlInput.placeholder = dictionary["Paste a background image link"] || "Paste a background image link";
+      backgroundUrlInput.setAttribute("aria-label", dictionary["Paste a direct background image URL"] || "Paste a direct background image URL");
+    }
+    if (backgroundUrlButton) backgroundUrlButton.textContent = dictionary["Use image link"] || "Use image link";
     try { localStorage.setItem("maxchess_site_language", currentLanguage); } catch (_) {}
     window.dispatchEvent(new CustomEvent("maxchess:languagechange", { detail: { language: currentLanguage } }));
   }

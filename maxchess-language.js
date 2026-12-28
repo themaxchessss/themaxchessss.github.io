@@ -277,6 +277,8 @@
   for (const [code, values] of Object.entries(PREFERENCE_PHRASES)) {
     MESSAGES[code] = { ...(MESSAGES[code] || {}), ...Object.fromEntries(PREFERENCE_PHRASE_KEYS.map((key, index) => [key, values[index]])) };
   }
+  // Keep the standard Spanish locale in sync with the Mexican Spanish background controls.
+  MESSAGES["es"] = { ...(MESSAGES["es"] || {}), ...Object.fromEntries(PREFERENCE_PHRASE_KEYS.map((key, index) => [key, PREFERENCE_PHRASES["es-MX"][index]])) };
 
   // Complete the baseline navigation pack for every remaining selectable locale.
   // All language choices now have translated navigation labels rather than English-only fallbacks.

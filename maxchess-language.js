@@ -475,6 +475,37 @@
     MESSAGES[code] = { ...(MESSAGES[code] || {}), ...Object.fromEntries(COMMUNITY_PHRASE_KEYS.map((key, index) => [key, values[index]])) };
   }
 
+
+  // Community controls for the remaining selectable locales.
+  // Keep these exact UI strings translated consistently across the language picker.
+  const ADDITIONAL_COMMUNITY_PHRASES = {
+    "af":["Dien in vir hersiening","Vind spelers","Vriendversoeke","Jou vriende","Stuur wedstryduitnodiging","Skep 'n klas","Sluit by 'n klas aan","Stoor terugblik","Kontroleer skuif","Begin variasie weer"],
+    "ca":["Envia per revisar","Cerca jugadors","Sol·licituds d'amistat","Els teus amics","Envia una invitació a la partida","Crea una classe","Uneix-te a una classe","Desa la reflexió","Comprova la jugada","Reinicia la variant"],
+    "hr":["Pošalji na pregled","Pronađi igrače","Zahtjevi za prijateljstvo","Tvoji prijatelji","Pošalji poziv za partiju","Izradi razred","Pridruži se razredu","Spremi osvrt","Provjeri potez","Ponovno pokreni varijantu"],
+    "sr":["Пошаљи на преглед","Пронађи играче","Захтеви за пријатељство","Твоји пријатељи","Пошаљи позив за партију","Направи одељење","Придружи се одељењу","Сачувај осврт","Провери потез","Поново покрени варијанту"],
+    "sk":["Odoslať na kontrolu","Nájsť hráčov","Žiadosti o priateľstvo","Tvoji priatelia","Poslať pozvánku na partiu","Vytvoriť triedu","Pripojiť sa k triede","Uložiť reflexiu","Skontrolovať ťah","Znova spustiť variant"],
+    "bg":["Изпрати за преглед","Намери играчи","Заявки за приятелство","Твоите приятели","Изпрати покана за игра","Създай клас","Присъедини се към клас","Запази размисъла","Провери хода","Рестартирай варианта"],
+    "fil":["Isumite para sa pagsusuri","Maghanap ng mga manlalaro","Mga kahilingan sa kaibigan","Iyong mga kaibigan","Magpadala ng imbitasyon sa laro","Gumawa ng klase","Sumali sa klase","I-save ang pagninilay","Suriin ang galaw","I-restart ang linya"],
+    "fa":["ارسال برای بررسی","پیدا کردن بازیکنان","درخواست‌های دوستی","دوستان شما","ارسال دعوت‌نامه بازی","ایجاد کلاس","پیوستن به کلاس","ذخیره بازبینی","بررسی حرکت","شروع دوبارهٔ ادامه"],
+    "ur":["جائزے کے لیے بھیجیں","کھلاڑی تلاش کریں","دوستی کی درخواستیں","آپ کے دوست","کھیل کی دعوت بھیجیں","کلاس بنائیں","کلاس میں شامل ہوں","غور و فکر محفوظ کریں","چال چیک کریں","لائن دوبارہ شروع کریں"],
+    "ta":["மதிப்பாய்வுக்கு அனுப்பு","வீரர்களைக் கண்டறி","நட்பு கோரிக்கைகள்","உங்கள் நண்பர்கள்","ஆட்ட அழைப்பை அனுப்பு","வகுப்பை உருவாக்கு","வகுப்பில் சேர்","சிந்தனையைச் சேமி","நகர்வைச் சரிபார்","வரிசையை மீண்டும் தொடங்கு"],
+    "te":["సమీక్ష కోసం పంపండి","ఆటగాళ్లను కనుగొనండి","స్నేహ అభ్యర్థనలు","మీ స్నేహితులు","ఆట ఆహ్వానాన్ని పంపండి","తరగతిని సృష్టించండి","తరగతిలో చేరండి","ఆలోచనను సేవ్ చేయండి","ఎత్తును తనిఖీ చేయండి","లైన్‌ను మళ్లీ ప్రారంభించండి"],
+    "mr":["पुनरावलोकनासाठी पाठवा","खेळाडू शोधा","मैत्रीच्या विनंत्या","तुमचे मित्र","खेळाचे आमंत्रण पाठवा","वर्ग तयार करा","वर्गात सामील व्हा","चिंतन जतन करा","चाल तपासा","चालींची मालिका पुन्हा सुरू करा"],
+    "ga":["Cuir isteach le haghaidh athbhreithnithe","Aimsigh imreoirí","Iarratais chairdis","Do chairde","Seol cuireadh cluiche","Cruthaigh rang","Glac páirt i rang","Sábháil machnamh","Seiceáil an t-aistriú","Atosaigh an líne"],
+    "cy":["Cyflwyno i'w adolygu","Dod o hyd i chwaraewyr","Ceisiadau ffrind","Dy ffrindiau","Anfon gwahoddiad gêm","Creu dosbarth","Ymuno â dosbarth","Cadw myfyrdod","Gwirio'r symudiad","Ailgychwyn y llinell"],
+    "is":["Senda til yfirferðar","Finna skákmenn","Vinabeiðnir","Vinir þínir","Senda skákboð","Búa til bekk","Ganga í bekk","Vista ígrundun","Athuga leik","Endurræsa afbrigði"],
+    "et":["Saada ülevaatamiseks","Leia mängijaid","Sõbrakutsed","Sinu sõbrad","Saada mängukutse","Loo klass","Liitu klassiga","Salvesta mõtisklus","Kontrolli käiku","Alusta varianti uuesti"],
+    "lv":["Iesniegt pārskatīšanai","Atrast spēlētājus","Draudzības pieprasījumi","Tavi draugi","Nosūtīt spēles uzaicinājumu","Izveidot klasi","Pievienoties klasei","Saglabāt pārdomas","Pārbaudīt gājienu","Sākt variantu no jauna"],
+    "lt":["Pateikti peržiūrai","Rasti žaidėjų","Draugystės prašymai","Tavo draugai","Siųsti kvietimą žaisti","Sukurti klasę","Prisijungti prie klasės","Išsaugoti apmąstymą","Patikrinti ėjimą","Paleisti variantą iš naujo"],
+    "sl":["Pošlji v pregled","Poišči igralce","Prošnje za prijateljstvo","Tvoji prijatelji","Pošlji povabilo k igri","Ustvari razred","Pridruži se razredu","Shrani razmislek","Preveri potezo","Znova zaženi različico"],
+    "sq":["Dërgo për shqyrtim","Gjej lojtarë","Kërkesa për miqësi","Miqtë e tu","Dërgo ftesë për lojë","Krijo një klasë","Bashkohu me një klasë","Ruaj reflektimin","Kontrollo lëvizjen","Rinis variantin"],
+    "az":["Yoxlama üçün göndər","Oyunçuları tap","Dostluq sorğuları","Dostların","Oyun dəvəti göndər","Sinif yarat","Sinifə qoşul","Düşüncəni saxla","Gedişi yoxla","Variantı yenidən başlat"],
+    "kk":["Тексеруге жіберу","Ойыншыларды табу","Достық сұраулары","Достарың","Ойынға шақыру жіберу","Сынып құру","Сыныпқа қосылу","Талдауды сақтау","Жүрісті тексеру","Нұсқаны қайта бастау"]
+  };
+  for (const [code, values] of Object.entries(ADDITIONAL_COMMUNITY_PHRASES)) {
+    MESSAGES[code] = { ...(MESSAGES[code] || {}), ...Object.fromEntries(COMMUNITY_PHRASE_KEYS.map((key, index) => [key, values[index]])) };
+  }
+
   // Spanish UI coverage for existing non-homepage tools and community pages.
   const SPANISH_PAGE_PHRASES = {
   "MaxChess Achievements": "Logros de MaxChess",

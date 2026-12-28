@@ -1291,7 +1291,7 @@
     "juodieji",
     "žaidėjas",
     "ėjimas",
-    " lenta",
+    "lenta",
     "užduotis",
     "pamoka",
     "kasdien",

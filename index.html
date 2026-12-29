@@ -5030,12 +5030,12 @@ window.dispatchEvent(new Event("maxchess:ready"));
 #maxchess-site-lock .lock-card{width:min(100%,420px);padding:28px;background:#242424;border:1px solid #b58b39;border-radius:14px;text-align:center;box-shadow:0 20px 70px #0009}
 #maxchess-site-lock h2{margin:0 0 8px;color:#e7b94f}#maxchess-site-lock p{color:#c9c5bb}
 #maxchess-site-lock input{box-sizing:border-box;width:100%;padding:13px;border-radius:8px;border:1px solid #777;background:#111;color:white;font:inherit}
-#maxchess-site-lock button{margin-top:12px;width:100%;padding:13px;border:0;border-radius:8px;background:#e7b94f;color:#171717;font-weight:750;font:inherit;cursor:pointer}
+#maxchess-site-lock button{display:block!important;visibility:visible!important;opacity:1!important;position:relative;z-index:1;margin-top:16px;width:100%;min-height:48px;padding:13px;border:0;border-radius:8px;background:#e7b94f!important;color:#171717!important;font-weight:800;font:inherit;cursor:pointer;text-align:center}
 #maxchess-lock-message{min-height:1.5em;color:#f0b3a9;font-size:.92em}
 </style>
 <section id="maxchess-site-lock" role="dialog" aria-modal="true" aria-labelledby="maxchess-lock-title">
  <div class="lock-card"><div aria-hidden="true" style="font-size:38px">♛</div><h2 id="maxchess-lock-title">MaxChess is locked</h2><p>The owner has temporarily closed the site. Enter the entrance password to continue.</p>
- <form id="maxchess-lock-form"><label for="maxchess-lock-password">Entrance password</label><input id="maxchess-lock-password" type="password" autocomplete="current-password" required maxlength="128"><button type="submit">Unlock MaxChess</button></form><p id="maxchess-lock-message" role="status"></p></div>
+ <form id="maxchess-lock-form"><label for="maxchess-lock-password">Entrance password</label><input id="maxchess-lock-password" type="password" autocomplete="current-password" required maxlength="128"><button type="submit" id="maxchess-unlock-button">Unlock MaxChess</button></form><p id="maxchess-lock-message" role="status"></p></div>
 </section>
 <script>
 (()=>{"use strict";

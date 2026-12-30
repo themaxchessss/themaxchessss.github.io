@@ -5025,29 +5025,6 @@ window.dispatchEvent(new Event("maxchess:ready"));
 <script src="/maxchess-language.js"></script>
 
 <!-- MAXCHESS_SITE_LOCK_V1 -->
-<style>
-#maxchess-site-lock{position:fixed;inset:0;z-index:2147483000;background:#171717;color:#f4f1e8;display:flex;align-items:center;justify-content:center;padding:24px;font:16px/1.5 system-ui,sans-serif}
-#maxchess-site-lock .lock-card{width:min(100%,420px);padding:28px;background:#242424;border:1px solid #b58b39;border-radius:14px;text-align:center;box-shadow:0 20px 70px #0009}
-#maxchess-site-lock h2{margin:0 0 8px;color:#e7b94f}#maxchess-site-lock p{color:#c9c5bb}
-#maxchess-site-lock input{box-sizing:border-box;width:100%;padding:13px;border-radius:8px;border:1px solid #777;background:#111;color:white;font:inherit}
-#maxchess-site-lock button{display:block!important;visibility:visible!important;opacity:1!important;position:relative;z-index:1;margin-top:16px;width:100%;min-height:48px;padding:13px;border:0;border-radius:8px;background:#e7b94f!important;color:#171717!important;font-weight:800;font:inherit;cursor:pointer;text-align:center}
-#maxchess-lock-message{min-height:1.5em;color:#f0b3a9;font-size:.92em}
-</style>
-<section id="maxchess-site-lock" role="dialog" aria-modal="true" aria-labelledby="maxchess-lock-title">
- <div class="lock-card"><div aria-hidden="true" style="font-size:38px">♛</div><h2 id="maxchess-lock-title">MaxChess is locked</h2><p>The owner has temporarily closed the site. Enter the entrance password to continue.</p>
- <form id="maxchess-lock-form"><label for="maxchess-lock-password">Entrance password</label><input id="maxchess-lock-password" type="password" autocomplete="current-password" required maxlength="128"><button type="submit" id="maxchess-unlock-button">Unlock MaxChess</button></form><p id="maxchess-lock-message" role="status"></p></div>
-</section>
-<script>
-(()=>{"use strict";
-const root=document.getElementById("maxchess-site-lock");if(!root)return;
-const endpoint="https://bvukakfhkebpsviehirr.supabase.co/functions/v1/maxchess-private-areas";
-const show=()=>{root.style.display="flex";document.body.style.overflow="hidden";document.getElementById("maxchess-lock-password").focus()};
-const hide=()=>{root.style.display="none";document.body.style.overflow=""};
-async function request(body){const r=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),cache:"no-store"});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"Could not verify the entrance password.");return d}
-(async()=>{try{const s=await request({action:"status"});if(!s.site_gate_enabled){hide();return}show()}catch(e){console.error("MaxChess entrance check failed:",e);show();document.getElementById("maxchess-lock-message").textContent="Could not verify the site lock. Check your connection and refresh."}})();
-document.getElementById("maxchess-lock-form").addEventListener("submit",async e=>{e.preventDefault();const input=document.getElementById("maxchess-lock-password"),msg=document.getElementById("maxchess-lock-message");msg.textContent="Checking…";try{await request({action:"unlock",slug:"site-wide",password:input.value});input.value="";hide()}catch(err){msg.textContent=err.message;input.select()}});
-})();
-</script>
 
 </body>
 </html>

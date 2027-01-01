@@ -1252,7 +1252,6 @@ input[type="number"]{
 @media(max-width:600px){#page-bots .max-december-bot-hero{padding:17px}#page-bots .max-december-ribbon{line-height:1.7}}
 </style>
 <script src="/maxchess-site-gate.js"></script>
-<style id="maxchess-original-wallpaper">html body{background:linear-gradient(rgba(22,21,18,.84),rgba(22,21,18,.84)) center/cover no-repeat fixed,#161512 url("./maxchess-wallpaper.png") center/cover no-repeat fixed!important}</style>
 </head>
 <body>
 <div class="app">
@@ -1569,7 +1568,8 @@ input[type="number"]{
     <div class="status"><strong id="statusTitle">White to move</strong><span id="statusText" class="muted">Select a piece to see where it can move.</span></div>
     <div class="notation-head"><h3>Move notation</h3><button class="toolbtn" id="copyNotation" type="button">Copy PGN</button><button class="toolbtn" id="retryLichessImport" type="button" hidden>Import to Lichess</button></div><div class="notation-sheet" id="moves" aria-live="polite"><div class="notation-empty">Moves will appear here.</div></div>
     <div class="selectrow"><label for="pieceStyle">Piece style</label><select id="pieceStyle"><option value="maxchess" selected>MaxChess pieces</option><option value="lichess">Standard pieces</option><option value="ice">Ice blue</option><option value="ruby">Ruby red</option><option value="gold">Gold</option><option value="classic">Classic symbols</option><option value="bold">Bold solid</option></select></div>
-    <div class="selectrow"><label for="boardTheme">Board theme</label><select id="boardTheme"><option value="royal" selected>Royal purple</option><option value="sunset">Sunset</option><option value="brown">Classic wood</option><option value="green">Forest green</option><option value="blue">Ocean blue</option><option value="mono">Black & white</option><option value="emerald">Emerald</option><option value="arctic">Arctic ice</option><option value="rose">Rose pink</option><option value="midnight">Midnight</option><option value="candy">Candy</option></select></div>
+    <div class="selectrow"><label for="boardWallpaper">Board wallpaper</label><input type="checkbox" id="boardWallpaper"></div>
+<div class="selectrow"><label for="boardTheme">Board theme</label><select id="boardTheme"><option value="royal" selected>Royal purple</option><option value="sunset">Sunset</option><option value="brown">Classic wood</option><option value="green">Forest green</option><option value="blue">Ocean blue</option><option value="mono">Black & white</option><option value="emerald">Emerald</option><option value="arctic">Arctic ice</option><option value="rose">Rose pink</option><option value="midnight">Midnight</option><option value="candy">Candy</option></select></div>
     <div class="selectrow"><label for="boardDepth">Board view</label><select id="boardDepth" class="toolbtn"><option value="flat">Classic 2D</option><option value="3d">3D raised board</option></select></div>
     <div class="selectrow"><label for="pieceDepth">3D piece finish</label><select id="pieceDepth" class="toolbtn"><option value="flat">Classic pieces</option><option value="glossy">Glossy 3D</option><option value="marble">Marble 3D</option><option value="metal">Metallic 3D</option></select></div>
     <div class="selectrow"><label for="fxMode">Fun effects</label><select id="fxMode"><option value="boom">Explosions</option><option value="boomsound">Explosions + sound</option><option value="fireworks">Fireworks</option><option value="confetti">Confetti rain</option><option value="stars">Star burst</option><option value="all">ALL effects together</option><option value="off">Off</option></select></div>
@@ -5027,5 +5027,7 @@ window.dispatchEvent(new Event("maxchess:ready"));
 
 <!-- MAXCHESS_SITE_LOCK_V1 -->
 
+<style id="maxchess-original-wallpaper">html body.board-wallpaper{background:linear-gradient(rgba(22,21,18,.84),rgba(22,21,18,.84)) center/cover no-repeat fixed,#161512 url("./maxchess-wallpaper.png") center/cover no-repeat fixed!important}</style>
+<script>(function(){var box=document.getElementById('boardWallpaper');if(!box)return;var key='maxchess_board_wallpaper';function apply(){document.body.classList.toggle('board-wallpaper',box.checked)}try{box.checked=localStorage.getItem(key)==='1'}catch(e){}apply();box.addEventListener('change',function(){apply();try{localStorage.setItem(key,box.checked?'1':'0')}catch(e){}})})();</script>
 </body>
 </html>
